@@ -201,8 +201,6 @@ export default function App() {
           <p className="sub">Les probabilités, une notion à la fois.</p>
           <p className="welcome">Bienvenue Fati ❤️<br />Un petit espace créé pour toi, pour apprendre, comprendre et réussir à ton rythme.</p>
           <button className="heartbtn" aria-label="Un petit mot pour toi" onClick={() => setHeart(true)}>❤️</button>
-          <p>Plateforme reconstruite à partir de tes TD de biostatistique (BCG S3, Université Sultan Moulay Slimane, Béni Mellal).
-            Ce n'est pas le cours officiel du professeur : chaque notion est reliée à l'exercice de TD d'où elle vient.</p>
           <button className="big" onClick={() => st.last ? openLesson(st.last) : go('cours')}>Continuer mon apprentissage →</button>
           <div className="progress"><div style={{ width: progress + '%' }} /></div>
           <p>Progression globale : <b>{progress} %</b> · {st.doneLessons.length}/{allLessons.length} leçons · {st.doneEx.length}/{EX.length} exercices TD</p></div>
@@ -217,6 +215,7 @@ export default function App() {
             <b>{c.titre}</b><span>{c.description}</span><span>⏱ {c.duree} · {done}/{c.lecons.length} leçons</span>
             <div className="progress"><div style={{ width: (100 * done / c.lecons.length) + '%' }} /></div></button> })}</div>
         <BadgesCertificat chapitres={L.chapitres} doneLessons={st.doneLessons} totalLessons={allLessons.length} />
+        
         {st.favs.length > 0 && <><h2>⭐ Tes favoris</h2><div className="grid">{allLessons.filter((l: any) => st.favs.includes(l.id)).map((l: any) =>
           <button className="card" key={l.id} onClick={() => openLesson(l.id)}><b>{l.titre}</b></button>)}</div></>}
         <h2>Accès rapide</h2><div className="row">

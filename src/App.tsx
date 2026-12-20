@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import leconsData from './content/lecons.json'
 import exercicesData from './content/exercices.json'
 import rappelsData from './content/rappels.json'
@@ -279,6 +280,7 @@ export default function App() {
     <nav className="bottomnav">{[['accueil','🏠','Accueil'],['cours','📖','Cours'],['labos','🧪','Labos'],['quiz','🎯','Quiz'],['favoris','❤️','Favoris']].map(([v,i,t]) =>
       <button key={v} className={view === v ? 'act' : ''} onClick={() => go(v)}><span>{i}</span>{t}</button>)}</nav>
     <footer>Fati's Biostat Lab — reconstruite depuis les TD fournis, compléments étiquetés. Bon courage Fati, tu vas y arriver 🌸</footer>
+    <Analytics />
   </div>
 }
 

@@ -1,1847 +1,2111 @@
 [
-  {
-    "id": "equiprobabilite-de",
-    "titre": "Équiprobabilité : obtenir un nombre pair au dé",
-    "chapitre": "c1",
-    "etapes": [
-      {
-        "titre": "Formule générale",
-        "latex": "P(A) = \\dfrac{\\text{cas favorables}}{\\text{cas possibles}}",
-        "explication": "Quand toutes les issues ont la même chance, la probabilité est une simple proportion de cas.",
-        "donnees": [
-          {
-            "symbole": "A",
-            "valeur": "nombre pair",
-            "couleur": "#F6A5B8"
-          }
-        ]
-      },
-      {
-        "titre": "Symboles",
-        "latex": "\\Omega = \\{1,2,3,4,5,6\\}, \\quad A = \\{2,4,6\\}",
-        "explication": "Ω liste tous les résultats possibles ; A ne garde que ceux qui nous intéressent, les nombres pairs.",
-        "donnees": [
-          {
-            "symbole": "Ω",
-            "valeur": "6 issues",
-            "couleur": "#D9D2E9"
-          },
-          {
-            "symbole": "A",
-            "valeur": "{2, 4, 6}",
-            "couleur": "#F6A5B8"
-          }
-        ]
-      },
-      {
-        "titre": "Données",
-        "latex": "\\text{favorables} = 3, \\quad \\text{possibles} = 6",
-        "explication": "On compte : 3 nombres pairs parmi 6 faces, et le dé est équilibré donc équiprobable.",
-        "donnees": [
-          {
-            "symbole": "A",
-            "valeur": "3 cas favorables",
-            "couleur": "#F6A5B8"
-          },
-          {
-            "symbole": "Ω",
-            "valeur": "6 cas possibles",
-            "couleur": "#D9D2E9"
-          }
-        ]
-      },
-      {
-        "titre": "Remplacement",
-        "latex": "P(A) = \\dfrac{3}{6}",
-        "explication": "On remplace chaque mot de la formule par son nombre.",
-        "donnees": [
-          {
-            "symbole": "A",
-            "valeur": "3",
-            "couleur": "#F6A5B8"
-          },
-          {
-            "symbole": "Ω",
-            "valeur": "6",
-            "couleur": "#D9D2E9"
-          }
-        ]
-      },
-      {
-        "titre": "Calcul intermédiaire",
-        "latex": "P(A) = \\dfrac{3 \\div 3}{6 \\div 3} = \\dfrac{1}{2}",
-        "explication": "On simplifie la fraction en divisant haut et bas par 3.",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "$\\dfrac{1}{2}$",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Résultat",
-        "latex": "P(A) = \\dfrac{1}{2} = 0{,}5 = 50\\,\\%",
-        "explication": "Une chance sur deux d'obtenir un nombre pair.",
-        "donnees": [
-          {
-            "symbole": "P(A)",
-            "valeur": "0,5",
-            "couleur": "#F6A5B8"
-          }
-        ]
-      },
-      {
-        "titre": "Interprétation",
-        "latex": "P(A) = 0{,}5",
-        "explication": "Sur un grand nombre de lancers, environ la moitié des résultats seront pairs. Attention : favorables/possibles ne marche que si les issues sont équiprobables.",
-        "donnees": [
-          {
-            "symbole": "P(A)",
-            "valeur": "50 %",
-            "couleur": "#F6A5B8"
-          }
-        ]
-      }
-    ],
-    "interpretationBio": "Pour une graine, Ω = {germe, ne germe pas} : deux issues, mais pas forcément équiprobables. On ne peut donc pas conclure $\\dfrac{1}{2}$ sans information sur la probabilité de germination."
-  },
-  {
-    "id": "combinaison-graines",
-    "titre": "Combinaison : choisir 2 graines parmi 5",
-    "chapitre": "c1",
-    "etapes": [
-      {
-        "titre": "Formule générale",
-        "latex": "C(n,k) = \\dfrac{n!}{k!\\,(n-k)!}",
-        "explication": "Choisir k éléments parmi n sans rôles : l'ordre ne compte pas, c'est une combinaison.",
-        "donnees": [
-          {
-            "symbole": "n",
-            "valeur": "éléments au total",
-            "couleur": "#F9C784"
-          },
-          {
-            "symbole": "k",
-            "valeur": "éléments choisis",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Symboles",
-        "latex": "n = \\text{taille du lot}, \\quad k = \\text{taille du choix}",
-        "explication": "n! (factorielle) est le produit n × (n−1) × … × 1.",
-        "donnees": [
-          {
-            "symbole": "n",
-            "valeur": "5 graines",
-            "couleur": "#F9C784"
-          },
-          {
-            "symbole": "k",
-            "valeur": "2 à choisir",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Données",
-        "latex": "n = 5, \\quad k = 2",
-        "explication": "On veut des lots de 2 graines prises dans un lot de 5, sans rôle particulier pour chaque graine.",
-        "donnees": [
-          {
-            "symbole": "n",
-            "valeur": "5",
-            "couleur": "#F9C784"
-          },
-          {
-            "symbole": "k",
-            "valeur": "2",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Remplacement",
-        "latex": "C(5,2) = \\dfrac{5!}{2!\\,(5-2)!} = \\dfrac{5!}{2!\\,3!}",
-        "explication": "On remplace n et k dans la formule.",
-        "donnees": [
-          {
-            "symbole": "n",
-            "valeur": "5",
-            "couleur": "#F9C784"
-          },
-          {
-            "symbole": "k",
-            "valeur": "2",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Calcul intermédiaire",
-        "latex": "C(5,2) = \\dfrac{5 \\times 4}{2 \\times 1} = \\dfrac{20}{2}",
-        "explication": "Le 3! du bas se simplifie avec le début de 5! : il reste (5 × 4)/(2 × 1).",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "$\\dfrac{20}{2}$",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Résultat",
-        "latex": "C(5,2) = 10",
-        "explication": "Il existe 10 lots différents de 2 graines.",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "10 lots",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Interprétation",
-        "latex": "C(5,2) = 10 \\quad \\text{et non} \\quad A(5,2) = 20",
-        "explication": "Si les deux graines avaient des rôles différents (traitement / témoin), chaque lot compterait double : ce serait un arrangement, 20 possibilités.",
-        "donnees": [
-          {
-            "symbole": "n",
-            "valeur": "5",
-            "couleur": "#F9C784"
-          },
-          {
-            "symbole": "k",
-            "valeur": "2",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      }
-    ],
-    "interpretationBio": "Choisir 2 plantes témoins parmi 5 sans rôles donne 10 choix possibles. Attribuer « traitement » à l'une et « témoin » à l'autre en donne 20, car échanger les rôles change l'expérience."
-  },
-  {
-    "id": "union-symptomes",
-    "titre": "« Ou » inclusif : au moins un symptôme",
-    "chapitre": "c1",
-    "etapes": [
-      {
-        "titre": "Formule générale",
-        "latex": "P(A \\cup B) = P(A) + P(B) - P(A \\cap B)",
-        "explication": "« A ou B » en probabilités inclut le cas « les deux » : on additionne, puis on retire la partie comptée deux fois.",
-        "donnees": [
-          {
-            "symbole": "A",
-            "valeur": "symptôme A",
-            "couleur": "#F6A5B8"
-          },
-          {
-            "symbole": "B",
-            "valeur": "symptôme B",
-            "couleur": "#8EC3E8"
-          }
-        ]
-      },
-      {
-        "titre": "Symboles",
-        "latex": "A \\cup B = \\text{au moins l'un des deux}, \\quad A \\cap B = \\text{les deux à la fois}",
-        "explication": "∪ se lit « ou », ∩ se lit « et ».",
-        "donnees": [
-          {
-            "symbole": "A",
-            "valeur": "∪ : ou",
-            "couleur": "#F6A5B8"
-          },
-          {
-            "symbole": "B",
-            "valeur": "∩ : et",
-            "couleur": "#8EC3E8"
-          }
-        ]
-      },
-      {
-        "titre": "Données",
-        "latex": "100 \\text{ plantes} : 30 \\text{ avec } A, \\ 20 \\text{ avec } B, \\ 10 \\text{ avec les deux}",
-        "explication": "Les 10 plantes avec les deux symptômes appartiennent aux deux groupes.",
-        "donnees": [
-          {
-            "symbole": "A",
-            "valeur": "30 plantes",
-            "couleur": "#F6A5B8"
-          },
-          {
-            "symbole": "B",
-            "valeur": "20 plantes",
-            "couleur": "#8EC3E8"
-          }
-        ]
-      },
-      {
-        "titre": "Remplacement",
-        "latex": "P(A \\cup B) = \\dfrac{30}{100} + \\dfrac{20}{100} - \\dfrac{10}{100}",
-        "explication": "Chaque probabilité est un effectif divisé par 100.",
-        "donnees": [
-          {
-            "symbole": "A",
-            "valeur": "$\\dfrac{30}{100}$",
-            "couleur": "#F6A5B8"
-          },
-          {
-            "symbole": "B",
-            "valeur": "$\\dfrac{20}{100}$",
-            "couleur": "#8EC3E8"
-          }
-        ]
-      },
-      {
-        "titre": "Calcul intermédiaire",
-        "latex": "P(A \\cup B) = \\dfrac{30 + 20 - 10}{100} = \\dfrac{40}{100}",
-        "explication": "Sans le −10, les plantes avec les deux symptômes seraient comptées deux fois.",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "$\\dfrac{40}{100}$",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Résultat",
-        "latex": "P(A \\cup B) = 0{,}40 = 40\\,\\%",
-        "explication": "40 plantes sur 100 ont au moins un symptôme.",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "40 %",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Interprétation",
-        "latex": "30 + 20 - 10 = 40 \\text{ plantes}",
-        "explication": "Le diagramme de Venn le montre : la zone commune des deux cercles ne doit être comptée qu'une fois.",
-        "donnees": [
-          {
-            "symbole": "A",
-            "valeur": "30",
-            "couleur": "#F6A5B8"
-          },
-          {
-            "symbole": "B",
-            "valeur": "20",
-            "couleur": "#8EC3E8"
-          }
-        ]
-      }
-    ],
-    "interpretationBio": "« Plante malade ou carencée » peut cumuler les deux états. Oublier le recouvrement surestime la proportion de plantes atteintes : ici 50 % au lieu de 40 %."
-  },
-  {
-    "id": "conditionnelle-sport-lecture",
-    "titre": "Probabilité conditionnelle : lire parmi les sportifs",
-    "chapitre": "c2",
-    "etapes": [
-      {
-        "titre": "Formule générale",
-        "latex": "P(L \\mid S) = \\dfrac{P(S \\cap L)}{P(S)}",
-        "explication": "« Probabilité de L sachant S » : on se restreint au groupe S, c'est lui le nouveau dénominateur.",
-        "donnees": [
-          {
-            "symbole": "S",
-            "valeur": "sportif",
-            "couleur": "#7FC8BC"
-          },
-          {
-            "symbole": "L",
-            "valeur": "lecteur",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Symboles",
-        "latex": "P(L \\mid S) = \\text{proportion de } L \\text{ dans le groupe } S",
-        "explication": "La barre verticale se lit « sachant » : le groupe après la barre est le groupe de référence.",
-        "donnees": [
-          {
-            "symbole": "S",
-            "valeur": "groupe de référence",
-            "couleur": "#7FC8BC"
-          },
-          {
-            "symbole": "L",
-            "valeur": "événement étudié",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Données",
-        "latex": "20 \\text{ personnes} : 10 \\text{ sportives, dont } 4 \\text{ lisent}",
-        "explication": "Dans le tableau d'effectifs, on ne regarde que la ligne des sportifs.",
-        "donnees": [
-          {
-            "symbole": "S",
-            "valeur": "10 sportifs",
-            "couleur": "#7FC8BC"
-          },
-          {
-            "symbole": "L",
-            "valeur": "4 lecteurs parmi eux",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Remplacement",
-        "latex": "P(L \\mid S) = \\dfrac{\frac{4}{20}}{\frac{10}{20}} = \\dfrac{4}{10}",
-        "explication": "Les /20 se simplifient : il reste l'effectif « S et L » divisé par l'effectif de S.",
-        "donnees": [
-          {
-            "symbole": "S",
-            "valeur": "10",
-            "couleur": "#7FC8BC"
-          },
-          {
-            "symbole": "L",
-            "valeur": "4",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Calcul intermédiaire",
-        "latex": "P(L \\mid S) = \\dfrac{4}{10} = \\dfrac{2}{5}",
-        "explication": "On simplifie la fraction.",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "$\\dfrac{2}{5}$",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Résultat",
-        "latex": "P(L \\mid S) = 0{,}40 = 40\\,\\%",
-        "explication": "Parmi les sportifs, 40 % lisent.",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "40 %",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Interprétation",
-        "latex": "P(L) = \\dfrac{6}{20} = 0{,}30 \\neq P(L \\mid S) = 0{,}40",
-        "explication": "Sur toute la population, la proportion de lecteurs est 30 % ; dans le sous-groupe des sportifs, 40 %. Changer de groupe change la réponse.",
-        "donnees": [
-          {
-            "symbole": "L",
-            "valeur": "30 % au total",
-            "couleur": "#C9A7EB"
-          },
-          {
-            "symbole": "S",
-            "valeur": "40 % chez les sportifs",
-            "couleur": "#7FC8BC"
-          }
-        ]
-      }
-    ],
-    "interpretationBio": "« Parmi les plantes traitées, quelle proportion fleurit ? » n'a pas le même dénominateur que « parmi toutes les plantes, quelle proportion est traitée et fleurit ? ». La conditionnelle force à nommer le groupe de référence."
-  },
-  {
-    "id": "probabilites-totales-arbre",
-    "titre": "Probabilités totales : additionner les chemins de l'arbre",
-    "chapitre": "c2",
-    "etapes": [
-      {
-        "titre": "Formule générale",
-        "latex": "P(L) = P(S)\\,P(L \\mid S) + P(S^c)\\,P(L \\mid S^c)",
-        "explication": "La population se partage en deux groupes S et son contraire : on additionne la contribution de chaque groupe.",
-        "donnees": [
-          {
-            "symbole": "S",
-            "valeur": "sportif",
-            "couleur": "#7FC8BC"
-          },
-          {
-            "symbole": "L",
-            "valeur": "lecteur",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Symboles",
-        "latex": "S^c = \\text{non-sportif}, \\quad P(L \\mid S^c) = \\text{lecteurs parmi les non-sportifs}",
-        "explication": "S et S^c forment une partition : ils couvrent tout le monde sans se recouvrir.",
-        "donnees": [
-          {
-            "symbole": "S",
-            "valeur": "partition S / Sᶜ",
-            "couleur": "#7FC8BC"
-          },
-          {
-            "symbole": "L",
-            "valeur": "résultat cherché",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Données",
-        "latex": "P(S) = \\dfrac{1}{2}, \\ P(L \\mid S) = 0{,}4, \\ P(S^c) = \\dfrac{1}{2}, \\ P(L \\mid S^c) = 0{,}2",
-        "explication": "La moitié de la population est sportive ; 40 % des sportifs lisent, contre 20 % des non-sportifs.",
-        "donnees": [
-          {
-            "symbole": "S",
-            "valeur": "P(S) = 0,5",
-            "couleur": "#7FC8BC"
-          },
-          {
-            "symbole": "L",
-            "valeur": "0,4 et 0,2 selon le groupe",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Remplacement",
-        "latex": "P(L) = 0{,}5 \\times 0{,}4 + 0{,}5 \\times 0{,}2",
-        "explication": "Chaque chemin de l'arbre se multiplie : d'abord le groupe, ensuite le résultat.",
-        "donnees": [
-          {
-            "symbole": "S",
-            "valeur": "0,5",
-            "couleur": "#7FC8BC"
-          },
-          {
-            "symbole": "L",
-            "valeur": "$\\dfrac{0{,}4}{0{,}2}$",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Calcul intermédiaire",
-        "latex": "P(L) = 0{,}20 + 0{,}10",
-        "explication": "Premier chemin : 0,20 de la population est sportive et lectrice. Deuxième : 0,10 est non-sportive et lectrice.",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "0,20 + 0,10",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Résultat",
-        "latex": "P(L) = 0{,}30 = 30\\,\\%",
-        "explication": "30 % de la population lit, ce qui correspond bien aux 6 lecteurs sur 20 du tableau.",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "30 %",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Interprétation",
-        "latex": "P(L) = \\dfrac{6}{20} = 0{,}30 \\ \\checkmark",
-        "explication": "Le calcul par l'arbre retrouve le calcul direct : c'est la vérification à faire systématiquement.",
-        "donnees": [
-          {
-            "symbole": "L",
-            "valeur": "6 lecteurs sur 20",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      }
-    ],
-    "interpretationBio": "Même raisonnement en diagnostic : la probabilité totale d'un symptôme additionne les symptomatiques parmi les malades et parmi les non-malades, pondérés par la taille de chaque groupe."
-  },
-  {
-    "id": "bayes-alerte",
-    "titre": "Bayes : une alerte signifie-t-elle un objet abîmé ?",
-    "chapitre": "c2",
-    "etapes": [
-      {
-        "titre": "Formule générale",
-        "latex": "P(D \\mid T) = \\dfrac{P(D)\\,P(T \\mid D)}{P(T)}",
-        "explication": "Bayes inverse le conditionnement : on connaît P(alerte | abîmé), on veut P(abîmé | alerte).",
-        "donnees": [
-          {
-            "symbole": "D",
-            "valeur": "objet abîmé",
-            "couleur": "#F1948A"
-          },
-          {
-            "symbole": "T",
-            "valeur": "alerte",
-            "couleur": "#8EC3E8"
-          }
-        ]
-      },
-      {
-        "titre": "Symboles",
-        "latex": "P(D) = \\text{a priori}, \\quad P(D \\mid T) = \\text{a posteriori}",
-        "explication": "L'a priori est la fréquence avant le test ; l'a posteriori tient compte du résultat observé.",
-        "donnees": [
-          {
-            "symbole": "D",
-            "valeur": "cause cherchée",
-            "couleur": "#F1948A"
-          },
-          {
-            "symbole": "T",
-            "valeur": "résultat observé",
-            "couleur": "#8EC3E8"
-          }
-        ]
-      },
-      {
-        "titre": "Données",
-        "latex": "P(D) = \\dfrac{4}{20} = 0{,}2, \\quad P(T \\mid D) = \\dfrac{3}{4} = 0{,}75",
-        "explication": "Sur 20 objets, 4 sont abîmés ; le contrôle déclenche une alerte pour 3 d'entre eux.",
-        "donnees": [
-          {
-            "symbole": "D",
-            "valeur": "P(D) = 0,2",
-            "couleur": "#F1948A"
-          },
-          {
-            "symbole": "T",
-            "valeur": "P(T|D) = 0,75",
-            "couleur": "#8EC3E8"
-          }
-        ]
-      },
-      {
-        "titre": "Dénominateur : probabilité totale de l'alerte",
-        "latex": "P(T) = 0{,}2 \\times 0{,}75 + 0{,}8 \\times \\dfrac{3}{16} = 0{,}15 + 0{,}15 = 0{,}30",
-        "explication": "Les alertes viennent des objets abîmés (0,15) mais aussi des objets intacts : 3 fausses alertes sur 16 intacts.",
-        "donnees": [
-          {
-            "symbole": "T",
-            "valeur": "P(T) = 0,30",
-            "couleur": "#8EC3E8"
-          },
-          {
-            "symbole": "D",
-            "valeur": "vraies alertes : 0,15",
-            "couleur": "#F1948A"
-          }
-        ]
-      },
-      {
-        "titre": "Remplacement",
-        "latex": "P(D \\mid T) = \\dfrac{0{,}2 \\times 0{,}75}{0{,}30} = \\dfrac{0{,}15}{0{,}30}",
-        "explication": "Le numérateur est le chemin « abîmé puis alerte » ; le dénominateur, toutes les alertes.",
-        "donnees": [
-          {
-            "symbole": "D",
-            "valeur": "0,15",
-            "couleur": "#F1948A"
-          },
-          {
-            "symbole": "T",
-            "valeur": "0,30",
-            "couleur": "#8EC3E8"
-          }
-        ]
-      },
-      {
-        "titre": "Résultat",
-        "latex": "P(D \\mid T) = 0{,}5 = 50\\,\\%",
-        "explication": "Sachant une alerte, l'objet n'a qu'une chance sur deux d'être réellement abîmé.",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "50 %",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Interprétation",
-        "latex": "P(T \\mid D) = 75\\,\\% \\quad \\text{mais} \\quad P(D \\mid T) = 50\\,\\%",
-        "explication": "Le test détecte 75 % des objets abîmés, pourtant la moitié des alertes sont fausses, car les objets intacts sont beaucoup plus nombreux.",
-        "donnees": [
-          {
-            "symbole": "D",
-            "valeur": "4 abîmés",
-            "couleur": "#F1948A"
-          },
-          {
-            "symbole": "T",
-            "valeur": "6 alertes dont 3 fausses",
-            "couleur": "#8EC3E8"
-          }
-        ]
-      }
-    ],
-    "interpretationBio": "C'est le raisonnement du diagnostic biologique : un test sensible ne suffit pas. Si la maladie est rare, beaucoup de positifs peuvent être de faux positifs ; Bayes quantifie ce renversement."
-  },
-  {
-    "id": "esperance-production",
-    "titre": "Espérance : production moyenne théorique",
-    "chapitre": "c3",
-    "etapes": [
-      {
-        "titre": "Formule générale",
-        "latex": "E(X) = \\sum_x x \\cdot P(X = x)",
-        "explication": "L'espérance est la moyenne théorique : chaque valeur pondérée par sa probabilité.",
-        "donnees": [
-          {
-            "symbole": "X",
-            "valeur": "nombre de graines",
-            "couleur": "#F6A5B8"
-          },
-          {
-            "symbole": "E(X)",
-            "valeur": "moyenne théorique",
-            "couleur": "#7FC8BC"
-          }
-        ]
-      },
-      {
-        "titre": "Symboles",
-        "latex": "P(X = 0) = 0{,}8, \\quad P(X = 10) = 0{,}2",
-        "explication": "X vaut 0 avec probabilité 0,8 et 10 avec probabilité 0,2 ; la somme des probabilités vaut 1.",
-        "donnees": [
-          {
-            "symbole": "X",
-            "valeur": "0 ou 10",
-            "couleur": "#F6A5B8"
-          },
-          {
-            "symbole": "p",
-            "valeur": "0,8 et 0,2",
-            "couleur": "#8FD0A8"
-          }
-        ]
-      },
-      {
-        "titre": "Données",
-        "latex": "x_1 = 0 \\ (p = 0{,}8), \\quad x_2 = 10 \\ (p = 0{,}2)",
-        "explication": "Deux valeurs possibles seulement : le calcul tient en deux termes.",
-        "donnees": [
-          {
-            "symbole": "X",
-            "valeur": "0 ; 10",
-            "couleur": "#F6A5B8"
-          },
-          {
-            "symbole": "p",
-            "valeur": "0,8 ; 0,2",
-            "couleur": "#8FD0A8"
-          }
-        ]
-      },
-      {
-        "titre": "Remplacement",
-        "latex": "E(X) = 0 \\times 0{,}8 + 10 \\times 0{,}2",
-        "explication": "On multiplie chaque valeur par sa probabilité, puis on additionne.",
-        "donnees": [
-          {
-            "symbole": "X",
-            "valeur": "0 et 10",
-            "couleur": "#F6A5B8"
-          },
-          {
-            "symbole": "E(X)",
-            "valeur": "à calculer",
-            "couleur": "#7FC8BC"
-          }
-        ]
-      },
-      {
-        "titre": "Calcul intermédiaire",
-        "latex": "E(X) = 0 + 2",
-        "explication": "La valeur 0 ne contribue pas ; la valeur 10, rare, contribue 2 en moyenne.",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "0 + 2",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Résultat",
-        "latex": "E(X) = 2",
-        "explication": "La production moyenne théorique est de 2 graines par plante.",
-        "donnees": [
-          {
-            "symbole": "E(X)",
-            "valeur": "2 graines",
-            "couleur": "#7FC8BC"
-          }
-        ]
-      },
-      {
-        "titre": "Interprétation",
-        "latex": "E(X) = 2 \\notin \\{0, 10\\}",
-        "explication": "Aucune plante ne produit exactement 2 graines : l'espérance n'est pas forcément une valeur possible, c'est un point d'équilibre.",
-        "donnees": [
-          {
-            "symbole": "E(X)",
-            "valeur": "2, jamais observé",
-            "couleur": "#7FC8BC"
-          }
-        ]
-      }
-    ],
-    "interpretationBio": "Si 80 % des plantes ne produisent aucune graine et 20 % en produisent 10, le rendement moyen attendu est de 2 graines par plante : utile pour comparer des traitements, même si ce 2 ne s'observe jamais individuellement."
-  },
-  {
-    "id": "variance-ecart-type",
-    "titre": "Variance et écart type de la même production",
-    "chapitre": "c3",
-    "etapes": [
-      {
-        "titre": "Formule générale",
-        "latex": "\\mathrm{Var}(X) = E(X^2) - E(X)^2, \\quad \\sigma = \\sqrt{\\mathrm{Var}(X)}",
-        "explication": "La variance mesure la dispersion autour de l'espérance ; l'écart type revient dans l'unité de X.",
-        "donnees": [
-          {
-            "symbole": "Var(X)",
-            "valeur": "dispersion en unité²",
-            "couleur": "#F1948A"
-          },
-          {
-            "symbole": "σ",
-            "valeur": "dispersion en unité de X",
-            "couleur": "#F1948A"
-          }
-        ]
-      },
-      {
-        "titre": "Symboles",
-        "latex": "E(X^2) = \\sum_x x^2 \\cdot P(X = x)",
-        "explication": "Attention : on élève les valeurs au carré, pas les probabilités.",
-        "donnees": [
-          {
-            "symbole": "X",
-            "valeur": "0 ou 10",
-            "couleur": "#F6A5B8"
-          },
-          {
-            "symbole": "E(X)",
-            "valeur": "2 (calcul précédent)",
-            "couleur": "#7FC8BC"
-          }
-        ]
-      },
-      {
-        "titre": "Données",
-        "latex": "P(X=0) = 0{,}8, \\ P(X=10) = 0{,}2, \\ E(X) = 2",
-        "explication": "Même loi que le calcul d'espérance : on réutilise E(X) = 2.",
-        "donnees": [
-          {
-            "symbole": "X",
-            "valeur": "0 ; 10",
-            "couleur": "#F6A5B8"
-          },
-          {
-            "symbole": "p",
-            "valeur": "0,8 ; 0,2",
-            "couleur": "#8FD0A8"
-          }
-        ]
-      },
-      {
-        "titre": "Remplacement",
-        "latex": "E(X^2) = 0^2 \\times 0{,}8 + 10^2 \\times 0{,}2 = 0 + 100 \\times 0{,}2",
-        "explication": "On calcule d'abord le moment d'ordre 2, E(X²).",
-        "donnees": [
-          {
-            "symbole": "X",
-            "valeur": "0² et 10²",
-            "couleur": "#F6A5B8"
-          },
-          {
-            "symbole": "p",
-            "valeur": "0,8 ; 0,2",
-            "couleur": "#8FD0A8"
-          }
-        ]
-      },
-      {
-        "titre": "Calcul intermédiaire",
-        "latex": "E(X^2) = 20, \\quad \\mathrm{Var}(X) = 20 - 2^2 = 20 - 4",
-        "explication": "Puis on retire le carré de l'espérance.",
-        "donnees": [
-          {
-            "symbole": "Var(X)",
-            "valeur": "20 − 4",
-            "couleur": "#F1948A"
-          }
-        ]
-      },
-      {
-        "titre": "Résultat",
-        "latex": "\\mathrm{Var}(X) = 16 \\text{ graines}^2, \\quad \\sigma = \\sqrt{16} = 4 \\text{ graines}",
-        "explication": "Variance 16 (en graines au carré), écart type 4 graines.",
-        "donnees": [
-          {
-            "symbole": "Var(X)",
-            "valeur": "16",
-            "couleur": "#F1948A"
-          },
-          {
-            "symbole": "σ",
-            "valeur": "4 graines",
-            "couleur": "#F1948A"
-          }
-        ]
-      },
-      {
-        "titre": "Interprétation",
-        "latex": "E(X) = 2, \\quad \\sigma = 4",
-        "explication": "L'écart type (4) dépasse la moyenne (2) : la production est très irrégulière, ce que la seule moyenne cachait.",
-        "donnees": [
-          {
-            "symbole": "E(X)",
-            "valeur": "2",
-            "couleur": "#7FC8BC"
-          },
-          {
-            "symbole": "σ",
-            "valeur": "4",
-            "couleur": "#F1948A"
-          }
-        ]
-      }
-    ],
-    "interpretationBio": "Deux traitements de même production moyenne mais d'écarts types différents ne se valent pas : le plus régulier (petit σ) est souvent préférable en pratique agronomique."
-  },
-  {
-    "id": "bernoulli-germination",
-    "titre": "Bernoulli : une graine germe ou non",
-    "chapitre": "c4",
-    "etapes": [
-      {
-        "titre": "Formule générale",
-        "latex": "P(X=1) = p, \\quad P(X=0) = 1-p, \\quad E(X) = p, \\quad \\mathrm{Var}(X) = p(1-p)",
-        "explication": "Un seul essai codé 1 (succès) / 0 (échec) : c'est la loi de Bernoulli de paramètre p.",
-        "donnees": [
-          {
-            "symbole": "X",
-            "valeur": "1 = germe, 0 = non",
-            "couleur": "#F6A5B8"
-          },
-          {
-            "symbole": "p",
-            "valeur": "probabilité de germer",
-            "couleur": "#8FD0A8"
-          }
-        ]
-      },
-      {
-        "titre": "Symboles",
-        "latex": "p = P(\\text{germination}), \\quad 1-p = P(\\text{non-germination})",
-        "explication": "« Succès » est une convention de codage : ici, germer.",
-        "donnees": [
-          {
-            "symbole": "p",
-            "valeur": "succès",
-            "couleur": "#8FD0A8"
-          },
-          {
-            "symbole": "1-p",
-            "valeur": "échec",
-            "couleur": "#F2D492"
-          }
-        ]
-      },
-      {
-        "titre": "Données",
-        "latex": "p = 0{,}8, \\quad 1-p = 0{,}2",
-        "explication": "La graine germe avec probabilité 0,8.",
-        "donnees": [
-          {
-            "symbole": "p",
-            "valeur": "0,8",
-            "couleur": "#8FD0A8"
-          },
-          {
-            "symbole": "1-p",
-            "valeur": "0,2",
-            "couleur": "#F2D492"
-          }
-        ]
-      },
-      {
-        "titre": "Remplacement",
-        "latex": "E(X) = 1 \\times 0{,}8 + 0 \\times 0{,}2 = 0{,}8",
-        "explication": "L'espérance d'une Bernoulli est simplement p.",
-        "donnees": [
-          {
-            "symbole": "E(X)",
-            "valeur": "0,8",
-            "couleur": "#7FC8BC"
-          },
-          {
-            "symbole": "p",
-            "valeur": "0,8",
-            "couleur": "#8FD0A8"
-          }
-        ]
-      },
-      {
-        "titre": "Calcul intermédiaire",
-        "latex": "\\mathrm{Var}(X) = p(1-p) = 0{,}8 \\times 0{,}2 = 0{,}16",
-        "explication": "La variance est le produit des deux probabilités.",
-        "donnees": [
-          {
-            "symbole": "Var(X)",
-            "valeur": "0,16",
-            "couleur": "#F1948A"
-          },
-          {
-            "symbole": "p",
-            "valeur": "0,8",
-            "couleur": "#8FD0A8"
-          },
-          {
-            "symbole": "1-p",
-            "valeur": "0,2",
-            "couleur": "#F2D492"
-          }
-        ]
-      },
-      {
-        "titre": "Résultat",
-        "latex": "E(X) = 0{,}8, \\quad \\mathrm{Var}(X) = 0{,}16, \\quad \\sigma = \\sqrt{0{,}16} = 0{,}4",
-        "explication": "Espérance 0,8, écart type 0,4.",
-        "donnees": [
-          {
-            "symbole": "E(X)",
-            "valeur": "0,8",
-            "couleur": "#7FC8BC"
-          },
-          {
-            "symbole": "σ",
-            "valeur": "0,4",
-            "couleur": "#F1948A"
-          }
-        ]
-      },
-      {
-        "titre": "Interprétation",
-        "latex": "E(X) = 0{,}8 = 80\\,\\% \\text{ de germination en moyenne}",
-        "explication": "0,8 « germination » par graine est une proportion moyenne, pas un nombre de graines.",
-        "donnees": [
-          {
-            "symbole": "p",
-            "valeur": "80 %",
-            "couleur": "#8FD0A8"
-          }
-        ]
-      }
-    ],
-    "interpretationBio": "Graine qui germe, plante infectée, colonie présente : la Bernoulli est la brique de base. En additionnant n indicatrices indépendantes, on obtient la loi binomiale."
-  },
-  {
-    "id": "binomiale-graines",
-    "titre": "Binomiale : exactement 3 graines germées sur 5",
-    "chapitre": "c4",
-    "etapes": [
-      {
-        "titre": "Formule générale",
-        "latex": "P(Y=k) = C(n,k)\\, p^k (1-p)^{n-k}",
-        "explication": "n essais indépendants de même p, n fixé : Y, le nombre de succès, suit la loi binomiale B(n,p).",
-        "donnees": [
-          {
-            "symbole": "Y",
-            "valeur": "graines germées",
-            "couleur": "#F6A5B8"
-          },
-          {
-            "symbole": "n",
-            "valeur": "essais",
-            "couleur": "#F9C784"
-          },
-          {
-            "symbole": "p",
-            "valeur": "probabilité par graine",
-            "couleur": "#8FD0A8"
-          },
-          {
-            "symbole": "k",
-            "valeur": "succès comptés",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Symboles",
-        "latex": "C(n,k) = \\text{choix des positions des } k \\text{ succès}",
-        "explication": "p^k(1-p)^(n−k) est la probabilité d'une suite précise ; C(n,k) compte combien de suites conviennent.",
-        "donnees": [
-          {
-            "symbole": "k",
-            "valeur": "positions des succès",
-            "couleur": "#C9A7EB"
-          },
-          {
-            "symbole": "n",
-            "valeur": "5 graines",
-            "couleur": "#F9C784"
-          }
-        ]
-      },
-      {
-        "titre": "Données",
-        "latex": "n = 5, \\quad p = 0{,}6, \\quad k = 3",
-        "explication": "5 graines indépendantes, chacune germe avec probabilité 0,6 ; on veut exactement 3 germinations.",
-        "donnees": [
-          {
-            "symbole": "n",
-            "valeur": "5",
-            "couleur": "#F9C784"
-          },
-          {
-            "symbole": "p",
-            "valeur": "0,6",
-            "couleur": "#8FD0A8"
-          },
-          {
-            "symbole": "k",
-            "valeur": "3",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Remplacement",
-        "latex": "P(Y=3) = C(5,3) \\times 0{,}6^3 \\times 0{,}4^{2}",
-        "explication": "3 succès (0,6³) et 2 échecs (0,4²), dans n'importe quel ordre.",
-        "donnees": [
-          {
-            "symbole": "n",
-            "valeur": "5",
-            "couleur": "#F9C784"
-          },
-          {
-            "symbole": "p",
-            "valeur": "0,6",
-            "couleur": "#8FD0A8"
-          },
-          {
-            "symbole": "1-p",
-            "valeur": "0,4",
-            "couleur": "#F2D492"
-          },
-          {
-            "symbole": "k",
-            "valeur": "3",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Calcul intermédiaire",
-        "latex": "C(5,3) = 10, \\quad 0{,}6^3 = 0{,}216, \\quad 0{,}4^2 = 0{,}16",
-        "explication": "10 suites possibles avec 3 succès ; chaque suite précise a probabilité 0,216 × 0,16.",
-        "donnees": [
-          {
-            "symbole": "k",
-            "valeur": "C(5,3) = 10",
-            "couleur": "#C9A7EB"
-          },
-          {
-            "symbole": "p",
-            "valeur": "0,6³ = 0,216",
-            "couleur": "#8FD0A8"
-          },
-          {
-            "symbole": "1-p",
-            "valeur": "0,4² = 0,16",
-            "couleur": "#F2D492"
-          }
-        ]
-      },
-      {
-        "titre": "Résultat",
-        "latex": "P(Y=3) = 10 \\times 0{,}216 \\times 0{,}16 = 0{,}3456 \\approx 34{,}6\\,\\%",
-        "explication": "Environ 35 % de chances d'obtenir exactement 3 germinations sur 5.",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "34,6 %",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Interprétation",
-        "latex": "E(Y) = np = 3, \\quad \\mathrm{Var}(Y) = np(1-p) = 1{,}2",
-        "explication": "3 germinations est aussi la valeur moyenne attendue : c'est le résultat le plus probable, sans être certain.",
-        "donnees": [
-          {
-            "symbole": "E(X)",
-            "valeur": "E(Y) = 3",
-            "couleur": "#7FC8BC"
-          },
-          {
-            "symbole": "Var(X)",
-            "valeur": "Var(Y) = 1,2",
-            "couleur": "#F1948A"
-          }
-        ]
-      }
-    ],
-    "interpretationBio": "Nombre de graines germées parmi n, de plantes infectées parmi n : le modèle binomial suppose des individus indépendants de même probabilité. Si les graines se font concurrence, l'hypothèse tombe."
-  },
-  {
-    "id": "geometrique-premiere-germination",
-    "titre": "Géométrique : la première germination au 3e essai",
-    "chapitre": "c4",
-    "etapes": [
-      {
-        "titre": "Formule générale",
-        "latex": "P(X=k) = (1-p)^{k-1} p",
-        "explication": "On répète jusqu'au premier succès : X est son rang, succès inclus. D'abord k−1 échecs, puis un succès.",
-        "donnees": [
-          {
-            "symbole": "X",
-            "valeur": "rang du 1er succès",
-            "couleur": "#F6A5B8"
-          },
-          {
-            "symbole": "p",
-            "valeur": "probabilité par essai",
-            "couleur": "#8FD0A8"
-          },
-          {
-            "symbole": "k",
-            "valeur": "rang cherché",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Symboles",
-        "latex": "q = 1-p = \\text{probabilité d'échec à chaque essai}",
-        "explication": "Le support est {1, 2, 3, …} sans maximum : on peut attendre longtemps.",
-        "donnees": [
-          {
-            "symbole": "1-p",
-            "valeur": "q, échec",
-            "couleur": "#F2D492"
-          },
-          {
-            "symbole": "k",
-            "valeur": "≥ 1",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Données",
-        "latex": "p = 0{,}25, \\quad q = 0{,}75, \\quad k = 3",
-        "explication": "Chaque graine testée germe avec probabilité 0,25, indépendamment ; on veut la première germination au 3e essai.",
-        "donnees": [
-          {
-            "symbole": "p",
-            "valeur": "0,25",
-            "couleur": "#8FD0A8"
-          },
-          {
-            "symbole": "1-p",
-            "valeur": "0,75",
-            "couleur": "#F2D492"
-          },
-          {
-            "symbole": "k",
-            "valeur": "3",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Remplacement",
-        "latex": "P(X=3) = 0{,}75^{3-1} \\times 0{,}25 = 0{,}75^2 \\times 0{,}25",
-        "explication": "Deux échecs (0,75²) puis un succès (0,25), dans cet ordre précis.",
-        "donnees": [
-          {
-            "symbole": "1-p",
-            "valeur": "0,75²",
-            "couleur": "#F2D492"
-          },
-          {
-            "symbole": "p",
-            "valeur": "0,25",
-            "couleur": "#8FD0A8"
-          }
-        ]
-      },
-      {
-        "titre": "Calcul intermédiaire",
-        "latex": "0{,}75^2 = 0{,}5625, \\quad 0{,}5625 \\times 0{,}25 = 0{,}140625",
-        "explication": "On multiplie le long de la séquence échec-échec-succès.",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "0,5625 × 0,25",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Résultat",
-        "latex": "P(X=3) \\approx 0{,}141 = 14{,}1\\,\\%",
-        "explication": "Environ 14 % de chances que la première germination arrive exactement au 3e essai.",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "14,1 %",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Interprétation",
-        "latex": "E(X) = \\dfrac{1}{p} = 4, \\quad \\mathrm{Var}(X) = \\dfrac{1-p}{p^2} = 12",
-        "explication": "En moyenne, il faut tester 4 graines pour la première germination, avec une forte variabilité (variance 12).",
-        "donnees": [
-          {
-            "symbole": "E(X)",
-            "valeur": "4 essais",
-            "couleur": "#7FC8BC"
-          },
-          {
-            "symbole": "Var(X)",
-            "valeur": "12",
-            "couleur": "#F1948A"
-          }
-        ]
-      }
-    ],
-    "interpretationBio": "Nombre de prélèvements avant le premier individu positif, d'essais avant la première germination : la géométrique modélise l'attente. Contrairement à la binomiale, n n'est pas fixé à l'avance."
-  },
-  {
-    "id": "hypergeometrique-plantules",
-    "titre": "Hypergéométrique : 1 plantule malade parmi 2 prélevées",
-    "chapitre": "c4",
-    "etapes": [
-      {
-        "titre": "Formule générale",
-        "latex": "P(X=k) = \\dfrac{C(K,k)\\, C(N-K,\\, n-k)}{C(N,n)}",
-        "explication": "Échantillon sans remise dans une population finie : cas favorables sur cas possibles, en combinaisons.",
-        "donnees": [
-          {
-            "symbole": "N",
-            "valeur": "population",
-            "couleur": "#F9C784"
-          },
-          {
-            "symbole": "K",
-            "valeur": "succès dans la population",
-            "couleur": "#8FD0A8"
-          },
-          {
-            "symbole": "n",
-            "valeur": "échantillon",
-            "couleur": "#F9C784"
-          },
-          {
-            "symbole": "k",
-            "valeur": "succès prélevés",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Symboles",
-        "latex": "N = \\text{lot total}, \\ K = \\text{malades du lot}, \\ n = \\text{prélevées}",
-        "explication": "Le numérateur choisit k malades parmi K et n−k saines parmi N−K ; le dénominateur choisit n plantules parmi N.",
-        "donnees": [
-          {
-            "symbole": "N",
-            "valeur": "5 plantules",
-            "couleur": "#F9C784"
-          },
-          {
-            "symbole": "K",
-            "valeur": "2 malades",
-            "couleur": "#8FD0A8"
-          },
-          {
-            "symbole": "n",
-            "valeur": "2 prélevées",
-            "couleur": "#F9C784"
-          }
-        ]
-      },
-      {
-        "titre": "Données",
-        "latex": "N = 5, \\quad K = 2, \\quad n = 2, \\quad k = 1",
-        "explication": "Lot de 5 plantules dont 2 malades ; on en prélève 2 sans remise et on veut exactement 1 malade.",
-        "donnees": [
-          {
-            "symbole": "N",
-            "valeur": "5",
-            "couleur": "#F9C784"
-          },
-          {
-            "symbole": "K",
-            "valeur": "2",
-            "couleur": "#8FD0A8"
-          },
-          {
-            "symbole": "n",
-            "valeur": "2",
-            "couleur": "#F9C784"
-          },
-          {
-            "symbole": "k",
-            "valeur": "1",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Remplacement",
-        "latex": "P(X=1) = \\dfrac{C(2,1) \\times C(3,1)}{C(5,2)}",
-        "explication": "1 malade parmi les 2, 1 saine parmi les 3, sur tous les couples possibles.",
-        "donnees": [
-          {
-            "symbole": "K",
-            "valeur": "C(2,1)",
-            "couleur": "#8FD0A8"
-          },
-          {
-            "symbole": "N",
-            "valeur": "C(5,2)",
-            "couleur": "#F9C784"
-          }
-        ]
-      },
-      {
-        "titre": "Calcul intermédiaire",
-        "latex": "C(2,1) = 2, \\quad C(3,1) = 3, \\quad C(5,2) = 10 \\;\\Rightarrow\\; P(X=1) = \\dfrac{2 \\times 3}{10}",
-        "explication": "6 couples favorables sur 10 couples possibles.",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "$\\dfrac{6}{10}$",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Résultat",
-        "latex": "P(X=1) = \\dfrac{6}{10} = \\dfrac{3}{5} = 0{,}60 = 60\\,\\%",
-        "explication": "60 % de chances de prélever exactement 1 plantule malade.",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "60 %",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Interprétation",
-        "latex": "E(X) = \\dfrac{nK}{N} = \\dfrac{4}{5} = 0{,}8, \\quad \\mathrm{Var}(X) = 0{,}36",
-        "explication": "En moyenne 0,8 malade par prélèvement. Sans remise, la variance (0,36) est plus faible qu'avec remise (0,48) : facteur de correction $\\dfrac{N-n}{N-1}$ = $\\dfrac{3}{4}$.",
-        "donnees": [
-          {
-            "symbole": "E(X)",
-            "valeur": "0,8",
-            "couleur": "#7FC8BC"
-          },
-          {
-            "symbole": "Var(X)",
-            "valeur": "0,36",
-            "couleur": "#F1948A"
-          }
-        ]
-      }
-    ],
-    "interpretationBio": "Prélever des individus dans un lot fini connu sans les remettre (analyse destructive) relève de l'hypergéométrique, pas de la binomiale : la composition du lot change après chaque prélèvement."
-  },
-  {
-    "id": "poisson-colonies",
-    "titre": "Poisson : aucune colonie sur la boîte",
-    "chapitre": "c5",
-    "etapes": [
-      {
-        "titre": "Formule générale",
-        "latex": "P(X=k) = e^{-\\lambda} \\dfrac{\\lambda^k}{k!}",
-        "explication": "X compte des événements sur une exposition (durée, surface, volume) à taux constant : loi de Poisson de paramètre λ.",
-        "donnees": [
-          {
-            "symbole": "X",
-            "valeur": "colonies comptées",
-            "couleur": "#F6A5B8"
-          },
-          {
-            "symbole": "λ",
-            "valeur": "moyenne par boîte",
-            "couleur": "#C9A7EB"
-          },
-          {
-            "symbole": "k",
-            "valeur": "nombre compté",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Symboles",
-        "latex": "\\lambda = \\text{nombre moyen d'événements sur l'exposition}",
-        "explication": "Particularité : E(X) = Var(X) = λ. λ grandit proportionnellement à la durée, la surface ou le volume.",
-        "donnees": [
-          {
-            "symbole": "λ",
-            "valeur": "moyenne = variance",
-            "couleur": "#C9A7EB"
-          },
-          {
-            "symbole": "k",
-            "valeur": "0, 1, 2, …",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Données",
-        "latex": "\\lambda = 2 \\text{ colonies par boîte}, \\quad k = 0",
-        "explication": "Une boîte reçoit en moyenne 2 colonies ; on veut la probabilité qu'elle reste vide.",
-        "donnees": [
-          {
-            "symbole": "λ",
-            "valeur": "2",
-            "couleur": "#C9A7EB"
-          },
-          {
-            "symbole": "k",
-            "valeur": "0",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Remplacement",
-        "latex": "P(X=0) = e^{-2} \\times \\dfrac{2^0}{0!} = e^{-2}",
-        "explication": "Pour k = 0, λ⁰ = 1 et 0! = 1 : il ne reste que e^(−λ).",
-        "donnees": [
-          {
-            "symbole": "λ",
-            "valeur": "e^(−2)",
-            "couleur": "#C9A7EB"
-          },
-          {
-            "symbole": "k",
-            "valeur": "0",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Calcul intermédiaire",
-        "latex": "e^{-2} \\approx 0{,}1353",
-        "explication": "Valeur lue à la calculatrice : e ≈ 2,718, donc e^(−2) = 1/e².",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "≈ 0,1353",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Résultat",
-        "latex": "P(X=0) \\approx 0{,}135 = 13{,}5\\,\\%",
-        "explication": "Environ 13,5 % des boîtes resteront sans colonie, malgré une moyenne de 2.",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "13,5 %",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Interprétation",
-        "latex": "P(X \\geq 1) = 1 - e^{-2} \\approx 0{,}865 = 86{,}5\\,\\%",
-        "explication": "Par le contraire, 86,5 % des boîtes auront au moins une colonie. Pour une surface double, λ vaudrait 4 et P(0) tomberait à e^(−4) ≈ 1,8 %.",
-        "donnees": [
-          {
-            "symbole": "λ",
-            "valeur": "2, ou 4 si surface double",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      }
-    ],
-    "interpretationBio": "Colonies sur une boîte de Pétri, mutations sur un fragment, individus dans un quadrat : Poisson compte les événements dispersés. Adapter λ à l'exposition (surface, durée) est le réflexe clé, unités cohérentes."
-  },
-  {
-    "id": "moyenne-mediane-colonies",
-    "titre": "Moyenne et médiane : décrire des comptages observés",
-    "chapitre": "c5",
-    "etapes": [
-      {
-        "titre": "Formule générale",
-        "latex": "\\bar{x} = \\dfrac{x_1 + \\cdots + x_n}{n}, \\quad \\text{médiane} = \\text{valeur centrale de la série triée}",
-        "explication": "La moyenne additionne tout et divise par l'effectif ; la médiane (complément descriptif) coupe la série triée en deux moitiés.",
-        "donnees": [
-          {
-            "symbole": "x̄",
-            "valeur": "moyenne empirique",
-            "couleur": "#7FC8BC"
-          },
-          {
-            "symbole": "médiane",
-            "valeur": "valeur centrale",
-            "couleur": "#C9A7EB"
-          },
-          {
-            "symbole": "n",
-            "valeur": "effectif",
-            "couleur": "#F9C784"
-          }
-        ]
-      },
-      {
-        "titre": "Symboles",
-        "latex": "n = \\text{nombre d'observations}, \\quad x_i = \\text{comptage de la boîte } i",
-        "explication": "x̄ décrit les données observées : ce n'est pas un paramètre théorique comme λ.",
-        "donnees": [
-          {
-            "symbole": "n",
-            "valeur": "5 boîtes",
-            "couleur": "#F9C784"
-          },
-          {
-            "symbole": "x̄",
-            "valeur": "à calculer",
-            "couleur": "#7FC8BC"
-          }
-        ]
-      },
-      {
-        "titre": "Données",
-        "latex": "\\text{colonies par boîte} : 1,\\ 2,\\ 2,\\ 3,\\ 7 \\quad (n = 5)",
-        "explication": "Exemple illustratif : 5 boîtes, dont une très chargée (7 colonies). La série est déjà triée.",
-        "donnees": [
-          {
-            "symbole": "n",
-            "valeur": "5",
-            "couleur": "#F9C784"
-          },
-          {
-            "symbole": "X",
-            "valeur": "1, 2, 2, 3, 7",
-            "couleur": "#F6A5B8"
-          }
-        ]
-      },
-      {
-        "titre": "Remplacement",
-        "latex": "\\bar{x} = \\dfrac{1 + 2 + 2 + 3 + 7}{5}",
-        "explication": "On additionne les 5 comptages, puis on divise par 5.",
-        "donnees": [
-          {
-            "symbole": "x̄",
-            "valeur": "somme / 5",
-            "couleur": "#7FC8BC"
-          },
-          {
-            "symbole": "n",
-            "valeur": "5",
-            "couleur": "#F9C784"
-          }
-        ]
-      },
-      {
-        "titre": "Calcul intermédiaire",
-        "latex": "1 + 2 + 2 + 3 + 7 = 15, \\quad \\bar{x} = \\dfrac{15}{5} = 3",
-        "explication": "La boîte à 7 colonies tire la moyenne vers le haut.",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "$\\dfrac{15}{5}$",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Résultat",
-        "latex": "\\bar{x} = 3 \\text{ colonies}, \\quad \\text{médiane} = 2 \\text{ colonies}",
-        "explication": "Moyenne 3, médiane 2 (3e valeur de la série triée : deux boîtes en dessous, deux au-dessus).",
-        "donnees": [
-          {
-            "symbole": "x̄",
-            "valeur": "3",
-            "couleur": "#7FC8BC"
-          },
-          {
-            "symbole": "médiane",
-            "valeur": "2",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      },
-      {
-        "titre": "Interprétation",
-        "latex": "\\bar{x} = 3 > \\text{médiane} = 2",
-        "explication": "L'écart moyenne-médiane signale une valeur extrême. Décrire avant de modéliser : une moyenne observée ne prouve pas qu'un modèle (Poisson ou autre) s'applique.",
-        "donnees": [
-          {
-            "symbole": "x̄",
-            "valeur": "sensible aux extrêmes",
-            "couleur": "#7FC8BC"
-          },
-          {
-            "symbole": "médiane",
-            "valeur": "robuste",
-            "couleur": "#C9A7EB"
-          }
-        ]
-      }
-    ],
-    "interpretationBio": "En biologie, on observe d'abord (comptages par boîte ou par parcelle), on décrit moyenne, médiane et dispersion, puis seulement on choisit un modèle. Une boîte exceptionnellement chargée ne doit pas résumer à elle seule l'expérience."
-  },
-  {
-    "id": "uniforme-attente",
-    "titre": "Uniforme continue : attendre entre 2 et 5 minutes",
-    "chapitre": "c5",
-    "etapes": [
-      {
-        "titre": "Formule générale",
-        "latex": "P(\\text{intervalle}) = \\dfrac{\\text{longueur de l'intervalle}}{b-a}, \\quad f(t) = \\dfrac{1}{b-a}",
-        "explication": "T uniforme sur [a,b] : aucune zone n'est favorisée, seule la longueur compte. La probabilité est une aire sous la densité.",
-        "donnees": [
-          {
-            "symbole": "a",
-            "valeur": "début du support",
-            "couleur": "#8EC3E8"
-          },
-          {
-            "symbole": "b",
-            "valeur": "fin du support",
-            "couleur": "#F2D492"
-          },
-          {
-            "symbole": "T",
-            "valeur": "temps d'attente",
-            "couleur": "#8EC3E8"
-          }
-        ]
-      },
-      {
-        "titre": "Symboles",
-        "latex": "[a,b] = \\text{support}, \\quad f(t) = \\text{hauteur de la densité}",
-        "explication": "f(t) est une hauteur, jamais une probabilité ; un point seul a probabilité 0 sans être impossible.",
-        "donnees": [
-          {
-            "symbole": "a",
-            "valeur": "0 min",
-            "couleur": "#8EC3E8"
-          },
-          {
-            "symbole": "b",
-            "valeur": "10 min",
-            "couleur": "#F2D492"
-          }
-        ]
-      },
-      {
-        "titre": "Données",
-        "latex": "T \\text{ uniforme sur } [0,10] \\text{ min}, \\quad \\text{intervalle } [2,5]",
-        "explication": "Bus toutes les 10 minutes : l'attente est uniformément répartie entre 0 et 10 minutes.",
-        "donnees": [
-          {
-            "symbole": "a",
-            "valeur": "0",
-            "couleur": "#8EC3E8"
-          },
-          {
-            "symbole": "b",
-            "valeur": "10",
-            "couleur": "#F2D492"
-          },
-          {
-            "symbole": "T",
-            "valeur": "[2, 5]",
-            "couleur": "#8EC3E8"
-          }
-        ]
-      },
-      {
-        "titre": "Remplacement",
-        "latex": "P(2 \\leq T \\leq 5) = \\dfrac{5 - 2}{10 - 0} = \\dfrac{3}{10}",
-        "explication": "Longueur favorable (3 minutes) divisée par longueur totale (10 minutes).",
-        "donnees": [
-          {
-            "symbole": "T",
-            "valeur": "longueur 3",
-            "couleur": "#8EC3E8"
-          },
-          {
-            "symbole": "b",
-            "valeur": "longueur totale 10",
-            "couleur": "#F2D492"
-          }
-        ]
-      },
-      {
-        "titre": "Calcul intermédiaire",
-        "latex": "P(2 \\leq T \\leq 5) = \\dfrac{3}{10} = 0{,}30",
-        "explication": "Même résultat par l'aire : rectangle de largeur 3 et de hauteur f = $\\dfrac{1}{10}$, aire $\\dfrac{3}{10}$.",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "$\\dfrac{3}{10}$",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Résultat",
-        "latex": "P(2 \\leq T \\leq 5) = 0{,}30 = 30\\,\\%",
-        "explication": "30 % de chances d'attendre entre 2 et 5 minutes.",
-        "donnees": [
-          {
-            "symbole": "résultat",
-            "valeur": "30 %",
-            "couleur": "#A8D8A8"
-          }
-        ]
-      },
-      {
-        "titre": "Interprétation",
-        "latex": "E(T) = \\dfrac{a+b}{2} = 5 \\text{ min}, \\quad \\mathrm{Var}(T) = \\dfrac{(b-a)^2}{12} = \\dfrac{25}{3}, \\quad \\sigma \\approx 2{,}89 \\text{ min}",
-        "explication": "Attente moyenne 5 minutes (le milieu), écart type environ 2,89 minutes. Un intervalle de même longueur ailleurs, par exemple [6,9], a la même probabilité 0,30.",
-        "donnees": [
-          {
-            "symbole": "E(X)",
-            "valeur": "E(T) = 5 min",
-            "couleur": "#7FC8BC"
-          },
-          {
-            "symbole": "σ",
-            "valeur": "≈ 2,89 min",
-            "couleur": "#F1948A"
-          }
-        ]
-      }
-    ],
-    "interpretationBio": "Position d'une mutation supposée uniformément répartie le long d'un fragment : la probabilité qu'elle tombe dans une région est proportionnelle à la longueur de la région, où qu'elle se trouve."
-  }
+ {
+  "id": "equiprobabilite-de",
+  "titre": "Équiprobabilité : obtenir un nombre pair au dé",
+  "chapitre": "c1",
+  "etapes": [
+   {
+    "titre": "Formule générale",
+    "latex": "P(A) = \\dfrac{\\text{cas favorables}}{\\text{cas possibles}}",
+    "explication": "Quand toutes les issues ont la même chance, la probabilité est une simple proportion de cas.",
+    "donnees": [
+     {
+      "symbole": "A",
+      "valeur": "nombre pair",
+      "couleur": "#F6A5B8"
+     }
+    ]
+   },
+   {
+    "titre": "Symboles",
+    "latex": "\\Omega = \\{1,2,3,4,5,6\\}, \\quad A = \\{2,4,6\\}",
+    "explication": "Ω liste tous les résultats possibles ; A ne garde que ceux qui nous intéressent, les nombres pairs.",
+    "donnees": [
+     {
+      "symbole": "Ω",
+      "valeur": "6 issues",
+      "couleur": "#D9D2E9"
+     },
+     {
+      "symbole": "A",
+      "valeur": "{2, 4, 6}",
+      "couleur": "#F6A5B8"
+     }
+    ]
+   },
+   {
+    "titre": "Données",
+    "latex": "\\text{favorables} = 3, \\quad \\text{possibles} = 6",
+    "explication": "On compte : 3 nombres pairs parmi 6 faces, et le dé est équilibré donc équiprobable.",
+    "donnees": [
+     {
+      "symbole": "A",
+      "valeur": "3 cas favorables",
+      "couleur": "#F6A5B8"
+     },
+     {
+      "symbole": "Ω",
+      "valeur": "6 cas possibles",
+      "couleur": "#D9D2E9"
+     }
+    ]
+   },
+   {
+    "titre": "Remplacement",
+    "latex": "P(A) = \\dfrac{3}{6}",
+    "explication": "On remplace chaque mot de la formule par son nombre.",
+    "donnees": [
+     {
+      "symbole": "A",
+      "valeur": "3",
+      "couleur": "#F6A5B8"
+     },
+     {
+      "symbole": "Ω",
+      "valeur": "6",
+      "couleur": "#D9D2E9"
+     }
+    ]
+   },
+   {
+    "titre": "Calcul intermédiaire",
+    "latex": "P(A) = \\dfrac{3 \\div 3}{6 \\div 3} = \\dfrac{1}{2}",
+    "explication": "On simplifie la fraction en divisant haut et bas par 3.",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "$\\dfrac{1}{2}$",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Résultat",
+    "latex": "P(A) = \\dfrac{1}{2} = 0{,}5 = 50\\,\\%",
+    "explication": "Une chance sur deux d'obtenir un nombre pair.",
+    "donnees": [
+     {
+      "symbole": "P(A)",
+      "valeur": "0,5",
+      "couleur": "#F6A5B8"
+     }
+    ]
+   },
+   {
+    "titre": "Interprétation",
+    "latex": "P(A) = 0{,}5",
+    "explication": "Sur un grand nombre de lancers, environ la moitié des résultats seront pairs. Attention : favorables/possibles ne marche que si les issues sont équiprobables.",
+    "donnees": [
+     {
+      "symbole": "P(A)",
+      "valeur": "50 %",
+      "couleur": "#F6A5B8"
+     }
+    ]
+   }
+  ],
+  "interpretationBio": "Pour une graine, Ω = {germe, ne germe pas} : deux issues, mais pas forcément équiprobables. On ne peut donc pas conclure $\\dfrac{1}{2}$ sans information sur la probabilité de germination."
+ },
+ {
+  "id": "combinaison-graines",
+  "titre": "Combinaison : choisir 2 graines parmi 5",
+  "chapitre": "c1",
+  "etapes": [
+   {
+    "titre": "Formule générale",
+    "latex": "C(n,k) = \\dfrac{n!}{k!\\,(n-k)!}",
+    "explication": "Choisir k éléments parmi n sans rôles : l'ordre ne compte pas, c'est une combinaison.",
+    "donnees": [
+     {
+      "symbole": "n",
+      "valeur": "éléments au total",
+      "couleur": "#F9C784"
+     },
+     {
+      "symbole": "k",
+      "valeur": "éléments choisis",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Symboles",
+    "latex": "n = \\text{taille du lot}, \\quad k = \\text{taille du choix}",
+    "explication": "n! (factorielle) est le produit n × (n−1) × … × 1.",
+    "donnees": [
+     {
+      "symbole": "n",
+      "valeur": "5 graines",
+      "couleur": "#F9C784"
+     },
+     {
+      "symbole": "k",
+      "valeur": "2 à choisir",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Données",
+    "latex": "n = 5, \\quad k = 2",
+    "explication": "On veut des lots de 2 graines prises dans un lot de 5, sans rôle particulier pour chaque graine.",
+    "donnees": [
+     {
+      "symbole": "n",
+      "valeur": "5",
+      "couleur": "#F9C784"
+     },
+     {
+      "symbole": "k",
+      "valeur": "2",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Remplacement",
+    "latex": "C(5,2) = \\dfrac{5!}{2!\\,(5-2)!} = \\dfrac{5!}{2!\\,3!}",
+    "explication": "On remplace n et k dans la formule.",
+    "donnees": [
+     {
+      "symbole": "n",
+      "valeur": "5",
+      "couleur": "#F9C784"
+     },
+     {
+      "symbole": "k",
+      "valeur": "2",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Calcul intermédiaire",
+    "latex": "C(5,2) = \\dfrac{5 \\times 4}{2 \\times 1} = \\dfrac{20}{2}",
+    "explication": "Le 3! du bas se simplifie avec le début de 5! : il reste (5 × 4)/(2 × 1).",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "$\\dfrac{20}{2}$",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Résultat",
+    "latex": "C(5,2) = 10",
+    "explication": "Il existe 10 lots différents de 2 graines.",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "10 lots",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Interprétation",
+    "latex": "C(5,2) = 10 \\quad \\text{et non} \\quad A(5,2) = 20",
+    "explication": "Si les deux graines avaient des rôles différents (traitement / témoin), chaque lot compterait double : ce serait un arrangement, 20 possibilités.",
+    "donnees": [
+     {
+      "symbole": "n",
+      "valeur": "5",
+      "couleur": "#F9C784"
+     },
+     {
+      "symbole": "k",
+      "valeur": "2",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   }
+  ],
+  "interpretationBio": "Choisir 2 plantes témoins parmi 5 sans rôles donne 10 choix possibles. Attribuer « traitement » à l'une et « témoin » à l'autre en donne 20, car échanger les rôles change l'expérience."
+ },
+ {
+  "id": "union-symptomes",
+  "titre": "« Ou » inclusif : au moins un symptôme",
+  "chapitre": "c1",
+  "etapes": [
+   {
+    "titre": "Formule générale",
+    "latex": "P(A \\cup B) = P(A) + P(B) - P(A \\cap B)",
+    "explication": "« A ou B » en probabilités inclut le cas « les deux » : on additionne, puis on retire la partie comptée deux fois.",
+    "donnees": [
+     {
+      "symbole": "A",
+      "valeur": "symptôme A",
+      "couleur": "#F6A5B8"
+     },
+     {
+      "symbole": "B",
+      "valeur": "symptôme B",
+      "couleur": "#8EC3E8"
+     }
+    ]
+   },
+   {
+    "titre": "Symboles",
+    "latex": "A \\cup B = \\text{au moins l'un des deux}, \\quad A \\cap B = \\text{les deux à la fois}",
+    "explication": "∪ se lit « ou », ∩ se lit « et ».",
+    "donnees": [
+     {
+      "symbole": "A",
+      "valeur": "∪ : ou",
+      "couleur": "#F6A5B8"
+     },
+     {
+      "symbole": "B",
+      "valeur": "∩ : et",
+      "couleur": "#8EC3E8"
+     }
+    ]
+   },
+   {
+    "titre": "Données",
+    "latex": "100 \\text{ plantes} : 30 \\text{ avec } A, \\ 20 \\text{ avec } B, \\ 10 \\text{ avec les deux}",
+    "explication": "Les 10 plantes avec les deux symptômes appartiennent aux deux groupes.",
+    "donnees": [
+     {
+      "symbole": "A",
+      "valeur": "30 plantes",
+      "couleur": "#F6A5B8"
+     },
+     {
+      "symbole": "B",
+      "valeur": "20 plantes",
+      "couleur": "#8EC3E8"
+     }
+    ]
+   },
+   {
+    "titre": "Remplacement",
+    "latex": "P(A \\cup B) = \\dfrac{30}{100} + \\dfrac{20}{100} - \\dfrac{10}{100}",
+    "explication": "Chaque probabilité est un effectif divisé par 100.",
+    "donnees": [
+     {
+      "symbole": "A",
+      "valeur": "$\\dfrac{30}{100}$",
+      "couleur": "#F6A5B8"
+     },
+     {
+      "symbole": "B",
+      "valeur": "$\\dfrac{20}{100}$",
+      "couleur": "#8EC3E8"
+     }
+    ]
+   },
+   {
+    "titre": "Calcul intermédiaire",
+    "latex": "P(A \\cup B) = \\dfrac{30 + 20 - 10}{100} = \\dfrac{40}{100}",
+    "explication": "Sans le −10, les plantes avec les deux symptômes seraient comptées deux fois.",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "$\\dfrac{40}{100}$",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Résultat",
+    "latex": "P(A \\cup B) = 0{,}40 = 40\\,\\%",
+    "explication": "40 plantes sur 100 ont au moins un symptôme.",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "40 %",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Interprétation",
+    "latex": "30 + 20 - 10 = 40 \\text{ plantes}",
+    "explication": "Le diagramme de Venn le montre : la zone commune des deux cercles ne doit être comptée qu'une fois.",
+    "donnees": [
+     {
+      "symbole": "A",
+      "valeur": "30",
+      "couleur": "#F6A5B8"
+     },
+     {
+      "symbole": "B",
+      "valeur": "20",
+      "couleur": "#8EC3E8"
+     }
+    ]
+   }
+  ],
+  "interpretationBio": "« Plante malade ou carencée » peut cumuler les deux états. Oublier le recouvrement surestime la proportion de plantes atteintes : ici 50 % au lieu de 40 %."
+ },
+ {
+  "id": "conditionnelle-sport-lecture",
+  "titre": "Probabilité conditionnelle : lire parmi les sportifs",
+  "chapitre": "c2",
+  "etapes": [
+   {
+    "titre": "Formule générale",
+    "latex": "P(L \\mid S) = \\dfrac{P(S \\cap L)}{P(S)}",
+    "explication": "« Probabilité de L sachant S » : on se restreint au groupe S, c'est lui le nouveau dénominateur.",
+    "donnees": [
+     {
+      "symbole": "S",
+      "valeur": "sportif",
+      "couleur": "#7FC8BC"
+     },
+     {
+      "symbole": "L",
+      "valeur": "lecteur",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Symboles",
+    "latex": "P(L \\mid S) = \\text{proportion de } L \\text{ dans le groupe } S",
+    "explication": "La barre verticale se lit « sachant » : le groupe après la barre est le groupe de référence.",
+    "donnees": [
+     {
+      "symbole": "S",
+      "valeur": "groupe de référence",
+      "couleur": "#7FC8BC"
+     },
+     {
+      "symbole": "L",
+      "valeur": "événement étudié",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Données",
+    "latex": "20 \\text{ personnes} : 10 \\text{ sportives, dont } 4 \\text{ lisent}",
+    "explication": "Dans le tableau d'effectifs, on ne regarde que la ligne des sportifs.",
+    "donnees": [
+     {
+      "symbole": "S",
+      "valeur": "10 sportifs",
+      "couleur": "#7FC8BC"
+     },
+     {
+      "symbole": "L",
+      "valeur": "4 lecteurs parmi eux",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Remplacement",
+    "latex": "P(L \\mid S) = \\dfrac{\frac{4}{20}}{\frac{10}{20}} = \\dfrac{4}{10}",
+    "explication": "Les /20 se simplifient : il reste l'effectif « S et L » divisé par l'effectif de S.",
+    "donnees": [
+     {
+      "symbole": "S",
+      "valeur": "10",
+      "couleur": "#7FC8BC"
+     },
+     {
+      "symbole": "L",
+      "valeur": "4",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Calcul intermédiaire",
+    "latex": "P(L \\mid S) = \\dfrac{4}{10} = \\dfrac{2}{5}",
+    "explication": "On simplifie la fraction.",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "$\\dfrac{2}{5}$",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Résultat",
+    "latex": "P(L \\mid S) = 0{,}40 = 40\\,\\%",
+    "explication": "Parmi les sportifs, 40 % lisent.",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "40 %",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Interprétation",
+    "latex": "P(L) = \\dfrac{6}{20} = 0{,}30 \\neq P(L \\mid S) = 0{,}40",
+    "explication": "Sur toute la population, la proportion de lecteurs est 30 % ; dans le sous-groupe des sportifs, 40 %. Changer de groupe change la réponse.",
+    "donnees": [
+     {
+      "symbole": "L",
+      "valeur": "30 % au total",
+      "couleur": "#C9A7EB"
+     },
+     {
+      "symbole": "S",
+      "valeur": "40 % chez les sportifs",
+      "couleur": "#7FC8BC"
+     }
+    ]
+   }
+  ],
+  "interpretationBio": "« Parmi les plantes traitées, quelle proportion fleurit ? » n'a pas le même dénominateur que « parmi toutes les plantes, quelle proportion est traitée et fleurit ? ». La conditionnelle force à nommer le groupe de référence."
+ },
+ {
+  "id": "probabilites-totales-arbre",
+  "titre": "Probabilités totales : additionner les chemins de l'arbre",
+  "chapitre": "c2",
+  "etapes": [
+   {
+    "titre": "Formule générale",
+    "latex": "P(L) = P(S)\\,P(L \\mid S) + P(S^c)\\,P(L \\mid S^c)",
+    "explication": "La population se partage en deux groupes S et son contraire : on additionne la contribution de chaque groupe.",
+    "donnees": [
+     {
+      "symbole": "S",
+      "valeur": "sportif",
+      "couleur": "#7FC8BC"
+     },
+     {
+      "symbole": "L",
+      "valeur": "lecteur",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Symboles",
+    "latex": "S^c = \\text{non-sportif}, \\quad P(L \\mid S^c) = \\text{lecteurs parmi les non-sportifs}",
+    "explication": "S et S^c forment une partition : ils couvrent tout le monde sans se recouvrir.",
+    "donnees": [
+     {
+      "symbole": "S",
+      "valeur": "partition S / Sᶜ",
+      "couleur": "#7FC8BC"
+     },
+     {
+      "symbole": "L",
+      "valeur": "résultat cherché",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Données",
+    "latex": "P(S) = \\dfrac{1}{2}, \\ P(L \\mid S) = 0{,}4, \\ P(S^c) = \\dfrac{1}{2}, \\ P(L \\mid S^c) = 0{,}2",
+    "explication": "La moitié de la population est sportive ; 40 % des sportifs lisent, contre 20 % des non-sportifs.",
+    "donnees": [
+     {
+      "symbole": "S",
+      "valeur": "P(S) = 0,5",
+      "couleur": "#7FC8BC"
+     },
+     {
+      "symbole": "L",
+      "valeur": "0,4 et 0,2 selon le groupe",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Remplacement",
+    "latex": "P(L) = 0{,}5 \\times 0{,}4 + 0{,}5 \\times 0{,}2",
+    "explication": "Chaque chemin de l'arbre se multiplie : d'abord le groupe, ensuite le résultat.",
+    "donnees": [
+     {
+      "symbole": "S",
+      "valeur": "0,5",
+      "couleur": "#7FC8BC"
+     },
+     {
+      "symbole": "L",
+      "valeur": "$\\dfrac{0{,}4}{0{,}2}$",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Calcul intermédiaire",
+    "latex": "P(L) = 0{,}20 + 0{,}10",
+    "explication": "Premier chemin : 0,20 de la population est sportive et lectrice. Deuxième : 0,10 est non-sportive et lectrice.",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "0,20 + 0,10",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Résultat",
+    "latex": "P(L) = 0{,}30 = 30\\,\\%",
+    "explication": "30 % de la population lit, ce qui correspond bien aux 6 lecteurs sur 20 du tableau.",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "30 %",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Interprétation",
+    "latex": "P(L) = \\dfrac{6}{20} = 0{,}30 \\ \\checkmark",
+    "explication": "Le calcul par l'arbre retrouve le calcul direct : c'est la vérification à faire systématiquement.",
+    "donnees": [
+     {
+      "symbole": "L",
+      "valeur": "6 lecteurs sur 20",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   }
+  ],
+  "interpretationBio": "Même raisonnement en diagnostic : la probabilité totale d'un symptôme additionne les symptomatiques parmi les malades et parmi les non-malades, pondérés par la taille de chaque groupe."
+ },
+ {
+  "id": "bayes-alerte",
+  "titre": "Bayes : une alerte signifie-t-elle un objet abîmé ?",
+  "chapitre": "c2",
+  "etapes": [
+   {
+    "titre": "Formule générale",
+    "latex": "P(D \\mid T) = \\dfrac{P(D)\\,P(T \\mid D)}{P(T)}",
+    "explication": "Bayes inverse le conditionnement : on connaît P(alerte | abîmé), on veut P(abîmé | alerte).",
+    "donnees": [
+     {
+      "symbole": "D",
+      "valeur": "objet abîmé",
+      "couleur": "#F1948A"
+     },
+     {
+      "symbole": "T",
+      "valeur": "alerte",
+      "couleur": "#8EC3E8"
+     }
+    ]
+   },
+   {
+    "titre": "Symboles",
+    "latex": "P(D) = \\text{a priori}, \\quad P(D \\mid T) = \\text{a posteriori}",
+    "explication": "L'a priori est la fréquence avant le test ; l'a posteriori tient compte du résultat observé.",
+    "donnees": [
+     {
+      "symbole": "D",
+      "valeur": "cause cherchée",
+      "couleur": "#F1948A"
+     },
+     {
+      "symbole": "T",
+      "valeur": "résultat observé",
+      "couleur": "#8EC3E8"
+     }
+    ]
+   },
+   {
+    "titre": "Données",
+    "latex": "P(D) = \\dfrac{4}{20} = 0{,}2, \\quad P(T \\mid D) = \\dfrac{3}{4} = 0{,}75",
+    "explication": "Sur 20 objets, 4 sont abîmés ; le contrôle déclenche une alerte pour 3 d'entre eux.",
+    "donnees": [
+     {
+      "symbole": "D",
+      "valeur": "P(D) = 0,2",
+      "couleur": "#F1948A"
+     },
+     {
+      "symbole": "T",
+      "valeur": "P(T|D) = 0,75",
+      "couleur": "#8EC3E8"
+     }
+    ]
+   },
+   {
+    "titre": "Dénominateur : probabilité totale de l'alerte",
+    "latex": "P(T) = 0{,}2 \\times 0{,}75 + 0{,}8 \\times \\dfrac{3}{16} = 0{,}15 + 0{,}15 = 0{,}30",
+    "explication": "Les alertes viennent des objets abîmés (0,15) mais aussi des objets intacts : 3 fausses alertes sur 16 intacts.",
+    "donnees": [
+     {
+      "symbole": "T",
+      "valeur": "P(T) = 0,30",
+      "couleur": "#8EC3E8"
+     },
+     {
+      "symbole": "D",
+      "valeur": "vraies alertes : 0,15",
+      "couleur": "#F1948A"
+     }
+    ]
+   },
+   {
+    "titre": "Remplacement",
+    "latex": "P(D \\mid T) = \\dfrac{0{,}2 \\times 0{,}75}{0{,}30} = \\dfrac{0{,}15}{0{,}30}",
+    "explication": "Le numérateur est le chemin « abîmé puis alerte » ; le dénominateur, toutes les alertes.",
+    "donnees": [
+     {
+      "symbole": "D",
+      "valeur": "0,15",
+      "couleur": "#F1948A"
+     },
+     {
+      "symbole": "T",
+      "valeur": "0,30",
+      "couleur": "#8EC3E8"
+     }
+    ]
+   },
+   {
+    "titre": "Résultat",
+    "latex": "P(D \\mid T) = 0{,}5 = 50\\,\\%",
+    "explication": "Sachant une alerte, l'objet n'a qu'une chance sur deux d'être réellement abîmé.",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "50 %",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Interprétation",
+    "latex": "P(T \\mid D) = 75\\,\\% \\quad \\text{mais} \\quad P(D \\mid T) = 50\\,\\%",
+    "explication": "Le test détecte 75 % des objets abîmés, pourtant la moitié des alertes sont fausses, car les objets intacts sont beaucoup plus nombreux.",
+    "donnees": [
+     {
+      "symbole": "D",
+      "valeur": "4 abîmés",
+      "couleur": "#F1948A"
+     },
+     {
+      "symbole": "T",
+      "valeur": "6 alertes dont 3 fausses",
+      "couleur": "#8EC3E8"
+     }
+    ]
+   }
+  ],
+  "interpretationBio": "C'est le raisonnement du diagnostic biologique : un test sensible ne suffit pas. Si la maladie est rare, beaucoup de positifs peuvent être de faux positifs ; Bayes quantifie ce renversement."
+ },
+ {
+  "id": "esperance-production",
+  "titre": "Espérance : production moyenne théorique",
+  "chapitre": "c3",
+  "etapes": [
+   {
+    "titre": "Formule générale",
+    "latex": "E(X) = \\sum_x x \\cdot P(X = x)",
+    "explication": "L'espérance est la moyenne théorique : chaque valeur pondérée par sa probabilité.",
+    "donnees": [
+     {
+      "symbole": "X",
+      "valeur": "nombre de graines",
+      "couleur": "#F6A5B8"
+     },
+     {
+      "symbole": "E(X)",
+      "valeur": "moyenne théorique",
+      "couleur": "#7FC8BC"
+     }
+    ]
+   },
+   {
+    "titre": "Symboles",
+    "latex": "P(X = 0) = 0{,}8, \\quad P(X = 10) = 0{,}2",
+    "explication": "X vaut 0 avec probabilité 0,8 et 10 avec probabilité 0,2 ; la somme des probabilités vaut 1.",
+    "donnees": [
+     {
+      "symbole": "X",
+      "valeur": "0 ou 10",
+      "couleur": "#F6A5B8"
+     },
+     {
+      "symbole": "p",
+      "valeur": "0,8 et 0,2",
+      "couleur": "#8FD0A8"
+     }
+    ]
+   },
+   {
+    "titre": "Données",
+    "latex": "x_1 = 0 \\ (p = 0{,}8), \\quad x_2 = 10 \\ (p = 0{,}2)",
+    "explication": "Deux valeurs possibles seulement : le calcul tient en deux termes.",
+    "donnees": [
+     {
+      "symbole": "X",
+      "valeur": "0 ; 10",
+      "couleur": "#F6A5B8"
+     },
+     {
+      "symbole": "p",
+      "valeur": "0,8 ; 0,2",
+      "couleur": "#8FD0A8"
+     }
+    ]
+   },
+   {
+    "titre": "Remplacement",
+    "latex": "E(X) = 0 \\times 0{,}8 + 10 \\times 0{,}2",
+    "explication": "On multiplie chaque valeur par sa probabilité, puis on additionne.",
+    "donnees": [
+     {
+      "symbole": "X",
+      "valeur": "0 et 10",
+      "couleur": "#F6A5B8"
+     },
+     {
+      "symbole": "E(X)",
+      "valeur": "à calculer",
+      "couleur": "#7FC8BC"
+     }
+    ]
+   },
+   {
+    "titre": "Calcul intermédiaire",
+    "latex": "E(X) = 0 + 2",
+    "explication": "La valeur 0 ne contribue pas ; la valeur 10, rare, contribue 2 en moyenne.",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "0 + 2",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Résultat",
+    "latex": "E(X) = 2",
+    "explication": "La production moyenne théorique est de 2 graines par plante.",
+    "donnees": [
+     {
+      "symbole": "E(X)",
+      "valeur": "2 graines",
+      "couleur": "#7FC8BC"
+     }
+    ]
+   },
+   {
+    "titre": "Interprétation",
+    "latex": "E(X) = 2 \\notin \\{0, 10\\}",
+    "explication": "Aucune plante ne produit exactement 2 graines : l'espérance n'est pas forcément une valeur possible, c'est un point d'équilibre.",
+    "donnees": [
+     {
+      "symbole": "E(X)",
+      "valeur": "2, jamais observé",
+      "couleur": "#7FC8BC"
+     }
+    ]
+   }
+  ],
+  "interpretationBio": "Si 80 % des plantes ne produisent aucune graine et 20 % en produisent 10, le rendement moyen attendu est de 2 graines par plante : utile pour comparer des traitements, même si ce 2 ne s'observe jamais individuellement."
+ },
+ {
+  "id": "variance-ecart-type",
+  "titre": "Variance et écart type de la même production",
+  "chapitre": "c3",
+  "etapes": [
+   {
+    "titre": "Formule générale",
+    "latex": "\\mathrm{Var}(X) = E(X^2) - E(X)^2, \\quad \\sigma = \\sqrt{\\mathrm{Var}(X)}",
+    "explication": "La variance mesure la dispersion autour de l'espérance ; l'écart type revient dans l'unité de X.",
+    "donnees": [
+     {
+      "symbole": "Var(X)",
+      "valeur": "dispersion en unité²",
+      "couleur": "#F1948A"
+     },
+     {
+      "symbole": "σ",
+      "valeur": "dispersion en unité de X",
+      "couleur": "#F1948A"
+     }
+    ]
+   },
+   {
+    "titre": "Symboles",
+    "latex": "E(X^2) = \\sum_x x^2 \\cdot P(X = x)",
+    "explication": "Attention : on élève les valeurs au carré, pas les probabilités.",
+    "donnees": [
+     {
+      "symbole": "X",
+      "valeur": "0 ou 10",
+      "couleur": "#F6A5B8"
+     },
+     {
+      "symbole": "E(X)",
+      "valeur": "2 (calcul précédent)",
+      "couleur": "#7FC8BC"
+     }
+    ]
+   },
+   {
+    "titre": "Données",
+    "latex": "P(X=0) = 0{,}8, \\ P(X=10) = 0{,}2, \\ E(X) = 2",
+    "explication": "Même loi que le calcul d'espérance : on réutilise E(X) = 2.",
+    "donnees": [
+     {
+      "symbole": "X",
+      "valeur": "0 ; 10",
+      "couleur": "#F6A5B8"
+     },
+     {
+      "symbole": "p",
+      "valeur": "0,8 ; 0,2",
+      "couleur": "#8FD0A8"
+     }
+    ]
+   },
+   {
+    "titre": "Remplacement",
+    "latex": "E(X^2) = 0^2 \\times 0{,}8 + 10^2 \\times 0{,}2 = 0 + 100 \\times 0{,}2",
+    "explication": "On calcule d'abord le moment d'ordre 2, E(X²).",
+    "donnees": [
+     {
+      "symbole": "X",
+      "valeur": "0² et 10²",
+      "couleur": "#F6A5B8"
+     },
+     {
+      "symbole": "p",
+      "valeur": "0,8 ; 0,2",
+      "couleur": "#8FD0A8"
+     }
+    ]
+   },
+   {
+    "titre": "Calcul intermédiaire",
+    "latex": "E(X^2) = 20, \\quad \\mathrm{Var}(X) = 20 - 2^2 = 20 - 4",
+    "explication": "Puis on retire le carré de l'espérance.",
+    "donnees": [
+     {
+      "symbole": "Var(X)",
+      "valeur": "20 − 4",
+      "couleur": "#F1948A"
+     }
+    ]
+   },
+   {
+    "titre": "Résultat",
+    "latex": "\\mathrm{Var}(X) = 16 \\text{ graines}^2, \\quad \\sigma = \\sqrt{16} = 4 \\text{ graines}",
+    "explication": "Variance 16 (en graines au carré), écart type 4 graines.",
+    "donnees": [
+     {
+      "symbole": "Var(X)",
+      "valeur": "16",
+      "couleur": "#F1948A"
+     },
+     {
+      "symbole": "σ",
+      "valeur": "4 graines",
+      "couleur": "#F1948A"
+     }
+    ]
+   },
+   {
+    "titre": "Interprétation",
+    "latex": "E(X) = 2, \\quad \\sigma = 4",
+    "explication": "L'écart type (4) dépasse la moyenne (2) : la production est très irrégulière, ce que la seule moyenne cachait.",
+    "donnees": [
+     {
+      "symbole": "E(X)",
+      "valeur": "2",
+      "couleur": "#7FC8BC"
+     },
+     {
+      "symbole": "σ",
+      "valeur": "4",
+      "couleur": "#F1948A"
+     }
+    ]
+   }
+  ],
+  "interpretationBio": "Deux traitements de même production moyenne mais d'écarts types différents ne se valent pas : le plus régulier (petit σ) est souvent préférable en pratique agronomique."
+ },
+ {
+  "id": "bernoulli-germination",
+  "titre": "Bernoulli : une graine germe ou non",
+  "chapitre": "c4",
+  "etapes": [
+   {
+    "titre": "Formule générale",
+    "latex": "P(X=1) = p, \\quad P(X=0) = 1-p, \\quad E(X) = p, \\quad \\mathrm{Var}(X) = p(1-p)",
+    "explication": "Un seul essai codé 1 (succès) / 0 (échec) : c'est la loi de Bernoulli de paramètre p.",
+    "donnees": [
+     {
+      "symbole": "X",
+      "valeur": "1 = germe, 0 = non",
+      "couleur": "#F6A5B8"
+     },
+     {
+      "symbole": "p",
+      "valeur": "probabilité de germer",
+      "couleur": "#8FD0A8"
+     }
+    ]
+   },
+   {
+    "titre": "Symboles",
+    "latex": "p = P(\\text{germination}), \\quad 1-p = P(\\text{non-germination})",
+    "explication": "« Succès » est une convention de codage : ici, germer.",
+    "donnees": [
+     {
+      "symbole": "p",
+      "valeur": "succès",
+      "couleur": "#8FD0A8"
+     },
+     {
+      "symbole": "1-p",
+      "valeur": "échec",
+      "couleur": "#F2D492"
+     }
+    ]
+   },
+   {
+    "titre": "Données",
+    "latex": "p = 0{,}8, \\quad 1-p = 0{,}2",
+    "explication": "La graine germe avec probabilité 0,8.",
+    "donnees": [
+     {
+      "symbole": "p",
+      "valeur": "0,8",
+      "couleur": "#8FD0A8"
+     },
+     {
+      "symbole": "1-p",
+      "valeur": "0,2",
+      "couleur": "#F2D492"
+     }
+    ]
+   },
+   {
+    "titre": "Remplacement",
+    "latex": "E(X) = 1 \\times 0{,}8 + 0 \\times 0{,}2 = 0{,}8",
+    "explication": "L'espérance d'une Bernoulli est simplement p.",
+    "donnees": [
+     {
+      "symbole": "E(X)",
+      "valeur": "0,8",
+      "couleur": "#7FC8BC"
+     },
+     {
+      "symbole": "p",
+      "valeur": "0,8",
+      "couleur": "#8FD0A8"
+     }
+    ]
+   },
+   {
+    "titre": "Calcul intermédiaire",
+    "latex": "\\mathrm{Var}(X) = p(1-p) = 0{,}8 \\times 0{,}2 = 0{,}16",
+    "explication": "La variance est le produit des deux probabilités.",
+    "donnees": [
+     {
+      "symbole": "Var(X)",
+      "valeur": "0,16",
+      "couleur": "#F1948A"
+     },
+     {
+      "symbole": "p",
+      "valeur": "0,8",
+      "couleur": "#8FD0A8"
+     },
+     {
+      "symbole": "1-p",
+      "valeur": "0,2",
+      "couleur": "#F2D492"
+     }
+    ]
+   },
+   {
+    "titre": "Résultat",
+    "latex": "E(X) = 0{,}8, \\quad \\mathrm{Var}(X) = 0{,}16, \\quad \\sigma = \\sqrt{0{,}16} = 0{,}4",
+    "explication": "Espérance 0,8, écart type 0,4.",
+    "donnees": [
+     {
+      "symbole": "E(X)",
+      "valeur": "0,8",
+      "couleur": "#7FC8BC"
+     },
+     {
+      "symbole": "σ",
+      "valeur": "0,4",
+      "couleur": "#F1948A"
+     }
+    ]
+   },
+   {
+    "titre": "Interprétation",
+    "latex": "E(X) = 0{,}8 = 80\\,\\% \\text{ de germination en moyenne}",
+    "explication": "0,8 « germination » par graine est une proportion moyenne, pas un nombre de graines.",
+    "donnees": [
+     {
+      "symbole": "p",
+      "valeur": "80 %",
+      "couleur": "#8FD0A8"
+     }
+    ]
+   }
+  ],
+  "interpretationBio": "Graine qui germe, plante infectée, colonie présente : la Bernoulli est la brique de base. En additionnant n indicatrices indépendantes, on obtient la loi binomiale."
+ },
+ {
+  "id": "binomiale-graines",
+  "titre": "Binomiale : exactement 3 graines germées sur 5",
+  "chapitre": "c4",
+  "etapes": [
+   {
+    "titre": "Formule générale",
+    "latex": "P(Y=k) = C(n,k)\\, p^k (1-p)^{n-k}",
+    "explication": "n essais indépendants de même p, n fixé : Y, le nombre de succès, suit la loi binomiale B(n,p).",
+    "donnees": [
+     {
+      "symbole": "Y",
+      "valeur": "graines germées",
+      "couleur": "#F6A5B8"
+     },
+     {
+      "symbole": "n",
+      "valeur": "essais",
+      "couleur": "#F9C784"
+     },
+     {
+      "symbole": "p",
+      "valeur": "probabilité par graine",
+      "couleur": "#8FD0A8"
+     },
+     {
+      "symbole": "k",
+      "valeur": "succès comptés",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Symboles",
+    "latex": "C(n,k) = \\text{choix des positions des } k \\text{ succès}",
+    "explication": "p^k(1-p)^(n−k) est la probabilité d'une suite précise ; C(n,k) compte combien de suites conviennent.",
+    "donnees": [
+     {
+      "symbole": "k",
+      "valeur": "positions des succès",
+      "couleur": "#C9A7EB"
+     },
+     {
+      "symbole": "n",
+      "valeur": "5 graines",
+      "couleur": "#F9C784"
+     }
+    ]
+   },
+   {
+    "titre": "Données",
+    "latex": "n = 5, \\quad p = 0{,}6, \\quad k = 3",
+    "explication": "5 graines indépendantes, chacune germe avec probabilité 0,6 ; on veut exactement 3 germinations.",
+    "donnees": [
+     {
+      "symbole": "n",
+      "valeur": "5",
+      "couleur": "#F9C784"
+     },
+     {
+      "symbole": "p",
+      "valeur": "0,6",
+      "couleur": "#8FD0A8"
+     },
+     {
+      "symbole": "k",
+      "valeur": "3",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Remplacement",
+    "latex": "P(Y=3) = C(5,3) \\times 0{,}6^3 \\times 0{,}4^{2}",
+    "explication": "3 succès (0,6³) et 2 échecs (0,4²), dans n'importe quel ordre.",
+    "donnees": [
+     {
+      "symbole": "n",
+      "valeur": "5",
+      "couleur": "#F9C784"
+     },
+     {
+      "symbole": "p",
+      "valeur": "0,6",
+      "couleur": "#8FD0A8"
+     },
+     {
+      "symbole": "1-p",
+      "valeur": "0,4",
+      "couleur": "#F2D492"
+     },
+     {
+      "symbole": "k",
+      "valeur": "3",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Calcul intermédiaire",
+    "latex": "C(5,3) = 10, \\quad 0{,}6^3 = 0{,}216, \\quad 0{,}4^2 = 0{,}16",
+    "explication": "10 suites possibles avec 3 succès ; chaque suite précise a probabilité 0,216 × 0,16.",
+    "donnees": [
+     {
+      "symbole": "k",
+      "valeur": "C(5,3) = 10",
+      "couleur": "#C9A7EB"
+     },
+     {
+      "symbole": "p",
+      "valeur": "0,6³ = 0,216",
+      "couleur": "#8FD0A8"
+     },
+     {
+      "symbole": "1-p",
+      "valeur": "0,4² = 0,16",
+      "couleur": "#F2D492"
+     }
+    ]
+   },
+   {
+    "titre": "Résultat",
+    "latex": "P(Y=3) = 10 \\times 0{,}216 \\times 0{,}16 = 0{,}3456 \\approx 34{,}6\\,\\%",
+    "explication": "Environ 35 % de chances d'obtenir exactement 3 germinations sur 5.",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "34,6 %",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Interprétation",
+    "latex": "E(Y) = np = 3, \\quad \\mathrm{Var}(Y) = np(1-p) = 1{,}2",
+    "explication": "3 germinations est aussi la valeur moyenne attendue : c'est le résultat le plus probable, sans être certain.",
+    "donnees": [
+     {
+      "symbole": "E(X)",
+      "valeur": "E(Y) = 3",
+      "couleur": "#7FC8BC"
+     },
+     {
+      "symbole": "Var(X)",
+      "valeur": "Var(Y) = 1,2",
+      "couleur": "#F1948A"
+     }
+    ]
+   }
+  ],
+  "interpretationBio": "Nombre de graines germées parmi n, de plantes infectées parmi n : le modèle binomial suppose des individus indépendants de même probabilité. Si les graines se font concurrence, l'hypothèse tombe."
+ },
+ {
+  "id": "geometrique-premiere-germination",
+  "titre": "Géométrique : la première germination au 3e essai",
+  "chapitre": "c4",
+  "etapes": [
+   {
+    "titre": "Formule générale",
+    "latex": "P(X=k) = (1-p)^{k-1} p",
+    "explication": "On répète jusqu'au premier succès : X est son rang, succès inclus. D'abord k−1 échecs, puis un succès.",
+    "donnees": [
+     {
+      "symbole": "X",
+      "valeur": "rang du 1er succès",
+      "couleur": "#F6A5B8"
+     },
+     {
+      "symbole": "p",
+      "valeur": "probabilité par essai",
+      "couleur": "#8FD0A8"
+     },
+     {
+      "symbole": "k",
+      "valeur": "rang cherché",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Symboles",
+    "latex": "q = 1-p = \\text{probabilité d'échec à chaque essai}",
+    "explication": "Le support est {1, 2, 3, …} sans maximum : on peut attendre longtemps.",
+    "donnees": [
+     {
+      "symbole": "1-p",
+      "valeur": "q, échec",
+      "couleur": "#F2D492"
+     },
+     {
+      "symbole": "k",
+      "valeur": "≥ 1",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Données",
+    "latex": "p = 0{,}25, \\quad q = 0{,}75, \\quad k = 3",
+    "explication": "Chaque graine testée germe avec probabilité 0,25, indépendamment ; on veut la première germination au 3e essai.",
+    "donnees": [
+     {
+      "symbole": "p",
+      "valeur": "0,25",
+      "couleur": "#8FD0A8"
+     },
+     {
+      "symbole": "1-p",
+      "valeur": "0,75",
+      "couleur": "#F2D492"
+     },
+     {
+      "symbole": "k",
+      "valeur": "3",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Remplacement",
+    "latex": "P(X=3) = 0{,}75^{3-1} \\times 0{,}25 = 0{,}75^2 \\times 0{,}25",
+    "explication": "Deux échecs (0,75²) puis un succès (0,25), dans cet ordre précis.",
+    "donnees": [
+     {
+      "symbole": "1-p",
+      "valeur": "0,75²",
+      "couleur": "#F2D492"
+     },
+     {
+      "symbole": "p",
+      "valeur": "0,25",
+      "couleur": "#8FD0A8"
+     }
+    ]
+   },
+   {
+    "titre": "Calcul intermédiaire",
+    "latex": "0{,}75^2 = 0{,}5625, \\quad 0{,}5625 \\times 0{,}25 = 0{,}140625",
+    "explication": "On multiplie le long de la séquence échec-échec-succès.",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "0,5625 × 0,25",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Résultat",
+    "latex": "P(X=3) \\approx 0{,}141 = 14{,}1\\,\\%",
+    "explication": "Environ 14 % de chances que la première germination arrive exactement au 3e essai.",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "14,1 %",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Interprétation",
+    "latex": "E(X) = \\dfrac{1}{p} = 4, \\quad \\mathrm{Var}(X) = \\dfrac{1-p}{p^2} = 12",
+    "explication": "En moyenne, il faut tester 4 graines pour la première germination, avec une forte variabilité (variance 12).",
+    "donnees": [
+     {
+      "symbole": "E(X)",
+      "valeur": "4 essais",
+      "couleur": "#7FC8BC"
+     },
+     {
+      "symbole": "Var(X)",
+      "valeur": "12",
+      "couleur": "#F1948A"
+     }
+    ]
+   }
+  ],
+  "interpretationBio": "Nombre de prélèvements avant le premier individu positif, d'essais avant la première germination : la géométrique modélise l'attente. Contrairement à la binomiale, n n'est pas fixé à l'avance."
+ },
+ {
+  "id": "hypergeometrique-plantules",
+  "titre": "Hypergéométrique : 1 plantule malade parmi 2 prélevées",
+  "chapitre": "c4",
+  "etapes": [
+   {
+    "titre": "Formule générale",
+    "latex": "P(X=k) = \\dfrac{C(K,k)\\, C(N-K,\\, n-k)}{C(N,n)}",
+    "explication": "Échantillon sans remise dans une population finie : cas favorables sur cas possibles, en combinaisons.",
+    "donnees": [
+     {
+      "symbole": "N",
+      "valeur": "population",
+      "couleur": "#F9C784"
+     },
+     {
+      "symbole": "K",
+      "valeur": "succès dans la population",
+      "couleur": "#8FD0A8"
+     },
+     {
+      "symbole": "n",
+      "valeur": "échantillon",
+      "couleur": "#F9C784"
+     },
+     {
+      "symbole": "k",
+      "valeur": "succès prélevés",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Symboles",
+    "latex": "N = \\text{lot total}, \\ K = \\text{malades du lot}, \\ n = \\text{prélevées}",
+    "explication": "Le numérateur choisit k malades parmi K et n−k saines parmi N−K ; le dénominateur choisit n plantules parmi N.",
+    "donnees": [
+     {
+      "symbole": "N",
+      "valeur": "5 plantules",
+      "couleur": "#F9C784"
+     },
+     {
+      "symbole": "K",
+      "valeur": "2 malades",
+      "couleur": "#8FD0A8"
+     },
+     {
+      "symbole": "n",
+      "valeur": "2 prélevées",
+      "couleur": "#F9C784"
+     }
+    ]
+   },
+   {
+    "titre": "Données",
+    "latex": "N = 5, \\quad K = 2, \\quad n = 2, \\quad k = 1",
+    "explication": "Lot de 5 plantules dont 2 malades ; on en prélève 2 sans remise et on veut exactement 1 malade.",
+    "donnees": [
+     {
+      "symbole": "N",
+      "valeur": "5",
+      "couleur": "#F9C784"
+     },
+     {
+      "symbole": "K",
+      "valeur": "2",
+      "couleur": "#8FD0A8"
+     },
+     {
+      "symbole": "n",
+      "valeur": "2",
+      "couleur": "#F9C784"
+     },
+     {
+      "symbole": "k",
+      "valeur": "1",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Remplacement",
+    "latex": "P(X=1) = \\dfrac{C(2,1) \\times C(3,1)}{C(5,2)}",
+    "explication": "1 malade parmi les 2, 1 saine parmi les 3, sur tous les couples possibles.",
+    "donnees": [
+     {
+      "symbole": "K",
+      "valeur": "C(2,1)",
+      "couleur": "#8FD0A8"
+     },
+     {
+      "symbole": "N",
+      "valeur": "C(5,2)",
+      "couleur": "#F9C784"
+     }
+    ]
+   },
+   {
+    "titre": "Calcul intermédiaire",
+    "latex": "C(2,1) = 2, \\quad C(3,1) = 3, \\quad C(5,2) = 10 \\;\\Rightarrow\\; P(X=1) = \\dfrac{2 \\times 3}{10}",
+    "explication": "6 couples favorables sur 10 couples possibles.",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "$\\dfrac{6}{10}$",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Résultat",
+    "latex": "P(X=1) = \\dfrac{6}{10} = \\dfrac{3}{5} = 0{,}60 = 60\\,\\%",
+    "explication": "60 % de chances de prélever exactement 1 plantule malade.",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "60 %",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Interprétation",
+    "latex": "E(X) = \\dfrac{nK}{N} = \\dfrac{4}{5} = 0{,}8, \\quad \\mathrm{Var}(X) = 0{,}36",
+    "explication": "En moyenne 0,8 malade par prélèvement. Sans remise, la variance (0,36) est plus faible qu'avec remise (0,48) : facteur de correction $\\dfrac{N-n}{N-1}$ = $\\dfrac{3}{4}$.",
+    "donnees": [
+     {
+      "symbole": "E(X)",
+      "valeur": "0,8",
+      "couleur": "#7FC8BC"
+     },
+     {
+      "symbole": "Var(X)",
+      "valeur": "0,36",
+      "couleur": "#F1948A"
+     }
+    ]
+   }
+  ],
+  "interpretationBio": "Prélever des individus dans un lot fini connu sans les remettre (analyse destructive) relève de l'hypergéométrique, pas de la binomiale : la composition du lot change après chaque prélèvement."
+ },
+ {
+  "id": "poisson-colonies",
+  "titre": "Poisson : aucune colonie sur la boîte",
+  "chapitre": "c5",
+  "etapes": [
+   {
+    "titre": "Formule générale",
+    "latex": "P(X=k) = e^{-\\lambda} \\dfrac{\\lambda^k}{k!}",
+    "explication": "X compte des événements sur une exposition (durée, surface, volume) à taux constant : loi de Poisson de paramètre λ.",
+    "donnees": [
+     {
+      "symbole": "X",
+      "valeur": "colonies comptées",
+      "couleur": "#F6A5B8"
+     },
+     {
+      "symbole": "λ",
+      "valeur": "moyenne par boîte",
+      "couleur": "#C9A7EB"
+     },
+     {
+      "symbole": "k",
+      "valeur": "nombre compté",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Symboles",
+    "latex": "\\lambda = \\text{nombre moyen d'événements sur l'exposition}",
+    "explication": "Particularité : E(X) = Var(X) = λ. λ grandit proportionnellement à la durée, la surface ou le volume.",
+    "donnees": [
+     {
+      "symbole": "λ",
+      "valeur": "moyenne = variance",
+      "couleur": "#C9A7EB"
+     },
+     {
+      "symbole": "k",
+      "valeur": "0, 1, 2, …",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Données",
+    "latex": "\\lambda = 2 \\text{ colonies par boîte}, \\quad k = 0",
+    "explication": "Une boîte reçoit en moyenne 2 colonies ; on veut la probabilité qu'elle reste vide.",
+    "donnees": [
+     {
+      "symbole": "λ",
+      "valeur": "2",
+      "couleur": "#C9A7EB"
+     },
+     {
+      "symbole": "k",
+      "valeur": "0",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Remplacement",
+    "latex": "P(X=0) = e^{-2} \\times \\dfrac{2^0}{0!} = e^{-2}",
+    "explication": "Pour k = 0, λ⁰ = 1 et 0! = 1 : il ne reste que e^(−λ).",
+    "donnees": [
+     {
+      "symbole": "λ",
+      "valeur": "e^(−2)",
+      "couleur": "#C9A7EB"
+     },
+     {
+      "symbole": "k",
+      "valeur": "0",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Calcul intermédiaire",
+    "latex": "e^{-2} \\approx 0{,}1353",
+    "explication": "Valeur lue à la calculatrice : e ≈ 2,718, donc e^(−2) = 1/e².",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "≈ 0,1353",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Résultat",
+    "latex": "P(X=0) \\approx 0{,}135 = 13{,}5\\,\\%",
+    "explication": "Environ 13,5 % des boîtes resteront sans colonie, malgré une moyenne de 2.",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "13,5 %",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Interprétation",
+    "latex": "P(X \\geq 1) = 1 - e^{-2} \\approx 0{,}865 = 86{,}5\\,\\%",
+    "explication": "Par le contraire, 86,5 % des boîtes auront au moins une colonie. Pour une surface double, λ vaudrait 4 et P(0) tomberait à e^(−4) ≈ 1,8 %.",
+    "donnees": [
+     {
+      "symbole": "λ",
+      "valeur": "2, ou 4 si surface double",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   }
+  ],
+  "interpretationBio": "Colonies sur une boîte de Pétri, mutations sur un fragment, individus dans un quadrat : Poisson compte les événements dispersés. Adapter λ à l'exposition (surface, durée) est le réflexe clé, unités cohérentes."
+ },
+ {
+  "id": "moyenne-mediane-colonies",
+  "titre": "Moyenne et médiane : décrire des comptages observés",
+  "chapitre": "c5",
+  "etapes": [
+   {
+    "titre": "Formule générale",
+    "latex": "\\bar{x} = \\dfrac{x_1 + \\cdots + x_n}{n}, \\quad \\text{médiane} = \\text{valeur centrale de la série triée}",
+    "explication": "La moyenne additionne tout et divise par l'effectif ; la médiane (complément descriptif) coupe la série triée en deux moitiés.",
+    "donnees": [
+     {
+      "symbole": "x̄",
+      "valeur": "moyenne empirique",
+      "couleur": "#7FC8BC"
+     },
+     {
+      "symbole": "médiane",
+      "valeur": "valeur centrale",
+      "couleur": "#C9A7EB"
+     },
+     {
+      "symbole": "n",
+      "valeur": "effectif",
+      "couleur": "#F9C784"
+     }
+    ]
+   },
+   {
+    "titre": "Symboles",
+    "latex": "n = \\text{nombre d'observations}, \\quad x_i = \\text{comptage de la boîte } i",
+    "explication": "x̄ décrit les données observées : ce n'est pas un paramètre théorique comme λ.",
+    "donnees": [
+     {
+      "symbole": "n",
+      "valeur": "5 boîtes",
+      "couleur": "#F9C784"
+     },
+     {
+      "symbole": "x̄",
+      "valeur": "à calculer",
+      "couleur": "#7FC8BC"
+     }
+    ]
+   },
+   {
+    "titre": "Données",
+    "latex": "\\text{colonies par boîte} : 1,\\ 2,\\ 2,\\ 3,\\ 7 \\quad (n = 5)",
+    "explication": "Exemple illustratif : 5 boîtes, dont une très chargée (7 colonies). La série est déjà triée.",
+    "donnees": [
+     {
+      "symbole": "n",
+      "valeur": "5",
+      "couleur": "#F9C784"
+     },
+     {
+      "symbole": "X",
+      "valeur": "1, 2, 2, 3, 7",
+      "couleur": "#F6A5B8"
+     }
+    ]
+   },
+   {
+    "titre": "Remplacement",
+    "latex": "\\bar{x} = \\dfrac{1 + 2 + 2 + 3 + 7}{5}",
+    "explication": "On additionne les 5 comptages, puis on divise par 5.",
+    "donnees": [
+     {
+      "symbole": "x̄",
+      "valeur": "somme / 5",
+      "couleur": "#7FC8BC"
+     },
+     {
+      "symbole": "n",
+      "valeur": "5",
+      "couleur": "#F9C784"
+     }
+    ]
+   },
+   {
+    "titre": "Calcul intermédiaire",
+    "latex": "1 + 2 + 2 + 3 + 7 = 15, \\quad \\bar{x} = \\dfrac{15}{5} = 3",
+    "explication": "La boîte à 7 colonies tire la moyenne vers le haut.",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "$\\dfrac{15}{5}$",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Résultat",
+    "latex": "\\bar{x} = 3 \\text{ colonies}, \\quad \\text{médiane} = 2 \\text{ colonies}",
+    "explication": "Moyenne 3, médiane 2 (3e valeur de la série triée : deux boîtes en dessous, deux au-dessus).",
+    "donnees": [
+     {
+      "symbole": "x̄",
+      "valeur": "3",
+      "couleur": "#7FC8BC"
+     },
+     {
+      "symbole": "médiane",
+      "valeur": "2",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   },
+   {
+    "titre": "Interprétation",
+    "latex": "\\bar{x} = 3 > \\text{médiane} = 2",
+    "explication": "L'écart moyenne-médiane signale une valeur extrême. Décrire avant de modéliser : une moyenne observée ne prouve pas qu'un modèle (Poisson ou autre) s'applique.",
+    "donnees": [
+     {
+      "symbole": "x̄",
+      "valeur": "sensible aux extrêmes",
+      "couleur": "#7FC8BC"
+     },
+     {
+      "symbole": "médiane",
+      "valeur": "robuste",
+      "couleur": "#C9A7EB"
+     }
+    ]
+   }
+  ],
+  "interpretationBio": "En biologie, on observe d'abord (comptages par boîte ou par parcelle), on décrit moyenne, médiane et dispersion, puis seulement on choisit un modèle. Une boîte exceptionnellement chargée ne doit pas résumer à elle seule l'expérience."
+ },
+ {
+  "id": "uniforme-attente",
+  "titre": "Uniforme continue : attendre entre 2 et 5 minutes",
+  "chapitre": "c5",
+  "etapes": [
+   {
+    "titre": "Formule générale",
+    "latex": "P(\\text{intervalle}) = \\dfrac{\\text{longueur de l'intervalle}}{b-a}, \\quad f(t) = \\dfrac{1}{b-a}",
+    "explication": "T uniforme sur [a,b] : aucune zone n'est favorisée, seule la longueur compte. La probabilité est une aire sous la densité.",
+    "donnees": [
+     {
+      "symbole": "a",
+      "valeur": "début du support",
+      "couleur": "#8EC3E8"
+     },
+     {
+      "symbole": "b",
+      "valeur": "fin du support",
+      "couleur": "#F2D492"
+     },
+     {
+      "symbole": "T",
+      "valeur": "temps d'attente",
+      "couleur": "#8EC3E8"
+     }
+    ]
+   },
+   {
+    "titre": "Symboles",
+    "latex": "[a,b] = \\text{support}, \\quad f(t) = \\text{hauteur de la densité}",
+    "explication": "f(t) est une hauteur, jamais une probabilité ; un point seul a probabilité 0 sans être impossible.",
+    "donnees": [
+     {
+      "symbole": "a",
+      "valeur": "0 min",
+      "couleur": "#8EC3E8"
+     },
+     {
+      "symbole": "b",
+      "valeur": "10 min",
+      "couleur": "#F2D492"
+     }
+    ]
+   },
+   {
+    "titre": "Données",
+    "latex": "T \\text{ uniforme sur } [0,10] \\text{ min}, \\quad \\text{intervalle } [2,5]",
+    "explication": "Bus toutes les 10 minutes : l'attente est uniformément répartie entre 0 et 10 minutes.",
+    "donnees": [
+     {
+      "symbole": "a",
+      "valeur": "0",
+      "couleur": "#8EC3E8"
+     },
+     {
+      "symbole": "b",
+      "valeur": "10",
+      "couleur": "#F2D492"
+     },
+     {
+      "symbole": "T",
+      "valeur": "[2, 5]",
+      "couleur": "#8EC3E8"
+     }
+    ]
+   },
+   {
+    "titre": "Remplacement",
+    "latex": "P(2 \\leq T \\leq 5) = \\dfrac{5 - 2}{10 - 0} = \\dfrac{3}{10}",
+    "explication": "Longueur favorable (3 minutes) divisée par longueur totale (10 minutes).",
+    "donnees": [
+     {
+      "symbole": "T",
+      "valeur": "longueur 3",
+      "couleur": "#8EC3E8"
+     },
+     {
+      "symbole": "b",
+      "valeur": "longueur totale 10",
+      "couleur": "#F2D492"
+     }
+    ]
+   },
+   {
+    "titre": "Calcul intermédiaire",
+    "latex": "P(2 \\leq T \\leq 5) = \\dfrac{3}{10} = 0{,}30",
+    "explication": "Même résultat par l'aire : rectangle de largeur 3 et de hauteur f = $\\dfrac{1}{10}$, aire $\\dfrac{3}{10}$.",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "$\\dfrac{3}{10}$",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Résultat",
+    "latex": "P(2 \\leq T \\leq 5) = 0{,}30 = 30\\,\\%",
+    "explication": "30 % de chances d'attendre entre 2 et 5 minutes.",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "30 %",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Interprétation",
+    "latex": "E(T) = \\dfrac{a+b}{2} = 5 \\text{ min}, \\quad \\mathrm{Var}(T) = \\dfrac{(b-a)^2}{12} = \\dfrac{25}{3}, \\quad \\sigma \\approx 2{,}89 \\text{ min}",
+    "explication": "Attente moyenne 5 minutes (le milieu), écart type environ 2,89 minutes. Un intervalle de même longueur ailleurs, par exemple [6,9], a la même probabilité 0,30.",
+    "donnees": [
+     {
+      "symbole": "E(X)",
+      "valeur": "E(T) = 5 min",
+      "couleur": "#7FC8BC"
+     },
+     {
+      "symbole": "σ",
+      "valeur": "≈ 2,89 min",
+      "couleur": "#F1948A"
+     }
+    ]
+   }
+  ],
+  "interpretationBio": "Position d'une mutation supposée uniformément répartie le long d'un fragment : la probabilité qu'elle tombe dans une région est proportionnelle à la longueur de la région, où qu'elle se trouve."
+ },
+ {
+  "id": "fraisiers-covariance",
+  "titre": "Fraisiers : covariance et corrélation",
+  "chapitre": "c7",
+  "etapes": [
+   {
+    "titre": "Formule",
+    "latex": "Cov(X,Y)=\\dfrac1N\\sum_i\\sum_j n_{ij}x_iy_j-\\bar X\\bar Y",
+    "explication": "Moyenne des produits moins produit des moyennes.",
+    "donnees": [
+     {
+      "symbole": "N",
+      "valeur": "150",
+      "couleur": "#D9D2E9"
+     }
+    ]
+   },
+   {
+    "titre": "Données",
+    "latex": "\\sum_i\\sum_j n_{ij}x_iy_j=40012",
+    "explication": "Total du tableau des produits du CM, vérifié case par case.",
+    "donnees": [
+     {
+      "symbole": "total",
+      "valeur": "40012",
+      "couleur": "#F6A5B8"
+     }
+    ]
+   },
+   {
+    "titre": "Moyennes",
+    "latex": "\\bar X=20{,}04\\ ;\\ \\bar Y=\\dfrac{1904}{150}\\approx12{,}6933",
+    "explication": "Garder $\\bar Y$ exact, pas l'arrondi $12{,}693$.",
+    "donnees": [
+     {
+      "symbole": "$\\bar X$",
+      "valeur": "20,04",
+      "couleur": "#A8D8A8"
+     },
+     {
+      "symbole": "$\\bar Y$",
+      "valeur": "12,6933",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Remplacement",
+    "latex": "Cov(X,Y)=\\dfrac{40012}{150}-20{,}04\\times12{,}6933",
+    "explication": "On remplace chaque symbole par sa valeur.",
+    "donnees": []
+   },
+   {
+    "titre": "Calcul",
+    "latex": "Cov(X,Y)\\approx266{,}747-254{,}374\\approx12{,}372",
+    "explication": "Le CM affiche $12{,}379$ à cause de l'arrondi réinjecté.",
+    "donnees": [
+     {
+      "symbole": "Cov",
+      "valeur": "12,372",
+      "couleur": "#F6A5B8"
+     }
+    ]
+   },
+   {
+    "titre": "Corrélation",
+    "latex": "\\rho_{XY}=\\dfrac{12{,}372}{9{,}362\\times3{,}602}\\approx0{,}367",
+    "explication": "On normalise par les écarts-types.",
+    "donnees": [
+     {
+      "symbole": "$\\rho$",
+      "valeur": "0,367",
+      "couleur": "#F6A5B8"
+     }
+    ]
+   },
+   {
+    "titre": "Interprétation",
+    "latex": "0<\\rho_{XY}<0{,}5",
+    "explication": "Liaison linéaire positive faible selon l'échelle du CM.",
+    "donnees": []
+   }
+  ],
+  "interpretationBio": "Les arbrisseaux avec plus de feuilles tendent faiblement à porter plus de fruits ; corrélation n'est pas causalité."
+ },
+ {
+  "id": "bayes-variantes",
+  "titre": "Bayes : les trois variantes de médicament",
+  "chapitre": "c8",
+  "etapes": [
+   {
+    "titre": "Causes",
+    "latex": "V_1:40\\,\\%\\ ;\\ V_2:25\\,\\%\\ ;\\ V_3:35\\,\\%",
+    "explication": "Partition des causes possibles.",
+    "donnees": []
+   },
+   {
+    "titre": "Échecs",
+    "latex": "5\\,\\%\\ ;\\ 10\\,\\%\\ ;\\ 1\\,\\%",
+    "explication": "Compléments des efficacités $95\\,\\%,90\\,\\%,99\\,\\%$.",
+    "donnees": []
+   },
+   {
+    "titre": "Contributions",
+    "latex": "0{,}020\\ ;\\ 0{,}025\\ ;\\ 0{,}0035",
+    "explication": "Probabilité a priori fois probabilité d'échec.",
+    "donnees": []
+   },
+   {
+    "titre": "Totales",
+    "latex": "p(\\text{sans effet})=0{,}0485",
+    "explication": "Somme des trois chemins.",
+    "donnees": [
+     {
+      "symbole": "total",
+      "valeur": "0,0485",
+      "couleur": "#F6A5B8"
+     }
+    ]
+   },
+   {
+    "titre": "Bayes V3",
+    "latex": "p(V_3\\mid\\text{sans effet})=\\dfrac{0{,}0035}{0{,}0485}\\approx0{,}072",
+    "explication": "Part de $V_3$ dans les échecs.",
+    "donnees": []
+   },
+   {
+    "titre": "Bayes V2",
+    "latex": "p(V_2\\mid\\text{sans effet})=\\dfrac{0{,}025}{0{,}0485}\\approx0{,}515",
+    "explication": "Part de $V_2$ dans les échecs.",
+    "donnees": []
+   },
+   {
+    "titre": "Interprétation",
+    "latex": "p(V_2\\mid\\cdot)>p(V_1\\mid\\cdot)>p(V_3\\mid\\cdot)",
+    "explication": "La variante la moins efficace est la plus probable en cas d'échec.",
+    "donnees": []
+   }
+  ],
+  "interpretationBio": "Devant un échec de traitement, Bayes classe les causes possibles au lieu de deviner."
+ },
+ {
+  "id": "repartition-antihypertenseur",
+  "titre": "Fonction de répartition : antihypertenseur",
+  "chapitre": "c8",
+  "etapes": [
+   {
+    "titre": "Loi",
+    "latex": "0{,}008\\ ;\\ 0{,}076\\ ;\\ 0{,}265\\ ;\\ 0{,}411\\ ;\\ 0{,}240",
+    "explication": "Probabilités de $X=0,1,2,3,4$, somme $1$.",
+    "donnees": []
+   },
+   {
+    "titre": "Cumuler",
+    "latex": "F(0)=0{,}008",
+    "explication": "Premier palier de l'escalier.",
+    "donnees": []
+   },
+   {
+    "titre": "Cumuler",
+    "latex": "F(1)=0{,}084",
+    "explication": "$0{,}008+0{,}076$.",
+    "donnees": []
+   },
+   {
+    "titre": "Cumuler",
+    "latex": "F(2)=0{,}349",
+    "explication": "$0{,}084+0{,}265$.",
+    "donnees": [
+     {
+      "symbole": "F(2)",
+      "valeur": "0,349",
+      "couleur": "#F6A5B8"
+     }
+    ]
+   },
+   {
+    "titre": "Cumuler",
+    "latex": "F(3)=0{,}760",
+    "explication": "$0{,}349+0{,}411$.",
+    "donnees": []
+   },
+   {
+    "titre": "Fin",
+    "latex": "F(4)=1",
+    "explication": "Toute la probabilité est accumulée.",
+    "donnees": []
+   },
+   {
+    "titre": "Interprétation",
+    "latex": "p(X\\le2)=0{,}349\\ ;\\ p(X>2)=0{,}651",
+    "explication": "Lecture directe sur $F$ et son complémentaire.",
+    "donnees": []
+   }
+  ],
+  "interpretationBio": "En moyenne $E(X)=2{,}799$ patients contrôlés sur $4$ selon ce modèle du laboratoire."
+ },
+ {
+  "id": "neutrophiles-approximation",
+  "titre": "Neutrophiles : approximation normale",
+  "chapitre": "c9",
+  "etapes": [
+   {
+    "titre": "Modèle",
+    "latex": "X\\sim\\mathcal{B}(100,0{,}6)",
+    "explication": "$100$ cellules comptées, taux normal $50\\,\\%$ à $75\\,\\%$.",
+    "donnees": [
+     {
+      "symbole": "n",
+      "valeur": "100",
+      "couleur": "#D9D2E9"
+     },
+     {
+      "symbole": "p",
+      "valeur": "0,6",
+      "couleur": "#F6A5B8"
+     }
+    ]
+   },
+   {
+    "titre": "Exacte",
+    "latex": "p(50\\le X\\le75)\\approx0{,}9827",
+    "explication": "Somme binomiale recalculée par code.",
+    "donnees": []
+   },
+   {
+    "titre": "Normale",
+    "latex": "Y\\sim\\mathcal{N}(60,24)",
+    "explication": "Moyenne $np=60$, variance $np(1-p)=24$.",
+    "donnees": []
+   },
+   {
+    "titre": "Correction",
+    "latex": "p(49{,}5\\le Y\\le75{,}5)",
+    "explication": "Correction de continuité $\\pm0{,}5$.",
+    "donnees": []
+   },
+   {
+    "titre": "Réduire",
+    "latex": "z_1\\approx-2{,}143\\ ;\\ z_2\\approx3{,}164",
+    "explication": "Centrage-réduction par $\\sqrt{24}$.",
+    "donnees": []
+   },
+   {
+    "titre": "Phi",
+    "latex": "\\Phi(3{,}164)+\\Phi(2{,}143)-1\\approx0{,}983",
+    "explication": "Symétrie de $\\Phi$ pour la borne négative.",
+    "donnees": [
+     {
+      "symbole": "résultat",
+      "valeur": "0,983",
+      "couleur": "#A8D8A8"
+     }
+    ]
+   },
+   {
+    "titre": "Interprétation",
+    "latex": "98{,}3\\,\\%\\ \\text{dans l'intervalle normal}",
+    "explication": "Et non « suivent une distribution normale ».",
+    "donnees": []
+   }
+  ],
+  "interpretationBio": "Presque tous les individus sains se situent dans l'intervalle de neutrophiles défini comme normal."
+ }
 ]

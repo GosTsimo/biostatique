@@ -110,11 +110,12 @@ function Loi() {
   if (kind === 'geometrique') { data = Array.from({ length: 12 }, (_, i) => geom(p, i + 1)); labels = data.map((_, i) => String(i + 1)); info = `Attente du premier succès : $E(X)=\\dfrac{1}{p}=${fmt(1 / p, 2)}$ · $\\operatorname{Var}(X)=\\dfrac{1-p}{p^2}=${fmt((1 - p) / p ** 2, 2)}$` }
   if (kind === 'hypergeometrique') { data = Array.from({ length: 6 }, (_, k) => hyper(20, 8, 5, k)); info = 'Urne $N=20$, $K=8$ marquées, tirage $n=5$ sans remise. $E(X)=\\dfrac{nK}{N}=2$.' }
   if (kind === 'poisson') { data = Array.from({ length: 11 }, (_, k) => pois(lam, k)); info = `$E(X)=\\operatorname{Var}(X)=\\lambda=${fmt(lam, 2)}$. $P(X=0)=e^{-\\lambda}=${fmt(Math.exp(-lam))}$` }
+  if (kind === 'uniforme-discrète') { data = Array.from({ length: n }, () => 1 / n); labels = data.map((_, i) => String(i + 1)); info = `Uniforme discrète sur $\\{1,\\dots,${n}\\}$ : $E(X)=\\dfrac{n+1}{2}=${fmt((n + 1) / 2, 2)}$ · $\\operatorname{Var}(X)=\\dfrac{n^2-1}{12}=${fmt((n * n - 1) / 12, 2)}$` }
   return <div className="viz"><h4>🔔 Laboratoire des lois de probabilité</h4>
-    <div className="row">{['bernoulli', 'binomiale', 'geometrique', 'hypergeometrique', 'poisson'].map(k =>
+    <div className="row">{['bernoulli', 'binomiale', 'geometrique', 'hypergeometrique', 'poisson', 'uniforme-discrète'].map(k =>
       <button key={k} className={kind === k ? 'act' : 'ghost'} onClick={() => setKind(k)}>{k}</button>)}</div>
-    {(kind === 'binomiale') && <Slider label="n (nombre d'essais)" value={n} set={setN} min={1} max={30} />}
-    {kind !== 'poisson' && kind !== 'hypergeometrique' && <Slider label="p (probabilité de succès)" value={p} set={setP} min={0.05} max={0.95} step={0.05} />}
+    {(kind === 'binomiale' || kind === 'uniforme-discrète') && <Slider label="n (nombre d'essais / de valeurs)" value={n} set={setN} min={1} max={30} />}
+    {kind !== 'poisson' && kind !== 'hypergeometrique' && kind !== 'uniforme-discrète' && <Slider label="p (probabilité de succès)" value={p} set={setP} min={0.05} max={0.95} step={0.05} />}
     {kind === 'poisson' && <Slider label="λ (nombre moyen d'événements)" value={lam} set={setLam} min={0.2} max={8} step={0.2} />}
     <Bars data={data} labels={labels.length ? labels : undefined} />
     <p><Rich text={info} />. La somme de toutes les barres vaut toujours 1.</p></div>
@@ -144,6 +145,63 @@ function Germination() {
       <p>{k} graines germées sur {n}. Théorie : <Tex tex={`P(X=${k})=\\binom{${n}}{${k}}${fmt(p,2).replace(',','{,}')}^{${k}}(1-${fmt(p,2).replace(',','{,}')})^{${n-k}}=${fmt(binom(n,p,k)).replace(',','{,}')}`} /> et <Tex tex={`E(X)=np=${fmt(n*p,2).replace(',','{,}')}`} />.</p></>}
   </div>
 }
+
+const erf = (x: number) => { const t = 1 / (1 + 0.3275911 * Math.abs(x)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x < 0 ? -y : y }
+const Phi = (z: number) => 0.5 * (1 + erf(z / Math.SQRT2))
+function Nuage() {
+  const [rho, setRho] = useState(0.65); const [seed, setSeed] = useState(1)
+  const pts = useMemo(() => { let s = seed * 7919; const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280 }
+    const gauss = () => Math.sqrt(-2 * Math.log(Math.max(rnd(), 1e-9))) * Math.cos(2 * Math.PI * rnd())
+    return Array.from({ length: 40 }, () => { const x = gauss(); return [x, rho * x + Math.sqrt(Math.max(0, 1 - rho * rho)) * gauss()] }) }, [rho, seed])
+  const mx = pts.reduce((a, p) => a + p[0], 0) / pts.length, my = pts.reduce((a, p) => a + p[1], 0) / pts.length
+  const vx = pts.reduce((a, p) => a + (p[0] - mx) ** 2, 0) / pts.length, vy = pts.reduce((a, p) => a + (p[1] - my) ** 2, 0) / pts.length
+  const cov = pts.reduce((a, p) => a + (p[0] - mx) * (p[1] - my), 0) / pts.length
+  const r = cov / Math.sqrt(vx * vy), a = cov / vx, b = my - a * mx
+  const X = (x: number) => 170 + x * 55, Y = (y: number) => 110 - y * 38
+  return <div className="viz"><h4>🌿 Nuage de points, corrélation et régression</h4>
+    <Slider label="Corrélation visée ρ" value={rho} set={setRho} min={-0.95} max={0.95} step={0.05} />
+    <div className="row"><button onClick={() => setSeed(seed + 1)}>Nouveau nuage</button></div>
+    <svg viewBox="0 0 340 220" className="svg" role="img" aria-label="Nuage de points et droite de régression">
+      <line x1="20" y1="110" x2="325" y2="110" stroke="#cbb8ea" /><line x1="170" y1="10" x2="170" y2="210" stroke="#cbb8ea" />
+      <line x1={X(-2.7)} y1={Y(a * -2.7 + b)} x2={X(2.7)} y2={Y(a * 2.7 + b)} stroke="#e58bb1" strokeWidth="3" />
+      {pts.map((p, i) => <circle key={i} cx={X(p[0])} cy={Y(p[1])} r="4" fill="#8b7cc8" opacity=".75" />)}
+      <circle cx={X(mx)} cy={Y(my)} r="7" fill="#e5484d" /><text x={X(mx) + 10} y={Y(my)}>G</text></svg>
+    <p>Sur ce nuage : <Tex tex={`\\rho_{XY}\\approx${fmt(r, 3).replace(',', '{,}')}`} /> · droite <Tex tex={`D(Y/X):Y\\approx${fmt(a, 3).replace(',', '{,}')}X${b >= 0 ? '+' : ''}${fmt(b, 3).replace(',', '{,}')}`} /> · point moyen <Tex tex={`G(${fmt(mx, 2).replace(',', '{,}')}\\,;\\,${fmt(my, 2).replace(',', '{,}')})`} />.
+      Fais glisser ρ vers 0 : le nuage devient rond. Vers ±1 : les points s'alignent sur la droite rose.</p></div>
+}
+function Normale() {
+  const [mu, setMu] = useState(0); const [sigma, setSigma] = useState(1); const [borne, setBorne] = useState(1)
+  const f = (x: number) => Math.exp(-((x - mu) ** 2) / (2 * sigma * sigma)) / (sigma * Math.sqrt(2 * Math.PI))
+  const X = (x: number) => 170 + x * 42, Y = (y: number) => 170 - y * 300
+  const path = Array.from({ length: 81 }, (_, i) => -4 + i * 0.1).map(x => `${X(x)},${Y(f(x))}`).join(' ')
+  const aire = Array.from({ length: 81 }, (_, i) => -4 + i * 0.1).filter(x => x <= borne).map(x => `${X(x)},${Y(f(x))}`).join(' ')
+  const z = (borne - mu) / sigma
+  return <div className="viz"><h4>🔔 Courbe normale et fonction Φ</h4>
+    <Slider label="μ (centre)" value={mu} set={setMu} min={-2} max={2} step={0.1} />
+    <Slider label="σ (largeur)" value={sigma} set={setSigma} min={0.4} max={2.5} step={0.1} />
+    <Slider label="Borne x" value={borne} set={setBorne} min={-3.5} max={3.5} step={0.1} />
+    <svg viewBox="0 0 340 190" className="svg" role="img" aria-label="Densité normale et aire cumulée">
+      <polygon points={`${X(-4)},170 ${aire} ${X(borne)},170`} fill="#f2b8d0" opacity=".8" />
+      <polyline points={path} fill="none" stroke="#8b7cc8" strokeWidth="3" />
+      <line x1={X(borne)} y1="20" x2={X(borne)} y2="170" stroke="#e58bb1" strokeWidth="2" />
+      <line x1="10" y1="170" x2="330" y2="170" stroke="#cbb8ea" /></svg>
+    <p><Tex tex={`P(X\\le ${fmt(borne, 1).replace(',', '{,}')})=\\Phi\\left(\\dfrac{${fmt(borne, 1).replace(',', '{,}')}-${fmt(mu, 1).replace(',', '{,}')}}{${fmt(sigma, 1).replace(',', '{,}')}}\\right)=\\Phi(${fmt(z, 2).replace(',', '{,}')})\\approx${fmt(Phi(z)).replace(',', '{,}')}`} /> : c'est l'aire rose sous la cloche.</p></div>
+}
+function Exponentielle() {
+  const [lam, setLam] = useState(1); const [borne, setBorne] = useState(1)
+  const f = (x: number) => lam * Math.exp(-lam * x)
+  const X = (x: number) => 30 + x * 72, Y = (y: number) => 170 - y * 95
+  const path = Array.from({ length: 61 }, (_, i) => i * 0.07).map(x => `${X(x)},${Y(f(x))}`).join(' ')
+  const aire = Array.from({ length: 61 }, (_, i) => i * 0.07).filter(x => x <= borne).map(x => `${X(x)},${Y(f(x))}`).join(' ')
+  return <div className="viz"><h4>⏳ Loi exponentielle : temps d'attente</h4>
+    <Slider label="λ (taux)" value={lam} set={setLam} min={0.3} max={3} step={0.1} />
+    <Slider label="Borne x (durée)" value={borne} set={setBorne} min={0.1} max={4} step={0.1} />
+    <svg viewBox="0 0 340 190" className="svg" role="img" aria-label="Densité exponentielle et aire cumulée">
+      <polygon points={`30,170 ${aire} ${X(borne)},170`} fill="#bcd9f2" opacity=".85" />
+      <polyline points={path} fill="none" stroke="#8b7cc8" strokeWidth="3" />
+      <line x1="10" y1="170" x2="330" y2="170" stroke="#cbb8ea" /></svg>
+    <p>Moyenne <Tex tex={`E(X)=\\dfrac1\\lambda=${fmt(1 / lam, 2).replace(',', '{,}')}`} /> · <Tex tex={`P(X\\le ${fmt(borne, 1).replace(',', '{,}')})=1-e^{-${fmt(lam, 1).replace(',', '{,}')}\\times${fmt(borne, 1).replace(',', '{,}')}}=${fmt(1 - Math.exp(-lam * borne)).replace(',', '{,}')}`} /> (aire bleue) · <Tex tex={`P(X>${fmt(borne, 1).replace(',', '{,}')})=${fmt(Math.exp(-lam * borne)).replace(',', '{,}')}`} />.</p></div>
+}
 const LABS: [string, string, string, any][] = [
   ['urne', '🧫 Urne de cellules', 'Tirages animés 1/10/100/1000 et loi des grands nombres.', Urne],
   ['venn', '⭕ Diagramme de Venn', 'Union, intersection et probabilité conditionnelle en direct.', Venn],
@@ -155,6 +213,9 @@ const LABS: [string, string, string, any][] = [
   ['fractions', '🍰 Fractions', 'Cercles et rectangles modifiables en direct.', FractionLab],
   ['puissances', '🚀 Puissances', 'Multiplications répétées visualisées.', PuissanceLab],
   ['voyage', '🕰️ Voyage dans le temps', 'Loi des grands nombres : 10 à 10 000 tirages, la fréquence converge vers p.', VoyageTemps],
+  ['nuage', '🌿 Nuage et régression', 'Corrélation ρ réglable, point moyen G et droite D(Y/X) en direct.', Nuage],
+  ['normale', '🔔 Normale et Φ', 'Cloche μ/σ réglable, aire cumulée Φ avec curseurs.', Normale],
+  ['exponentielle', '⏳ Exponentielle', 'Temps d\'attente : λ réglable, F(x)=1−e^(−λx) en direct.', Exponentielle],
 ]
 
 function Viz({ kind }: { kind: string }) {
@@ -165,6 +226,9 @@ function Viz({ kind }: { kind: string }) {
   if (kind === 'loi') return <Loi />
   if (kind === 'densite') return <Densite />
   if (kind === 'germination') return <Germination />
+  if (kind === 'nuage') return <Nuage />
+  if (kind === 'normale') return <Normale />
+  if (kind === 'exponentielle') return <Exponentielle />
   return <Urne />
 }
 
@@ -201,12 +265,14 @@ export default function App() {
           <p className="sub">Les probabilités, une notion à la fois.</p>
           <p className="welcome">Bienvenue Fati ❤️<br />Un petit espace créé pour toi, pour apprendre, comprendre et réussir à ton rythme.</p>
           <button className="heartbtn" aria-label="Un petit mot pour toi" onClick={() => setHeart(true)}>❤️</button>
+          <p>Plateforme construite à partir de tes TD et des cours magistraux fournis (BCG S3, Université Sultan Moulay Slimane, Béni Mellal).
+            Chaque notion cite sa source (TD ou page du CM) ; les compléments et corrections sont étiquetés, y compris les erreurs relevées dans les supports.</p>
           <button className="big" onClick={() => st.last ? openLesson(st.last) : go('cours')}>Continuer mon apprentissage →</button>
           <div className="progress"><div style={{ width: progress + '%' }} /></div>
           <p>Progression globale : <b>{progress} %</b> · {st.doneLessons.length}/{allLessons.length} leçons · {st.doneEx.length}/{EX.length} exercices TD</p></div>
         <input className="search" placeholder="🔎 Rechercher une notion, une formule, un exercice…" value={query} onChange={e => setQuery(e.target.value)} />
         {query && <div className="grid">{allLessons.filter((l: any) => (l.titre + l.quoi).toLowerCase().includes(query.toLowerCase())).map((l: any) =>
-          <button className="card" key={l.id} onClick={() => openLesson(l.id)}><b>{l.titre}</b><span>{l.chapTitre}</span></button>)}
+          <button className="card" key={l.id} onClick={() => openLesson(l.id)}><b><Rich text={l.titre} /></b><span>{l.chapTitre}</span></button>)}
           {EX.filter(e => (e.titre + e.enonce).toLowerCase().includes(query.toLowerCase())).slice(0, 8).map(e =>
             <button className="card" key={e.id} onClick={() => { setExId(e.id); go('exercice') }}><b>{e.td} · Ex. {e.numero}</b><span>{e.titre}</span></button>)}</div>}
         <h2>Tes chapitres</h2><div className="grid">{L.chapitres.map((c: any) => {
@@ -215,9 +281,8 @@ export default function App() {
             <b>{c.titre}</b><span>{c.description}</span><span>⏱ {c.duree} · {done}/{c.lecons.length} leçons</span>
             <div className="progress"><div style={{ width: (100 * done / c.lecons.length) + '%' }} /></div></button> })}</div>
         <BadgesCertificat chapitres={L.chapitres} doneLessons={st.doneLessons} totalLessons={allLessons.length} />
-        
         {st.favs.length > 0 && <><h2>⭐ Tes favoris</h2><div className="grid">{allLessons.filter((l: any) => st.favs.includes(l.id)).map((l: any) =>
-          <button className="card" key={l.id} onClick={() => openLesson(l.id)}><b>{l.titre}</b></button>)}</div></>}
+          <button className="card" key={l.id} onClick={() => openLesson(l.id)}><b><Rich text={l.titre} /></b></button>)}</div></>}
         <h2>Accès rapide</h2><div className="row">
           <button onClick={() => go('examen')}>📝 Fiches et examen blanc</button>
           <button onClick={() => go('quiz')}>🎯 Quiz d'entraînement</button>
@@ -234,7 +299,7 @@ export default function App() {
         <h1>{c.titre}</h1><p>{c.description} · ⏱ {c.duree}</p>
         <div className="list">{c.lecons.map((l: any, i: number) =>
           <button className="card" key={l.id} onClick={() => openLesson(l.id)}>
-            <b>{st.doneLessons.includes(l.id) ? '✅' : '🌱'} Leçon {i + 1} — {l.titre}</b><span>Source : {l.source}</span></button>)}</div>
+            <b>{st.doneLessons.includes(l.id) ? '✅' : '🌱'} Leçon {i + 1} — <Rich text={l.titre} /></b><span>Source : <Rich text={l.source} /></span></button>)}</div>
         <h2>Exercices TD de ce chapitre</h2><div className="list">{EX.filter(e => e.chapitre === c.id).map(e =>
           <button className="card" key={e.id} onClick={() => { setExId(e.id); go('exercice') }}>
             <b>{st.doneEx.includes(e.id) ? '✅' : '✏️'} {e.td} · Exercice {e.numero} — {e.titre}</b></button>)}</div>
@@ -267,7 +332,7 @@ export default function App() {
         {st.favs.length === 0 ? <><p>Aucun favori pour le moment, Fati. Ouvre une leçon et touche « ☆ Ajouter aux favoris » pour la retrouver ici.</p>
           <button onClick={() => go('cours')}>📖 Découvrir les cours</button></>
         : <div className="list">{allLessons.filter((l: any) => st.favs.includes(l.id)).map((l: any) =>
-          <button className="card" key={l.id} onClick={() => openLesson(l.id)}><b>⭐ {l.titre}</b><span>{l.chapTitre}</span></button>)}</div>}
+          <button className="card" key={l.id} onClick={() => openLesson(l.id)}><b>⭐ <Rich text={l.titre} /></b><span>{l.chapTitre}</span></button>)}</div>}
       </section>}
     </main>
     {heart && <div className="modalback" onClick={() => setHeart(false)}><div className="modalcard" onClick={e => e.stopPropagation()}>
@@ -278,7 +343,7 @@ export default function App() {
 
     <nav className="bottomnav">{[['accueil','🏠','Accueil'],['cours','📖','Cours'],['labos','🧪','Labos'],['quiz','🎯','Quiz'],['favoris','❤️','Favoris']].map(([v,i,t]) =>
       <button key={v} className={view === v ? 'act' : ''} onClick={() => go(v)}><span>{i}</span>{t}</button>)}</nav>
-    <footer>Fati's Biostat Lab — reconstruite depuis les TD fournis, compléments étiquetés. Bon courage Fati, tu vas y arriver 🌸</footer>
+    <footer>Fati's Biostat Lab — TD et cours magistraux fournis, compléments et corrections étiquetés. Bon courage Fati, tu vas y arriver 🌸</footer>
   </div>
 }
 
@@ -291,7 +356,7 @@ function Lesson({ lesson, st, toggle, openLesson, allLessons, go, setExId, openR
     ['5 · Décomposer la formule', <ul className="symboles">{lesson.symboles.map((s: any, i: number) => <li key={i}><button className="symlink" title="Ouvrir le rappel correspondant" onClick={() => openRappel(rappelForSymbol(s[0]))}><Rich text={s[0]} /></button> : <Rich text={s[1]} /></li>)}</ul>],
     ['6 · Exemple très simple', lesson.exempleSimple], ['7 · Exemple biologique', lesson.exempleBio]]
   return <section><button className="ghost" onClick={() => go('cours')}>← Cours</button>
-    <h1>{lesson.titre}</h1><p className="src">Source : {lesson.source} · {lesson.chapTitre}</p>
+    <h1><Rich text={lesson.titre} /></h1><p className="src">Source : <Rich text={lesson.source} /> · {lesson.chapTitre}</p>
     <div className="row"><button className="ghost" onClick={() => toggle('favs', lesson.id)}>{st.favs.includes(lesson.id) ? '⭐ Favori' : '☆ Ajouter aux favoris'}</button>
       <button className="ghost" onClick={() => setSimple(!simple)}>💡 Explique-moi autrement</button></div>
     {simple && <div className="callout">🌈 <b>Explique-moi autrement :</b> <Rich text={lesson.plusSimple} /></div>}
@@ -348,7 +413,7 @@ function Quiz({ st, setSt }: any) {
   const score = Object.values(st.quizScore).filter(Boolean).length
   return <section><h1>Quiz d’entraînement 🎯</h1>
     <div className="row"><button className={chap === 'tous' ? 'act' : 'ghost'} onClick={() => { setChap('tous'); setI(0) }}>Tous</button>
-      {L.chapitres.map((c: any) => <button key={c.id} className={chap === c.id ? 'act' : 'ghost'} onClick={() => { setChap(c.id); setI(0) }}>{c.titre.split('—')[0]}</button>)}</div>
+      {L.chapitres.map((c: any) => <button key={c.id} className={chap === c.id ? 'act' : 'ghost'} onClick={() => { setChap(c.id); setI(0) }}>{c.titre.replace('Cours magistral — ','CM · ').split('—')[0]}</button>)}</div>
     <p>Score : <b>{score}</b> bonnes réponses · Question {(i % qs.length) + 1}/{qs.length} · type : {q.type}</p>
     <div className="card"><b><Rich text={q.question} /></b><div className="list">{q.choix.map((c: string, j: number) =>
       <button key={j} className={picked === null ? 'card' : j === q.bonne ? 'card good' : j === picked ? 'card bad' : 'card'}
@@ -366,7 +431,7 @@ function Examen({ st, setSt }: any) {
   const total = L.examenBlanc.reduce((s: number, q: any, i: number) => s + (answers[i] === q.bonne ? q.points : 0), 0)
   return <section><h1>Préparation à l’examen 📝</h1>
     <h2>Formules importantes</h2><div className="grid">{L.formules.map((f: any, i: number) =>
-      <div className="card" key={i}><b>{f.nom}</b><div className="formula-box"><Rich text={f.formule} /></div><span>Quand ? <Rich text={f.quand} /></span></div>)}</div>
+      <div className="card" key={i}><b><Rich text={f.nom} /></b><div className="formula-box"><Rich text={f.formule} /></div><span>Quand ? <Rich text={f.quand} /></span></div>)}</div>
     <h2>Erreurs fréquentes à éviter</h2><ul>{L.erreursFrequentes.map((e: string, i: number) => <li key={i}>⚠️ <Rich text={e} /></li>)}</ul>
     <h2>Flashcards 🌸</h2><Flashcards st={st} setSt={setSt} />
     <h2>Examen blanc chronométré <span className="src">(entraînement créé pour réviser, pas un sujet officiel)</span></h2>
@@ -461,7 +526,7 @@ function RappelDetail({ id, openRappel, go }: any) {
   const [node, setNode] = useState(0); const [choice, setChoice] = useState<number | null>(null)
   if (!r) return null
   return <section><button className="ghost" onClick={() => go('rappels')}>← Tous les rappels</button>
-    <h1>{r.titre}</h1><p className="src">{r.categorie} · Lien biostatistique : {r.lienChapitres}</p>
+    <h1>{r.titre}</h1><p className="src">{r.categorie} · Lien biostatistique : <Rich text={r.lienChapitres} /></p>
     <div className="step"><h3>C'est quoi ?</h3><p><Rich text={r.definition} /></p><p>💡 <Rich text={r.intuition} /></p></div>
     {r.id === 'fractions' && <FractionLab />}
     {r.id === 'puissances' && <PuissanceLab />}
@@ -469,11 +534,11 @@ function RappelDetail({ id, openRappel, go }: any) {
       {r.formulesCles.map((f: string, i: number) => <div className="formula-box" key={i}><Rich text={f} /></div>)}</div>}
     <div className="step"><h3>Règles et propriétés</h3><ul>{r.regles.map((x: string, i: number) => <li key={i}><Rich text={x} /></li>)}</ul></div>
     <div className="step"><h3>Exemples pas à pas</h3>{r.exemples.map((e: any, i: number) =>
-      <div key={i}><b>{e.titre}</b><p><Rich text={e.calcul} /></p><p><Rich text={e.explication} /></p></div>)}</div>
+      <div key={i}><b><Rich text={e.titre} /></b><p><Rich text={e.calcul} /></p><p><Rich text={e.explication} /></p></div>)}</div>
     <div className="callout attention"><b>⚠️ Erreurs fréquentes</b><ul>{r.erreurs.map((x: string, i: number) => <li key={i}><Rich text={x} /></li>)}</ul></div>
     <div className="callout">🌿 <b>Application en biologie :</b> <Rich text={r.applicationBio} /></div>
     {r.arbreDecision && <div className="step"><h3>🧭 Quelle formule dois-je utiliser ?</h3>
-      <p>{r.arbreDecision.modeEmploi}</p>
+      <p><Rich text={r.arbreDecision.modeEmploi} /></p>
       <div className="row">{r.arbreDecision.noeuds.map((n: any, i: number) =>
         <button key={n.id} className={i === node ? 'act' : 'ghost'} onClick={() => { setNode(i); setChoice(null) }}>{n.etape}</button>)}</div>
       {(() => { const n = r.arbreDecision.noeuds[node]; return <div>
@@ -523,7 +588,7 @@ function Flashcards({ st, setSt }: any) {
     <div className="row">
       {[['toutes', 'Toutes'], ['revoir', 'À revoir'], ['formule', 'Formules'], ['definition', 'Définitions'],
         ['facile', 'Facile'], ['moyen', 'Moyen'], ['difficile', 'Difficile'],
-        ...L.chapitres.map((c: any) => [c.id, c.titre.split('—')[0].trim()])].map(([v, t]: any) =>
+        ...L.chapitres.map((c: any) => [c.id, c.titre.replace('Cours magistral — ','CM · ').split('—')[0].trim()])].map(([v, t]: any) =>
         <button key={v} className={filter === v ? 'act' : 'ghost'} onClick={() => { setFilter(v); setI(0); setFlip(false) }}>{t}</button>)}
       <button className={rapid ? 'act' : 'ghost'} onClick={() => { setRapid(!rapid); setSeconds(300) }}>
         ⚡ Révision rapide 5 min{rapid ? ` · ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}` : ''}</button>

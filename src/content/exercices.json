@@ -1,0 +1,973 @@
+[
+  {
+    "id": "td1-ex1",
+    "td": "TD 1",
+    "numero": 1,
+    "titre": "Premiers calculs de probabilités",
+    "chapitre": "c1",
+    "enonce": "1. On lance une pièce équilibrée. Donner l'univers et la probabilité d'obtenir pile.\n2. On lance un dé équilibré à six faces. Donner l'univers, puis l'événement $A$ : « obtenir un nombre pair ». Calculer $P(A)$.\n3. Donner un événement certain et un événement impossible pour ce dé, avec leurs probabilités.",
+    "donnees": "Pièce équilibrée ; dé équilibré à six faces.",
+    "inconnue": "Univers $\\Omega, P(\\text{pile}), A, P(A)$, probabilités des événements certain et impossible.",
+    "methode": "« Équilibré » signifie issues équiprobables : on peut donc compter $P(A)=\\dfrac{\\text{nombre d'issues favorables}}{\\text{nombre total d'issues}}=\\dfrac{|A|}{|\\Omega|}$. L'événement certain est $\\Omega$ ($P(\\Omega)=1$), l'impossible est $\\emptyset$ ($P(\\emptyset)=0$).",
+    "indices": [
+      "Écris d'abord toutes les issues possibles dans $\\Omega$.",
+      "Pour $A$, ne garde que les faces paires du dé.",
+      "Certain = toutes les issues ; impossible = aucune issue."
+    ],
+    "correction": [
+      "1. $\\Omega=\\{\\text{pile}, \\text{face}\\}$. Une issue favorable sur deux équiprobables : $P(\\text{pile})=\\dfrac{1}{2}=50\\,\\%$.",
+      "2. $\\Omega=\\{1, 2, 3, 4, 5, 6\\}$ et $A=\\{2, 4, 6\\}$. Donc $P(A)=\\dfrac{3}{6}=\\dfrac{1}{2}=50\\,\\%$.",
+      "3. Événement certain : $\\Omega$, par exemple « obtenir un nombre compris entre 1 et 6 », $P(\\Omega)=1$. Événement impossible : $\\emptyset$, par exemple « obtenir 7 », $P(\\emptyset)=0$."
+    ],
+    "reponse": "$P(\\text{pile})=\\dfrac{1}{2}\\ ;\\ P(A)=\\dfrac{1}{2}\\ ;\\ P(\\Omega)=1$ et $P(\\emptyset)=0$. La formule $\\dfrac{\\text{favorables}}{\\text{possibles}}$ exige des issues finies équiprobables.",
+    "erreurs": [
+      "Utiliser $\\dfrac{\\text{favorables}}{\\text{possibles}}$ sans équiprobabilité (pièce ou dé truqué).",
+      "Confondre une issue (un résultat) et un événement (un ensemble d'issues)."
+    ]
+  },
+  {
+    "id": "td1-ex2",
+    "td": "TD 1",
+    "numero": 2,
+    "titre": "Contraire, intersection et réunion",
+    "chapitre": "c1",
+    "enonce": "Une boîte contient 10 boules, dont 3 rouges ; on tire une boule, chaque boule ayant la même probabilité d'être choisie.\n1. Probabilité de tirer une boule rouge, puis une boule non rouge.\n2. Sur un dé équilibré, $A=\\{2, 4, 6\\}$ et $B=\\{5, 6\\}$. Déterminer $A\\cap B$ et $A\\cup B$, puis leurs probabilités.\n3. Probabilité d'obtenir 1 ou 2 sur ce dé.",
+    "donnees": "10 boules dont 3 rouges, tirage équiprobable ; dé équilibré, $A=\\{2, 4, 6\\}, B=\\{5, 6\\}$.",
+    "inconnue": "$P(\\text{rouge}), P(\\text{non rouge}), A\\cap B, A\\cup B$ et leurs probabilités, $P(1\\ \\text{ou}\\ 2)$.",
+    "methode": "« Non » = événement contraire : $P(A^c)=1-P(A)$. « Et » $=\\cap$, « ou » $=\\cup$ (inclusif). Pour la réunion, $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$ car l'intersection serait comptée deux fois ; si les événements sont incompatibles, on additionne directement.",
+    "indices": [
+      "Non rouge est le contraire de rouge.",
+      "Cherche l'élément commun à $A$ et $B$ : c'est lui qui serait compté deux fois.",
+      "$\\{1\\}$ et $\\{2\\}$ ne peuvent pas se produire ensemble."
+    ],
+    "correction": [
+      "1. $P(R)=\\dfrac{3}{10}$. $P(R^c)=1-\\dfrac{3}{10}=\\dfrac{7}{10}$.",
+      "2. $A\\cap B=\\{6\\}$, donc $P(A\\cap B)=\\dfrac{1}{6}$. $A\\cup B=\\{2, 4, 5, 6\\}$, donc $P(A\\cup B)=\\dfrac{4}{6}=\\dfrac{2}{3}$. Vérification : $P(A)+P(B)-P(A\\cap B)=\\dfrac{3}{6}+\\dfrac{2}{6}-\\dfrac{1}{6}=\\dfrac{2}{3}$.",
+      "3. $\\{1\\}$ et $\\{2\\}$ sont incompatibles : $P(\\{1\\}\\cup\\{2\\})=\\dfrac{1}{6}+\\dfrac{1}{6}=\\dfrac{1}{3}$."
+    ],
+    "reponse": "$P(R)=\\dfrac{3}{10}, P(R^c)=\\dfrac{7}{10}\\ ;\\ P(A\\cap B)=\\dfrac{1}{6}, P(A\\cup B)=\\dfrac{2}{3}\\ ;\\ P(1\\ \\text{ou}\\ 2)=\\dfrac{1}{3}$.",
+    "erreurs": [
+      "Oublier de retrancher $P(A\\cap B)$ : le 6 serait compté deux fois.",
+      "Lire le « ou » comme exclusif : en probabilités, les deux conditions peuvent être satisfaites ensemble."
+    ]
+  },
+  {
+    "id": "td1-ex3",
+    "td": "TD 1",
+    "numero": 3,
+    "titre": "Permutations, arrangements et combinaisons",
+    "chapitre": "c1",
+    "enonce": "Trois étudiants désignés par $A, B, C$.\n1. Nombre de façons de les ranger sur une ligne, avec énumération ; que devient ce nombre pour quatre étudiants distincts ?\n2. On choisit un responsable et un adjoint distincts parmi $A, B, C$ : combien de choix ?\n3. On choisit un binôme sans rôles : combien de binômes ? Expliquer la différence avec la question 2.",
+    "donnees": "3 étudiants $A, B, C$ (puis 4 à la question 1), choix sans répétition.",
+    "inconnue": "Nombre de rangements, de couples responsable/adjoint, de binômes.",
+    "methode": "On raisonne place par place (principe multiplicatif). Permutations de $n$ : $n!$ ; arrangements (ordre compte, sans répétition) : $A(n, k)=\\dfrac{n!}{(n-k)!}$ ; combinaisons (ordre ne compte pas) : $C(n, k)=\\dfrac{n!}{k!(n-k)!}$. Convention : $0!=1$.",
+    "indices": [
+      "Première place : 3 choix, puis 2, puis 1.",
+      "Responsable puis adjoint : les rôles distinguent $(A, B)$ de $(B, A)$.",
+      "Un binôme $\\{A, B\\}$ correspond à 2 couples ordonnés."
+    ],
+    "correction": [
+      "1. $3\\times 2\\times 1=3!=6$ rangements : $\\mathrm{ABC}, \\mathrm{ACB}, \\mathrm{BAC}, \\mathrm{BCA}, \\mathrm{CAB}, \\mathrm{CBA}$. Pour quatre étudiants distincts : $4!=24$.",
+      "2. 3 choix pour le responsable puis 2 pour l'adjoint : $3\\times 2=6$ couples ordonnés $(A, B), (A, C), (B, A), (B, C), (C, A), (C, B)$. C'est $A(3, 2)=\\dfrac{3!}{(3-2)!}=6$.",
+      "3. Binômes : $\\{A, B\\}, \\{A, C\\}, \\{B, C\\}$, soit $C(3, 2)=\\dfrac{(3\\times 2)}{2}=3$. Différence : sans rôles, $(A, B)$ et $(B, A)$ donnent le même binôme, on divise donc par les 2 ordres possibles."
+    ],
+    "reponse": "6 rangements (24 pour quatre étudiants) ; 6 couples responsable/adjoint ; 3 binômes. La question clé : l'ordre compte-t-il ?",
+    "erreurs": [
+      "Utiliser les combinaisons quand des rôles distinguent les personnes.",
+      "Appliquer ces formules avec répétition/remise : ici tout est sans répétition."
+    ]
+  },
+  {
+    "id": "td1-ex4",
+    "td": "TD 1",
+    "numero": 4,
+    "titre": "Probabilités conditionnelles, totales et formule de Bayes",
+    "chapitre": "c2",
+    "enonce": "On choisit au hasard une personne parmi les 20 du tableau, avec équiprobabilité. Lignes : « Pratique un sport » / « Ne pratique pas de sport » ; colonnes : « Lit » / « Ne lit pas ». Effectifs : $\\text{sport}\\cap\\text{lit}=4, \\text{sport}\\cap\\text{ne lit pas}=6, \\text{total sport}=10\\ ;\\ \\text{non-sport}\\cap\\text{lit}=2, \\text{non-sport}\\cap\\text{ne lit pas}=8, \\text{total non-sport}=10$ ; totaux colonnes : $\\text{lit}=6, \\text{ne lit pas}=14$, total 20. On note $S$ : « pratique un sport », $L$ : « lit ».\n1. $P(S), P(L), P(S\\cap L)$. 2. $P(L\\mid S)$ et $P(L\\mid S^c)$. 3. Retrouver $P(L)$ par les probabilités totales. 4. $P(S\\mid L)$ directement puis par Bayes ; $S$ et $L$ sont-ils indépendants ?",
+    "donnees": "Tableau croisé de 20 personnes : $(\\text{sport}, \\text{lit})=4, (\\text{sport}, \\text{ne lit pas})=6, (\\text{non-sport}, \\text{lit})=2, (\\text{non-sport}, \\text{ne lit pas})=8$ ; totaux $\\text{sport}=10, \\text{non-sport}=10, \\text{lit}=6, \\text{ne lit pas}=14$.",
+    "inconnue": "$P(S), P(L), P(S\\cap L), P(L\\mid S), P(L\\mid S^c), P(S\\mid L)$ et indépendance de $S$ et $L$.",
+    "methode": "Dans $P(L\\mid S)=\\dfrac{P(S\\cap L)}{P(S)}$, le groupe de référence devient $S$ : le dénominateur est l'effectif du sous-groupe conditionnant. Probabilités totales : $P(L)=P(S)P(L\\mid S)+P(S^c)P(L\\mid S^c)$. Bayes inverse le conditionnement : $P(S\\mid L)=\\dfrac{P(S)P(L\\mid S)}{P(L)}$.",
+    "indices": [
+      "Marginales et conjointe se lisent sur les 20 personnes.",
+      "Conditionner par $S$, c'est ne regarder que les 10 sportifs.",
+      "Inverser le conditionnement change le groupe de référence (10 sportifs contre 6 lecteurs)."
+    ],
+    "correction": [
+      "1. $P(S)=\\dfrac{10}{20}=\\dfrac{1}{2}\\ ;\\ P(L)=\\dfrac{6}{20}=\\dfrac{3}{10}\\ ;\\ P(S\\cap L)=\\dfrac{4}{20}=\\dfrac{1}{5}$.",
+      "2. Parmi les 10 sportifs, 4 lisent : $P(L\\mid S)=\\dfrac{4}{10}=0{,}4$. Parmi les 10 non-sportifs, 2 lisent : $P(L\\mid S^c)=\\dfrac{2}{10}=0{,}2$.",
+      "3. $P(L)=\\left(\\frac{1}{2}\\right)\\times \\left(\\frac{4}{10}\\right)+\\left(\\frac{1}{2}\\right)\\times \\left(\\frac{2}{10}\\right)=\\dfrac{3}{10}$, comme à la question 1.",
+      "4. Directement, parmi les 6 lecteurs, 4 sont sportifs : $P(S\\mid L)=\\dfrac{4}{6}=\\dfrac{2}{3}\\approx66{,}7\\,\\%$. Par Bayes : $P(S\\mid L)=\\dfrac{P(S)P(L\\mid S)}{P(L)}=\\dfrac{\\left(\\left(\\frac{1}{2}\\right)\\times \\left(\\frac{4}{10}\\right)\\right)}{\\frac{3}{10}}=\\dfrac{2}{3}$. Comme $P(L\\mid S)=0{,}4\\neq0{,}3=P(L), S$ et $L$ sont dépendants."
+    ],
+    "reponse": "$P(S)=\\dfrac{1}{2}, P(L)=\\dfrac{3}{10}, P(S\\cap L)=\\dfrac{1}{5}\\ ;\\ P(L\\mid S)=0{,}4, P(L\\mid S^c)=0{,}2\\ ;\\ P(S\\mid L)=\\dfrac{2}{3}\\approx66{,}7\\,\\%\\ ;\\ S$ et $L$ sont dépendants.",
+    "erreurs": [
+      "Garder 20 comme dénominateur dans une probabilité conditionnelle.",
+      "Confondre $P(L\\mid S)=\\dfrac{4}{10}$ et $P(S\\mid L)=\\dfrac{4}{6}$ : même numérateur, groupes de référence différents."
+    ]
+  },
+  {
+    "id": "td1-ex5",
+    "td": "TD 1",
+    "numero": 5,
+    "titre": "Tirages sans remise : trois boules rouges et une bleue",
+    "chapitre": "c2",
+    "enonce": "Boîte : 3 boules rouges et 1 boule bleue. On tire successivement trois boules sans remise ; à chaque étape, chaque boule restante a la même probabilité d'être choisie. $R_i$ : « la boule du tirage $i$ est rouge ».\n1. $P(R_1)$ et $P(R_2\\mid R_1)$. 2. Probabilité que les deux premières soient rouges. 3. Probabilité que les trois soient rouges. 4. Retrouver ces deux probabilités par les combinaisons.",
+    "donnees": "3 rouges, 1 bleue, 3 tirages successifs sans remise.",
+    "inconnue": "$P(R_1), P(R_2\\mid R_1), P(\\text{deux premières rouges}), P(\\text{trois rouges})$.",
+    "methode": "Sans remise, le contenu de la boîte change : on recalcule la conditionnelle à chaque étape et on multiplie le long de la séquence, $P(R_1\\cap R_2)=P(R_1)P(R_2\\mid R_1)$. Vérification par combinaisons : $\\dfrac{\\text{cas favorables}}{\\text{cas possibles}}$ parmi les sous-ensembles équiprobables.",
+    "indices": [
+      "Après une rouge retirée, il reste 2 rouges et 1 bleue.",
+      "Multiplie les probabilités le long de la séquence.",
+      "Paires possibles : $C(4, 2)$ ; paires rouges : $C(3, 2)$."
+    ],
+    "correction": [
+      "1. $P(R_1)=\\dfrac{3}{4}$. Après une rouge retirée, il reste 2 rouges et 1 bleue : $P(R_2\\mid R_1)=\\dfrac{2}{3}$.",
+      "2. $P(R_1\\cap R_2)=\\left(\\frac{3}{4}\\right)\\times \\left(\\frac{2}{3}\\right)=\\dfrac{1}{2}$.",
+      "3. Il reste alors 1 rouge et 1 bleue : $P(R_3\\mid R_1\\cap R_2)=\\dfrac{1}{2}$. Donc $P(R_1\\cap R_2\\cap R_3)=\\left(\\frac{3}{4}\\right)\\times \\left(\\frac{2}{3}\\right)\\times \\left(\\frac{1}{2}\\right)=\\dfrac{1}{4}$.",
+      "4. Deux rouges : $\\dfrac{C(3, 2)}{C(4, 2)}=\\dfrac{3}{6}=\\dfrac{1}{2}$. Trois rouges : $\\dfrac{C(3, 3)}{C(4, 3)}=\\dfrac{1}{4}$. On retrouve les résultats séquentiels."
+    ],
+    "reponse": "$P(R_1)=\\dfrac{3}{4}, P(R_2\\mid R_1)=\\dfrac{2}{3}$ ; deux premières rouges : $\\dfrac{1}{2}$ ; trois rouges : $\\dfrac{1}{4}$.",
+    "erreurs": [
+      "Garder $\\dfrac{3}{4}$ à chaque tirage comme s'il y avait remise.",
+      "Oublier que les boules sont distinguées dans le comptage par combinaisons."
+    ]
+  },
+  {
+    "id": "td1-ex6",
+    "td": "TD 1",
+    "numero": 6,
+    "titre": "Au moins une boule rouge",
+    "chapitre": "c2",
+    "enonce": "Boîte : 2 boules rouges et 2 boules bleues. On tire successivement deux boules sans remise, uniformément parmi les restantes.\n1. Probabilité que la première soit rouge. 2. Probabilité de deux rouges. 3. Probabilité d'au moins une rouge via l'événement contraire. 4. Vérification en séparant « exactement une rouge » et « deux rouges ».",
+    "donnees": "2 rouges, 2 bleues, 2 tirages sans remise.",
+    "inconnue": "$P(\\text{première rouge}), P(\\text{deux rouges}), P(\\text{au moins une rouge})$.",
+    "methode": "« Au moins une » inclut une ou plusieurs occurrences : son contraire « aucune » est souvent plus simple, $P(\\text{au moins une})=1-P(\\text{aucune})$. On vérifie en décomposant en cas incompatibles « exactement une » + « deux ».",
+    "indices": [
+      "Après une rouge, il reste 1 rouge sur 3 boules.",
+      "Le contraire d'« au moins une rouge » est « deux bleues ».",
+      "Exactement une rouge : rouge-bleue ou bleue-rouge."
+    ],
+    "correction": [
+      "1. $P(R_1)=\\dfrac{2}{4}=\\dfrac{1}{2}$.",
+      "2. $P(\\text{deux rouges})=\\left(\\frac{2}{4}\\right)\\times \\left(\\frac{1}{3}\\right)=\\dfrac{1}{6}$.",
+      "3. $P(\\text{deux bleues})=\\left(\\frac{2}{4}\\right)\\times \\left(\\frac{1}{3}\\right)=\\dfrac{1}{6}$, donc $P(\\text{au moins une rouge})=1-\\dfrac{1}{6}=\\dfrac{5}{6}\\approx83{,}3\\,\\%$.",
+      "4. $P(\\text{exactement une rouge})=\\left(\\frac{2}{4}\\right)\\times \\left(\\frac{2}{3}\\right)+\\left(\\frac{2}{4}\\right)\\times \\left(\\frac{2}{3}\\right)=\\dfrac{2}{3}$. Vérification : $\\dfrac{2}{3}+\\dfrac{1}{6}=\\dfrac{5}{6}$."
+    ],
+    "reponse": "$P(\\text{première rouge})=\\dfrac{1}{2}\\ ;\\ P(\\text{deux rouges})=\\dfrac{1}{6}\\ ;\\ P(\\text{au moins une rouge})=\\dfrac{5}{6}\\approx83{,}3\\,\\%$ (contre $\\dfrac{2}{3}$ pour exactement une).",
+    "erreurs": [
+      "Confondre « au moins une » $\\left(\\frac{5}{6}\\right)$ et « exactement une » $\\left(\\frac{2}{3}\\right)$.",
+      "Oublier un des deux ordres rouge-bleue / bleue-rouge dans la vérification."
+    ]
+  },
+  {
+    "id": "td1-ex7",
+    "td": "TD 1",
+    "numero": 7,
+    "titre": "Indépendance et incompatibilité",
+    "chapitre": "c2",
+    "enonce": "1. On lance deux fois une pièce équilibrée, de manière indépendante. $A$ : « pile au premier lancer », $B$ : « pile au second ». Calculer $P(A\\cap B)$ et $P(B\\mid A)$.\n2. Sur un seul lancer de dé équilibré, $C$ : « obtenir 1 », $D$ : « obtenir 2 ». Incompatibles ? Indépendants ?\n3. Montrer que deux événements incompatibles de probabilités strictement positives ne peuvent pas être indépendants.",
+    "donnees": "Deux lancers indépendants de pièce équilibrée ; un lancer de dé équilibré, $C=\\{1\\}, D=\\{2\\}$.",
+    "inconnue": "$P(A\\cap B), P(B\\mid A)$, nature de $C$ et $D$, preuve générale.",
+    "methode": "Indépendance : $P(A\\cap B)=P(A)P(B)$, équivalent à $P(B\\mid A)=P(B)$ si $P(A)>0$ : connaître $A$ ne change pas la probabilité de $B$. Incompatibilité : $C\\cap D=\\emptyset$, réalisation simultanée impossible. Ce sont deux notions différentes.",
+    "indices": [
+      "Issues des deux lancers : $\\mathrm{PP}, \\mathrm{PF}, \\mathrm{FP}, \\mathrm{FF}$, chacune de probabilité $\\dfrac{1}{4}$.",
+      "Teste l'indépendance de $C$ et $D$ par le produit $P(C)P(D)$.",
+      "Incompatibles donne $P(E\\cap F)=0$ ; probabilités $>0$ donne un produit $>0$."
+    ],
+    "correction": [
+      "1. $P(A)=P(B)=\\dfrac{1}{2}$. Par indépendance, $P(A\\cap B)=\\left(\\frac{1}{2}\\right)\\times \\left(\\frac{1}{2}\\right)=\\dfrac{1}{4}$. $P(B\\mid A)=\\dfrac{\\left(\\frac{1}{4}\\right)}{\\frac{1}{2}}=\\dfrac{1}{2}=P(B)$.",
+      "2. $C\\cap D=\\emptyset$ : $C$ et $D$ sont incompatibles, $P(C\\cap D)=0$. Mais $P(C)P(D)=\\left(\\frac{1}{6}\\right)\\times \\left(\\frac{1}{6}\\right)=\\dfrac{1}{36}\\neq0$ : ils ne sont pas indépendants, ils sont dépendants (si $C$ se réalise, $D$ devient impossible).",
+      "3. Si $E$ et $F$ sont incompatibles, $P(E\\cap F)=0$. Si de plus $P(E)>0$ et $P(F)>0$, alors $P(E)P(F)>0$. L'égalité d'indépendance $P(E\\cap F)=P(E)P(F)$ est donc impossible."
+    ],
+    "reponse": "$P(A\\cap B)=\\dfrac{1}{4}, P(B\\mid A)=\\dfrac{1}{2}\\ ;\\ C$ et $D$ sont incompatibles mais dépendants ; incompatibles de probabilités $>0$ ne peuvent pas être indépendants.",
+    "erreurs": [
+      "Croire qu'incompatible signifie indépendant : c'est presque le contraire.",
+      "Oublier l'hypothèse « probabilités strictement positives » dans la preuve."
+    ]
+  },
+  {
+    "id": "td1-ex8",
+    "td": "TD 1",
+    "numero": 8,
+    "titre": "Interpréter une alerte dans un contrôle fictif",
+    "chapitre": "c2",
+    "enonce": "Un appareil contrôle 20 objets ; on choisit ensuite un objet uniformément parmi eux. Tableau : lignes « Objet abîmé » / « Objet intact », colonnes « Alerte » / « Pas d'alerte ». Effectifs : $\\text{abîmé}\\cap\\text{alerte}=3, \\text{abîmé}\\cap\\text{pas d'alerte}=1, \\text{total abîmés}=4\\ ;\\ \\text{intact}\\cap\\text{alerte}=3, \\text{intact}\\cap\\text{pas d'alerte}=13, \\text{total intacts}=16$ ; totaux : $\\text{alerte}=6, \\text{pas d'alerte}=14$, total 20. $D$ : « objet abîmé », $T$ : « alerte ».\n1. $P(D), P(T\\mid D), P(T\\mid D^c)$. 2. $P(T)$ par les probabilités totales. 3. $P(D\\mid T)$ directement et par Bayes. 4. $P(D^c\\mid T^c)$ et pourquoi une alerte ne garantit pas un objet abîmé.",
+    "donnees": "20 objets : 4 abîmés (3 alertes, 1 sans), 16 intacts (3 alertes, 13 sans) ; 6 alertes, 14 sans alerte au total. Données fictives.",
+    "inconnue": "$P(D), P(T\\mid D), P(T\\mid D^c), P(T), P(D\\mid T), P(D^c\\mid T^c)$ et interprétation.",
+    "methode": "Même machinerie que l'exercice 4 : probabilités totales $P(T)=P(D)P(T\\mid D)+P(D^c)P(T\\mid D^c)$, puis Bayes $P(D\\mid T)=\\dfrac{P(D)P(T\\mid D)}{P(T)}$. $P(T\\mid D)$ et $P(D\\mid T)$ répondent à des questions différentes : parmi les abîmés contre parmi les alertes.",
+    "indices": [
+      "Lis chaque conditionnelle dans son sous-groupe : 4 abîmés, 16 intacts, 6 alertes, 14 sans alerte.",
+      "$P(T)$ combine les alertes venant des abîmés et des intacts.",
+      "Parmi les 6 alertes, combien concernent des objets intacts ?"
+    ],
+    "correction": [
+      "1. $P(D)=\\dfrac{4}{20}=\\dfrac{1}{5}\\ ;\\ P(T\\mid D)=\\dfrac{3}{4}=75\\,\\%\\ ;\\ P(T\\mid D^c)=\\dfrac{3}{16}=18{,}75\\,\\%$.",
+      "2. $P(T)=\\left(\\frac{4}{20}\\right)\\times \\left(\\frac{3}{4}\\right)+\\left(\\frac{16}{20}\\right)\\times \\left(\\frac{3}{16}\\right)=\\dfrac{3}{20}+\\dfrac{3}{20}=\\dfrac{6}{20}=0{,}3$.",
+      "3. Directement, parmi les 6 alertes, 3 concernent des abîmés : $P(D\\mid T)=\\dfrac{3}{6}=\\dfrac{1}{2}$. Par Bayes : $P(D\\mid T)=\\dfrac{\\left(\\left(\\frac{4}{20}\\right)\\times \\left(\\frac{3}{4}\\right)\\right)}{\\frac{6}{20}}=\\dfrac{1}{2}$.",
+      "4. Parmi les 14 objets sans alerte, 13 sont intacts : $P(D^c\\mid T^c)=\\dfrac{13}{14}\\approx92{,}9\\,\\%$. Une alerte ne garantit pas un défaut : 3 des 6 alertes concernent des objets intacts (fausses alertes). $P(T\\mid D)=75\\,\\%$ et $P(D\\mid T)=50\\,\\%$ ne mesurent pas la même chose."
+    ],
+    "reponse": "$P(D)=\\dfrac{1}{5}\\ ;\\ P(T\\mid D)=75\\,\\%, P(T\\mid D^c)=18{,}75\\,\\%\\ ;\\ P(T)=0{,}3\\ ;\\ P(D\\mid T)=\\dfrac{1}{2}\\ ;\\ P(D^c\\mid T^c)\\approx92{,}9\\,\\%$. Interprétation : dans ce lot fictif, la moitié des alertes sont de fausses alertes — une alerte n'est pas un diagnostic.",
+    "erreurs": [
+      "Confondre $P(T\\mid D)=75\\,\\%$ (alerte parmi les abîmés) et $P(D\\mid T)=50\\,\\%$ (abîmé parmi les alertes).",
+      "Oublier les fausses alertes : 3 alertes sur 6 concernent des intacts.",
+      "Prendre ces fréquences d'un lot fictif de 20 objets pour les performances générales d'un appareil réel."
+    ]
+  },
+  {
+    "id": "td1-ex9",
+    "td": "TD 1",
+    "numero": 9,
+    "titre": "Loi, répartition et moments : deux lancers",
+    "chapitre": "c3",
+    "enonce": "On lance deux fois une pièce équilibrée, de manière indépendante. $X=\\text{nombre de piles obtenus}$.\n1. Issues possibles, valeurs prises par $X$ et sa loi. 2. $F_X(t)=P(X\\le t)$ pour tout réel $t$. 3. $E(X), E(X^2), \\operatorname{Var}(X)$, écart type.",
+    "donnees": "Deux lancers indépendants de pièce équilibrée ; $X=\\text{nombre de piles}$.",
+    "inconnue": "Loi de $X$, fonction de répartition $F_X, E(X), E(X^2), \\operatorname{Var}(X)$, écart type.",
+    "methode": "Une variable aléatoire associe un nombre à chaque issue ; plusieurs issues peuvent donner la même valeur. $E(X)=\\sum_x x\\times P(X=x), E(X^2)=\\sum_x x^2\\times P(X=x), \\operatorname{Var}(X)=E(X^2)-E(X)^2$, écart type $=\\sqrt{\\operatorname{Var}(X)}$. $F_X(t)$ cumule les probabilités des valeurs $\\le t$ : c'est un escalier.",
+    "indices": [
+      "Issues : $\\mathrm{FF}, \\mathrm{FP}, \\mathrm{PF}, \\mathrm{PP}$, chacune de probabilité $\\dfrac{1}{4}$.",
+      "Regroupe les issues selon le nombre de piles.",
+      "$F_X$ saute aux valeurs $0, 1, 2$ et reste constante entre elles."
+    ],
+    "correction": [
+      "1. Issues $\\mathrm{FF}, \\mathrm{FP}, \\mathrm{PF}, \\mathrm{PP}$ ($\\dfrac{1}{4}$ chacune). $X$ prend les valeurs $0, 1, 2$ avec $P(X=0)=\\dfrac{1}{4}, P(X=1)=\\dfrac{1}{2}, P(X=2)=\\dfrac{1}{4}$ ($\\text{somme}=1$).",
+      "2. $F_X(t)=0$ si $t<0\\ ;\\ \\dfrac{1}{4}$ si $0\\le t<1\\ ;\\ \\dfrac{3}{4}$ si $1\\le t<2$ ; 1 si $t\\ge2$. Par exemple $F_X(1)=\\dfrac{3}{4}$.",
+      "3. $E(X)=0\\times \\left(\\frac{1}{4}\\right)+1\\times \\left(\\frac{1}{2}\\right)+2\\times \\left(\\frac{1}{4}\\right)=1$. $E(X^2)=0+\\dfrac{1}{2}+4\\times \\left(\\frac{1}{4}\\right)=\\dfrac{3}{2}$. $\\operatorname{Var}(X)=\\dfrac{3}{2}-1^2=\\dfrac{1}{2}$. Écart type $=\\sqrt{\\frac{1}{2}}\\approx0{,}707$."
+    ],
+    "reponse": "Loi $\\left(\\frac{1}{4}, \\frac{1}{2}, \\frac{1}{4}\\right)$ sur $\\{0, 1, 2\\}\\ ;\\ F_X$ en escalier de paliers $0, \\dfrac{1}{4}, \\dfrac{3}{4}, 1\\ ;\\ E(X)=1, \\operatorname{Var}(X)=\\dfrac{1}{2}$, écart type $\\approx0{,}707$.",
+    "erreurs": [
+      "Confondre issue $(\\mathrm{FP})$ et valeur de $X$ (1).",
+      "Oublier que $F_X(t)$ inclut la masse du point $t$ atteint : $F_X(1)=\\dfrac{3}{4}$, pas $\\dfrac{1}{4}$.",
+      "Élever les probabilités au carré au lieu des valeurs dans $E(X^2)$."
+    ]
+  },
+  {
+    "id": "td1-ex10",
+    "td": "TD 1",
+    "numero": 10,
+    "titre": "Transformation affine, somme et covariance",
+    "chapitre": "c3",
+    "enonce": "1. $X$ vérifie $E(X)=10$ et $\\operatorname{Var}(X)=4\\ ;\\ Y=2X+3$. Calculer $E(Y), \\operatorname{Var}(Y)$, écart type de $Y$.\n2. Autre variable $U$ avec $\\operatorname{Var}(U)=2\\ ;\\ V=U$. Calculer $\\operatorname{Cov}(U, V)$ et $\\operatorname{Var}(U+V)$.\n3. Que devient $\\operatorname{Var}(U+V)$ si $U$ et $V$ sont indépendantes et ont chacune une variance égale à 2 ?",
+    "donnees": "$E(X)=10, \\operatorname{Var}(X)=4, Y=2X+3\\ ;\\ \\operatorname{Var}(U)=2, V=U$ ; puis $U, V$ indépendantes de variances 2.",
+    "inconnue": "$E(Y), \\operatorname{Var}(Y)$, écart type de $Y, \\operatorname{Cov}(U, V), \\operatorname{Var}(U+V)$ dans les deux cas.",
+    "methode": "$E(aX+b)=aE(X)+b$ (linéarité) mais $\\operatorname{Var}(aX+b)=a^2\\operatorname{Var}(X)$ : la translation ne disperse pas, la dilatation multiplie les écarts. $\\operatorname{Var}(U+V)=\\operatorname{Var}(U)+\\operatorname{Var}(V)+2\\operatorname{Cov}(U, V)$ ; sous indépendance, $\\operatorname{Cov}=0$. L'espérance s'additionne même sans indépendance.",
+    "indices": [
+      "Le $+3$ déplace la moyenne mais pas la dispersion ; le $\\times 2$ double les écarts.",
+      "Si $V=U$, alors $U+V=2U$ : vérifie par $\\operatorname{Var}(2U)$.",
+      "Indépendantes : le terme de covariance disparaît."
+    ],
+    "correction": [
+      "1. $E(Y)=2\\times 10+3=23$. $\\operatorname{Var}(Y)=2^2\\times 4=16$. Écart type de $Y=4$.",
+      "2. $\\operatorname{Cov}(U, V)=\\operatorname{Cov}(U, U)=\\operatorname{Var}(U)=2$. $\\operatorname{Var}(U+V)=2+2+2\\times 2=8$ (vérification : $U+V=2U, \\operatorname{Var}(2U)=4\\times 2=8$).",
+      "3. Si $U$ et $V$ sont indépendantes, $\\operatorname{Cov}(U, V)=0$ donc $\\operatorname{Var}(U+V)=2+2=4$."
+    ],
+    "reponse": "$E(Y)=23, \\operatorname{Var}(Y)=16$, écart type 4 ; $\\operatorname{Cov}(U, V)=2$ et $\\operatorname{Var}(U+V)=8$ si $V=U$, contre 4 si $U$ et $V$ sont indépendantes.",
+    "erreurs": [
+      "Écrire $\\operatorname{Var}(2X+3)=2\\times \\operatorname{Var}(X)+3$ : c'est $a^2\\operatorname{Var}(X)$, la constante disparaît.",
+      "Additionner les variances sans vérifier l'indépendance.",
+      "Croire que covariance nulle implique indépendance : c'est faux en général."
+    ]
+  },
+  {
+    "id": "td1-ex11",
+    "td": "TD 1",
+    "numero": 11,
+    "titre": "Temps d'attente uniforme et densité",
+    "chapitre": "c5",
+    "enonce": "Temps d'attente $X$, en minutes, de loi uniforme sur $[0, 10]$.\n1. Densité et vérification que son intégrale vaut 1. 2. $P(2\\le X\\le5)$ et $P(X=2)$. 3. Fonction de répartition $F_X$. 4. $E(X), E(X^2), \\operatorname{Var}(X)$, écart type par les intégrales.",
+    "donnees": "$X$ uniforme sur $[0, 10]$, en minutes.",
+    "inconnue": "Densité $f, P(2\\le X\\le5), P(X=2), F_X, E(X), E(X^2), \\operatorname{Var}(X)$, écart type.",
+    "methode": "Pour une variable à densité, une probabilité est une aire sous la densité : $P(a\\le X\\le b)=\\int_a^b f$. $f(x)$ n'est pas $P(X=x)$ ; un point isolé a une probabilité nulle. Les moments s'obtiennent par intégrales : $E(X)=\\int x f(x)\\,dx, E(X^2)=\\int x^2 f(x)\\,dx$.",
+    "indices": [
+      "Densité constante sur $[0, 10]$ : quelle hauteur donne une aire totale de 1 ?",
+      "$P(2\\le X\\le5)$ est une longueur 3 sur une longueur totale 10.",
+      "Primitives : $\\dfrac{x^2}{2}$ pour $E(X), \\dfrac{x^3}{3}$ pour $E(X^2)$, entre 0 et 10."
+    ],
+    "correction": [
+      "1. $f(x)=\\dfrac{1}{10}$ si $0\\le x\\le10$, 0 sinon. $\\int_{0}^{10} \\frac{1}{10}\\,dx=1$, et $f$ est non négative : c'est une densité.",
+      "2. $P(2\\le X\\le5)=\\int_{2}^{5} \\frac{1}{10}\\,dx=\\dfrac{(5-2)}{10}=0{,}3$. $P(X=2)=0$.",
+      "3. $F_X(t)=0$ si $t<0\\ ;\\ \\dfrac{t}{10}$ si $0\\le t\\le10$ ; 1 si $t>10$.",
+      "4. $E(X)=5\\ \\text{minutes}$. $E(X^2)=\\dfrac{100}{3}$. $\\operatorname{Var}(X)=\\dfrac{100}{3}-25=\\dfrac{25}{3}\\ \\text{minutes}^2$. Écart type $=\\dfrac{5}{\\sqrt{3}}\\approx2{,}89\\ \\text{minutes}$."
+    ],
+    "reponse": "$f=\\dfrac{1}{10}$ sur $[0, 10]\\ ;\\ P(2\\le X\\le5)=0{,}3, P(X=2)=0\\ ;\\ F_X(t)=\\dfrac{t}{10}$ sur $[0, 10]\\ ;\\ E(X)=5\\ \\mathrm{min}, \\operatorname{Var}(X)=\\dfrac{25}{3}\\ \\mathrm{min}^2$, écart type $\\approx2{,}89\\ \\mathrm{min}$.",
+    "erreurs": [
+      "Lire $f(2)=\\dfrac{1}{10}$ comme $P(X=2)$ : cette probabilité vaut 0.",
+      "Oublier les unités : variance en $\\text{minutes}^2$, écart type en minutes."
+    ]
+  },
+  {
+    "id": "td1-ex12",
+    "td": "TD 1",
+    "numero": 12,
+    "titre": "Centrer et réduire une mesure",
+    "chapitre": "c3",
+    "enonce": "Mesure biologique fictive $X$ de moyenne $\\mu=100$ et d'écart type $\\sigma=15$, même unité.\n1. Définir variable centrée, réduite, centrée réduite. 2. Valeur centrée réduite pour la mesure 130, interprétation. 3. Démontrer espérance nulle et variance 1 de la centrée réduite. 4. Peut-on affirmer une loi normale ?",
+    "donnees": "$\\mu=100, \\sigma=15$ (donc $\\operatorname{Var}(X)=225$) ; mesure 130.",
+    "inconnue": "Variables centrée, réduite, centrée réduite ; score $z$ de 130 ; $E(Z), \\operatorname{Var}(Z)$ ; normalité ?",
+    "methode": "Centrer = retirer la moyenne, réduire = diviser par l'écart type : $Z=\\dfrac{(X-\\mu)}{\\sigma}$. On applique les règles affines : $E(Z)=0, \\operatorname{Var}(Z)=\\dfrac{\\operatorname{Var}(X)}{\\sigma^2}=1$. Centrer-réduire change l'origine et l'unité, pas la forme de la loi.",
+    "indices": [
+      "Centrée : $X-100$. Réduite : $\\dfrac{X}{15}$. Centrée réduite : les deux à la fois.",
+      "$z=\\dfrac{(130-100)}{15}$ : en nombre d'écarts types au-dessus de la moyenne.",
+      "$\\mu$ et $\\sigma$ ne disent rien de la forme de la distribution."
+    ],
+    "correction": [
+      "1. Variable centrée : $X_c=X-100$. Variable réduite : $X_r=\\dfrac{X}{15}$. Variable centrée réduite : $Z=\\dfrac{(X-100)}{15}$.",
+      "2. $z=\\dfrac{(130-100)}{15}=\\dfrac{30}{15}=2$ : la mesure est à deux écarts types au-dessus de la moyenne. $z$ est sans unité et ce n'est pas une probabilité.",
+      "3. $E(Z)=\\dfrac{(100-100)}{15}=0$. $\\operatorname{Var}(Z)=\\dfrac{\\operatorname{Var}(X)}{15^2}=\\dfrac{225}{225}=1$.",
+      "4. Non : $\\mu$ et $\\sigma$ seuls ne permettent pas d'affirmer une loi normale ; utiliser une table normale exige une hypothèse de loi supplémentaire."
+    ],
+    "reponse": "$Z=\\dfrac{(X-100)}{15}$ ; pour 130, $z=2\\ ;\\ E(Z)=0, \\operatorname{Var}(Z)=1$ ; pas de normalité automatique. Le score $z$ situe une observation en écarts types et permet de comparer des unités différentes.",
+    "erreurs": [
+      "Croire que centrer-réduire rend la loi normale.",
+      "Lire $z=2$ comme une probabilité.",
+      "Confondre variable réduite $\\dfrac{X}{15}$ (moyenne non nulle) et centrée réduite $Z$."
+    ]
+  },
+  {
+    "id": "td1-ex13",
+    "td": "TD 1",
+    "numero": 13,
+    "titre": "Une variable à deux valeurs et un changement d'origine",
+    "chapitre": "c3",
+    "enonce": "Variable $X$ : $P(X=0)=0{,}8, P(X=10)=0{,}2$.\n1. Vérifier la loi, calculer $E(X)$. 2. $E(X^2), \\operatorname{Var}(X)$, écart type. 3. Vérifier la variance par la définition $E[(X-E(X))^2]$. 4. $Y=X+5$ : loi, espérance, variance.",
+    "donnees": "$P(X=0)=0{,}8, P(X=10)=0{,}2\\ ;\\ Y=X+5$.",
+    "inconnue": "Validité de la loi, $E(X), E(X^2), \\operatorname{Var}(X)$, écart type, loi et moments de $Y$.",
+    "methode": "Une loi est valide si les probabilités sont $\\ge0$ et de somme 1. $E(X)$ pondère les valeurs par les probabilités ; $\\operatorname{Var}(X)=E(X^2)-E(X)^2=E[(X-E(X))^2]$. Ajouter une constante déplace la moyenne sans changer la dispersion.",
+    "indices": [
+      "$0{,}8+0{,}2=1$ : la loi est valide.",
+      "Dans $E(X^2)$, ce sont les valeurs qu'on élève au carré, pas les probabilités.",
+      "$Y$ prend les valeurs 5 et 15 avec les mêmes probabilités."
+    ],
+    "correction": [
+      "1. Probabilités $\\ge0$ et $0{,}8+0{,}2=1$ : loi valide. $E(X)=0\\times 0{,}8+10\\times 0{,}2=2$ (valeur jamais prise par $X$).",
+      "2. $E(X^2)=0+100\\times 0{,}2=20$. $\\operatorname{Var}(X)=20-2^2=16$. Écart type $=4$.",
+      "3. Écarts à la moyenne : $-2$ et 8. $E[(X-2)^2]=(-2)^2\\times 0{,}8+8^2\\times 0{,}2=3{,}2+12{,}8=16$. Même résultat.",
+      "4. $P(Y=5)=0{,}8, P(Y=15)=0{,}2$. $E(Y)=7$ (vérifié : $5\\times 0{,}8+15\\times 0{,}2=4+3=7$). $\\operatorname{Var}(Y)=\\operatorname{Var}(X)=16$."
+    ],
+    "reponse": "$E(X)=2, \\operatorname{Var}(X)=16$, écart type 4 ; $Y=X+5$ a pour loi $(0{,}8\\ \\text{en}\\ 5\\ ;\\ 0{,}2\\ \\text{en}\\ 15), E(Y)=7, \\operatorname{Var}(Y)=16$.",
+    "erreurs": [
+      "Attendre que $E(X)$ soit une valeur possible de $X$ : ici 2 ne l'est pas.",
+      "Élever les probabilités au carré dans $E(X^2)$.",
+      "Croire que la translation change la variance."
+    ]
+  },
+  {
+    "id": "td1-ex14",
+    "td": "TD 1",
+    "numero": 14,
+    "titre": "Succès ou échec : la loi de Bernoulli",
+    "chapitre": "c4",
+    "enonce": "Une graine germe avec probabilité $p, 0\\le p\\le1$. $X=1$ si elle germe, $X=0$ sinon.\n1. Loi de $X$ et son nom. 2. $E(X), E(X^2), \\operatorname{Var}(X)$, écart type en fonction de $p$. 3. Application à une pièce équilibrée, succès = pile. 4. Moyenne et variance pour $p=0$ et $p=1$.",
+    "donnees": "Germination de probabilité $p\\in[0, 1]\\ ;\\ X$ indicatrice (1 si germe, 0 sinon).",
+    "inconnue": "Loi de $X, E(X), E(X^2), \\operatorname{Var}(X)$, écart type en fonction de $p$, cas $p=\\dfrac{1}{2}, 0, 1$.",
+    "methode": "Bernoulli code deux résultats : 1 pour le succès choisi, 0 pour l'échec (« succès » est une convention). Pour une indicatrice, $X^2=X$, d'où $E(X^2)=E(X)=p$ et $\\operatorname{Var}(X)=p-p^2=p(1-p)$.",
+    "indices": [
+      "$P(X=1)=p$, donc $P(X=0)=1-p$.",
+      "$0^2=0$ et $1^2=1$ : $E(X^2)$ se calcule comme $E(X)$.",
+      "$p=0$ ou 1 : plus aucune incertitude."
+    ],
+    "correction": [
+      "1. $P(X=1)=p, P(X=0)=1-p$ : $X$ suit la loi de Bernoulli $\\operatorname{Bern}(p)$.",
+      "2. $E(X)=p$. $E(X^2)=p$. $\\operatorname{Var}(X)=p-p^2=p(1-p)$. Écart type $=\\sqrt{p(1-p)}$.",
+      "3. Pièce équilibrée, succès = pile : $p=\\dfrac{1}{2}, P(X=0)=P(X=1)=\\dfrac{1}{2}, E(X)=\\dfrac{1}{2}, \\operatorname{Var}(X)=\\left(\\frac{1}{2}\\right)\\left(1-\\frac{1}{2}\\right)=\\dfrac{1}{4}$, écart type $=\\dfrac{1}{2}$.",
+      "4. $p=0$ : $X=0$ presque sûrement, moyenne 0, variance 0. $p=1$ : $X=1$ presque sûrement, moyenne 1, variance 0."
+    ],
+    "reponse": "$X\\sim\\operatorname{Bern}(p), E(X)=p, \\operatorname{Var}(X)=p(1-p)$. Biologie : c'est le modèle d'un essai binaire — une graine germe ou non, un individu survit ou non.",
+    "erreurs": [
+      "Oublier que « succès » est le résultat codé 1, pas forcément un résultat favorable.",
+      "Écrire $\\operatorname{Var}(X)=p(1-p)$ sans passer par $E(X^2)=p$."
+    ]
+  },
+  {
+    "id": "td1-ex15",
+    "td": "TD 1",
+    "numero": 15,
+    "titre": "Compter les succès : de trois lancers à la loi binomiale",
+    "chapitre": "c4",
+    "enonce": "On lance une pièce équilibrée de manière indépendante ; $Y=\\text{nombre de piles}$.\n1. Pour trois lancers : les huit issues, la loi de $Y, P(Y=2)$. 2. Pour $n\\ge1$ lancers : univers, cardinal, $P(Y=k)$. 3. $Y$ comme somme de Bernoulli : espérance et variance ; application à $n=10$. 4. Formule générale pour probabilité de succès $p$ à chaque essai indépendant.",
+    "donnees": "Lancers indépendants de pièce équilibrée ; $Y=\\text{nombre de piles}$; puis $n$ lancers, puis succès de probabilité $p$.",
+    "inconnue": "Loi de $Y$ pour 3 lancers, $P(Y=k)$ général, $E(Y), \\operatorname{Var}(Y)$, cas $n=10$, loi $B(n, p)$.",
+    "methode": "Une suite à $k$ succès est déterminée par les positions des succès : $C(n, k)$ suites, chacune de probabilité $p^k$ ($1-p$)$^(n-k)$ par indépendance. $Y$ est une somme d'indicatrices de Bernoulli indépendantes : $E(Y)=np$ par linéarité, $\\operatorname{Var}(Y)=np(1-p)$ par indépendance. Conditions : $n$ fixé, indépendance, même $p$.",
+    "indices": [
+      "3 lancers : 8 issues équiprobables, regroupées par nombre de piles.",
+      "Choisir les $k$ positions des piles parmi $n$ : $C(n, k)$.",
+      "$Y=X_1+\\ldots+X_n$ avec $X_i$ de Bernoulli."
+    ],
+    "correction": [
+      "1. Issues : $\\mathrm{PPP}, \\mathrm{PPF}, \\mathrm{PFP}, \\mathrm{FPP}, \\mathrm{PFF}, \\mathrm{FPF}, \\mathrm{FFP}, \\mathrm{FFF}$, chacune de probabilité ($\\dfrac{1}{2}$)$^3=\\dfrac{1}{8}$. Loi : $P(Y=0)=\\dfrac{1}{8}, P(Y=1)=\\dfrac{3}{8}, P(Y=2)=\\dfrac{3}{8}, P(Y=3)=\\dfrac{1}{8}$. En particulier $P(Y=2)=\\dfrac{3}{8}$ ($\\mathrm{PPF}, \\mathrm{PFP}, \\mathrm{FPP}$).",
+      "2. $\\Omega=\\{P, F\\}^n$, cardinal $2^n$, chaque suite de probabilité $\\dfrac{1}{2^n}$. $P(Y=k)=\\dfrac{C(n, k)}{2^n}$ pour $k=0, \\ldots, n$.",
+      "3. $Y=X_1+\\ldots+X_n, E(X_i)=\\dfrac{1}{2}, \\operatorname{Var}(X_i)=\\dfrac{1}{4}$, donc $E(Y)=\\dfrac{n}{2}$ et $\\operatorname{Var}(Y)=\\dfrac{n}{4}$. Pour $n=10$ : $E(Y)=5, \\operatorname{Var}(Y)=2{,}5$.",
+      "4. En général $Y\\sim B(n, p)$ : $P(Y=k)=C(n, k)p^k$ ($1-p$)$^(n-k), E(Y)=np, \\operatorname{Var}(Y)=np(1-p)$. Si $p=0$ ou $p=1$, le nombre de succès est certain."
+    ],
+    "reponse": "Loi binomiale $B(n, p)$ : $P(Y=k)=C(n, k)p^k$ ($1-p$)$^(n-k), E(Y)=np, \\operatorname{Var}(Y)=np(1-p)$. Biologie : nombre de graines germées parmi $n$, à condition d'avoir un nombre fixé de graines, des germinations indépendantes et une même probabilité de germination.",
+    "erreurs": [
+      "Appliquer la binomiale sans vérifier les trois conditions ($n$ fixé, indépendance, même $p$).",
+      "Oublier le coefficient $C(n, k)$ : il compte les positions des succès.",
+      "Additionner les variances sans indépendance."
+    ]
+  },
+  {
+    "id": "td2-ex1",
+    "td": "TD 2",
+    "numero": 1,
+    "titre": "Un lancer de pièce : loi de Bernoulli",
+    "chapitre": "c4",
+    "enonce": "On lance une seule fois une pièce équilibrée. $P$ = pile, $F$ = face. $X=1$ si pile, $X=0$ sinon.\n1. Donner l'univers $\\Omega$ et les valeurs possibles de $X$. 2. Déterminer la loi de $X$ et la nommer. 3. Calculer $E(X), E(X^2)$ et $\\operatorname{Var}(X)$. Interpréter l'espérance.",
+    "donnees": "Un lancer de pièce équilibrée ; $X=1$ si pile, 0 sinon.",
+    "inconnue": "$\\Omega$, valeurs de $X$, loi de $X, E(X), E(X^2), \\operatorname{Var}(X)$.",
+    "methode": "On énumère $\\Omega$, on applique $X$ à chaque issue, l'équiprobabilité donne les probabilités. Puis définitions : $E(X)=\\sum_x x\\times P(X=x), \\operatorname{Var}(X)=E(X^2)-E(X)^2$.",
+    "indices": [
+      "$\\Omega=\\{P, F\\}$, chaque issue de probabilité $\\dfrac{1}{2}$.",
+      "$X$ ne prend que les valeurs 0 et 1.",
+      "L'espérance est une moyenne à long terme, pas une valeur prise."
+    ],
+    "correction": [
+      "1. $\\Omega=\\{P, F\\}$. $X$ prend les valeurs 0 et 1.",
+      "2. $P(X=0)=\\dfrac{1}{2}, P(X=1)=\\dfrac{1}{2}$ : $X$ suit la loi de Bernoulli $B(\\frac{1}{2})$.",
+      "3. $E(X)=0\\times \\left(\\frac{1}{2}\\right)+1\\times \\left(\\frac{1}{2}\\right)=\\dfrac{1}{2}$. $E(X^2)=0^2\\times \\left(\\frac{1}{2}\\right)+1^2\\times \\left(\\frac{1}{2}\\right)=\\dfrac{1}{2}$. $\\operatorname{Var}(X)=\\dfrac{1}{2}-\\left(\\frac{1}{2}\\right)^2=\\dfrac{1}{4}$. Interprétation : sur de nombreuses répétitions indépendantes, la proportion de piles se rapproche de $\\dfrac{1}{2}$ ; l'espérance n'est pas une valeur que $X$ doit prendre."
+    ],
+    "reponse": "$X\\sim B(\\frac{1}{2}), E(X)=\\dfrac{1}{2}, \\operatorname{Var}(X)=\\dfrac{1}{4}$, alors que $X\\in\\{0, 1\\}$.",
+    "erreurs": [
+      "Attendre que $E(X)=0{,}5$ soit une valeur possible de $X$.",
+      "Confondre $B(p)$ (Bernoulli, 1 paramètre) et $B(n, p)$ (binomiale, 2 paramètres)."
+    ]
+  },
+  {
+    "id": "td2-ex2",
+    "td": "TD 2",
+    "numero": 2,
+    "titre": "Germination d'une graine",
+    "chapitre": "c4",
+    "enonce": "Une graine germe avec probabilité $p\\in[0, 1]$. $X=1$ si elle germe, $X=0$ sinon.\n1. Établir la loi de $X$. 2. Démontrer $E(X)=p$ et $\\operatorname{Var}(X)=p(1-p)$. 3. Pour $p=0{,}8$, calculer espérance, variance, écart-type. 4. Que deviennent les résultats pour $p=0$ et $p=1$ ?",
+    "donnees": "Germination de probabilité $p\\in[0, 1]\\ ;\\ X$ indicatrice.",
+    "inconnue": "Loi de $X, E(X), \\operatorname{Var}(X)$ en fonction de $p$, cas $p=0{,}8, 0, 1$.",
+    "methode": "Succès = germination, échec = contraire de probabilité $1-p$. Pour une indicatrice $X^2=X$, donc $E(X^2)=p$ et $\\operatorname{Var}(X)=p-p^2=p(1-p)$.",
+    "indices": [
+      "$P(X=1)=p$ et $P(X=0)=1-p$, somme 1.",
+      "$0^2=0, 1^2=1$.",
+      "$p=0{,}8$ : $1-p=0{,}2$."
+    ],
+    "correction": [
+      "1. $P(X=1)=p, P(X=0)=1-p$ : $X\\sim B(p)$.",
+      "2. $E(X)=0\\times (1-p)+1\\times p=p$. $E(X^2)=p$. $\\operatorname{Var}(X)=p-p^2=p(1-p)$.",
+      "3. $p=0{,}8$ : $E(X)=0{,}8, \\operatorname{Var}(X)=0{,}8\\times 0{,}2=0{,}16$, écart-type $=\\sqrt{0{,}16}=0{,}4$. 0,8 est la proportion de germination attendue sur de nombreuses graines de même probabilité.",
+      "4. $p=0$ : $X=0$ presque sûrement, $E=\\operatorname{Var}=0$. $p=1$ : $X=1$ presque sûrement, $E=1, \\operatorname{Var}=0$."
+    ],
+    "reponse": "$X\\sim B(p), E(X)=p, \\operatorname{Var}(X)=p(1-p)$ ; pour $p=0{,}8$ : $E=0{,}8, \\operatorname{Var}=0{,}16$, écart-type 0,4. Biologie : modèle d'un essai binaire (germination, survie, présence/absence).",
+    "erreurs": [
+      "Oublier les cas dégénérés $p=0$ et $p=1$, inclus ici dans $[0, 1]$.",
+      "Confondre écart-type et variance."
+    ]
+  },
+  {
+    "id": "td2-ex3",
+    "td": "TD 2",
+    "numero": 3,
+    "titre": "Deux lancers indépendants",
+    "chapitre": "c4",
+    "enonce": "Deux lancers indépendants d'une pièce équilibrée ; $Y=\\text{nombre de piles}$.\n1. Énumérer les résultats possibles et leurs probabilités. 2. Déterminer la loi de $Y$. Pourquoi ses valeurs ne sont-elles pas équiprobables ? 3. Calculer $P(Y\\ge1), E(Y), \\operatorname{Var}(Y)$.",
+    "donnees": "Deux lancers indépendants de pièce équilibrée ; $Y=\\text{nombre de piles}$.",
+    "inconnue": "Issues et probabilités, loi de $Y, P(Y\\ge1), E(Y), \\operatorname{Var}(Y)$.",
+    "methode": "Les suites ordonnées sont équiprobables ($\\dfrac{1}{4}$ chacune par indépendance), mais on les regroupe par valeur de $Y$ : $\\{Y=1\\}$ contient deux suites, $\\{Y=0\\}$ et $\\{Y=2\\}$ une seule. $P(Y\\ge1)$ par le contraire : $1-P(Y=0)$.",
+    "indices": [
+      "$\\Omega=\\{\\mathrm{PP}, \\mathrm{PF}, \\mathrm{FP}, \\mathrm{FF}\\}$ : l'ordre compte, $\\mathrm{PF}\\neq\\mathrm{FP}$.",
+      "Compte les suites donnant $0, 1, 2$ piles.",
+      "« Au moins 1 » : passe par « aucun »."
+    ],
+    "correction": [
+      "1. $\\Omega=\\{\\mathrm{PP}, \\mathrm{PF}, \\mathrm{FP}, \\mathrm{FF}\\}$, chaque suite de probabilité ($\\dfrac{1}{2}$)$\\left(\\frac{1}{2}\\right)=\\dfrac{1}{4}$.",
+      "2. $\\mathrm{PP}$ donne $Y=2, \\mathrm{PF}$ et $\\mathrm{FP}$ donnent $Y=1, \\mathrm{FF}$ donne $Y=0$. Loi : $P(Y=0)=\\dfrac{1}{4}, P(Y=1)=\\dfrac{1}{2}, P(Y=2)=\\dfrac{1}{4}$, soit $Y\\sim B(2, \\frac{1}{2})$. Les valeurs ne sont pas équiprobables car $\\{Y=1\\}$ regroupe 2 suites contre 1 pour les autres.",
+      "3. $P(Y\\ge1)=1-\\dfrac{1}{4}=\\dfrac{3}{4}$. $E(Y)=0\\times \\left(\\frac{1}{4}\\right)+1\\times \\left(\\frac{1}{2}\\right)+2\\times \\left(\\frac{1}{4}\\right)=1$. $E(Y^2)=0+1\\times \\left(\\frac{1}{2}\\right)+4\\times \\left(\\frac{1}{4}\\right)=\\dfrac{3}{2}$. $\\operatorname{Var}(Y)=\\dfrac{3}{2}-1^2=\\dfrac{1}{2}$."
+    ],
+    "reponse": "$Y\\sim B(2, \\frac{1}{2})$, loi $\\left(\\frac{1}{4}, \\frac{1}{2}, \\frac{1}{4}\\right)\\ ;\\ P(Y\\ge1)=\\dfrac{3}{4}\\ ;\\ E(Y)=1, \\operatorname{Var}(Y)=\\dfrac{1}{2}$.",
+    "erreurs": [
+      "Dire « 3 valeurs donc $\\dfrac{1}{3}$ chacune » : ce sont les suites qui sont équiprobables, pas les valeurs.",
+      "Oublier que $\\mathrm{PF}$ et $\\mathrm{FP}$ sont deux suites distinctes."
+    ]
+  },
+  {
+    "id": "td2-ex4",
+    "td": "TD 2",
+    "numero": 4,
+    "titre": "Trois lancers indépendants",
+    "chapitre": "c4",
+    "enonce": "Trois lancers indépendants d'une pièce équilibrée ; $Y=\\text{nombre de piles}$.\n1. Décrire l'univers et regrouper les suites selon $Y$. 2. Donner la loi de $Y$, calculer $P(Y=2)$ et $P(Y\\ge2)$. 3. Calculer espérance et variance à partir de la loi. 4. Pour la suite $\\mathrm{PFP}$, donner les indicatrices $X_1, X_2, X_3$ des piles et vérifier $Y=X_1+X_2+X_3$.",
+    "donnees": "Trois lancers indépendants de pièce équilibrée ; $Y=\\text{nombre de piles}$.",
+    "inconnue": "Univers, loi de $Y, P(Y=2), P(Y\\ge2), E(Y), \\operatorname{Var}(Y)$, indicatrices sur $\\mathrm{PFP}$.",
+    "methode": "$2^3=8$ suites équiprobables ($\\dfrac{1}{8}$ chacune), regroupées selon $Y$ : comptages $1, 3, 3, 1$. Compter les succès, c'est additionner les indicatrices de chaque lancer : $Y=X_1+X_2+X_3$.",
+    "indices": [
+      "$\\{Y=1\\}=\\{\\mathrm{PFF}, \\mathrm{FPF}, \\mathrm{FFP}\\}$ : 3 suites.",
+      "$P(Y\\ge2)=P(Y=2)+P(Y=3)$.",
+      "Sur $\\mathrm{PFP}$ : pile, face, pile."
+    ],
+    "correction": [
+      "1. $\\Omega$ compte $2^3=8$ suites, chacune de probabilité ($\\dfrac{1}{2}$)$^3=\\dfrac{1}{8}$. $\\{Y=0\\}=\\{\\mathrm{FFF}\\}\\ ;\\ \\{Y=1\\}=\\{\\mathrm{PFF}, \\mathrm{FPF}, \\mathrm{FFP}\\}\\ ;\\ \\{Y=2\\}=\\{\\mathrm{PPF}, \\mathrm{PFP}, \\mathrm{FPP}\\}\\ ;\\ \\{Y=3\\}=\\{\\mathrm{PPP}\\}$.",
+      "2. Loi : $P(Y=0)=\\dfrac{1}{8}, P(Y=1)=\\dfrac{3}{8}, P(Y=2)=\\dfrac{3}{8}, P(Y=3)=\\dfrac{1}{8}$ ($\\text{somme}\\ \\dfrac{(1+3+3+1)}{8}=1$), soit $Y\\sim B(3, \\frac{1}{2})$. $P(Y=2)=\\dfrac{3}{8}$. $P(Y\\ge2)=\\dfrac{3}{8}+\\dfrac{1}{8}=\\dfrac{1}{2}$.",
+      "3. $E(Y)=\\dfrac{(0+3+6+3)}{8}=\\dfrac{3}{2}$. $E(Y^2)=\\dfrac{(0+3+12+9)}{8}=3$. $\\operatorname{Var}(Y)=3-\\left(\\frac{3}{2}\\right)^2=\\dfrac{3}{4}$.",
+      "4. Pour $\\mathrm{PFP}$ : $X_1=1, X_2=0, X_3=1$, et $Y=1+0+1=2$."
+    ],
+    "reponse": "$Y\\sim B(3, \\frac{1}{2})$, loi $\\left(\\frac{1}{8}, \\frac{3}{8}, \\frac{3}{8}, \\frac{1}{8}\\right)\\ ;\\ P(Y\\ge2)=\\dfrac{1}{2}\\ ;\\ E(Y)=\\dfrac{3}{2}, \\operatorname{Var}(Y)=\\dfrac{3}{4}$ ; compter = additionner des indicatrices.",
+    "erreurs": [
+      "Oublier des suites dans le regroupement : vérifier $1+3+3+1=8$.",
+      "Confondre la suite $\\mathrm{PFP}$ et la valeur $Y=2$."
+    ]
+  },
+  {
+    "id": "td2-ex5",
+    "td": "TD 2",
+    "numero": 5,
+    "titre": "De n lancers au cas de dix lancers",
+    "chapitre": "c4",
+    "enonce": "$n\\ge1$ lancers indépendants d'une pièce équilibrée ; $Y=\\text{nombre de piles}$.\n1. Décrire $\\Omega$, son cardinal, la probabilité d'une suite donnée. 2. Montrer $P(Y=k)=\\dfrac{C(n, k)}{2^n}$ pour $0\\le k\\le n$. 3. En écrivant $Y$ comme somme d'indicatrices, calculer ses moments. 4. Pour $n=10$, calculer $P(Y=5), P(Y\\ge1)$, espérance et variance.",
+    "donnees": "$n$ lancers indépendants de pièce équilibrée ; application $n=10$.",
+    "inconnue": "$\\Omega, P(Y=k), E(Y), \\operatorname{Var}(Y)$, valeurs pour $n=10$.",
+    "methode": "Une suite à $k$ piles est déterminée par les $k$ positions des piles : $C(n, k)=\\dfrac{n!}{k!(n-k)!}$ choix $(0!=1)$. $Y=\\text{somme}$ d'indicatrices $B(\\frac{1}{2})$ : linéarité pour $E$ (sans indépendance), indépendance pour additionner les variances.",
+    "indices": [
+      "$\\Omega=\\{P, F\\}^n$ : suites ordonnées de $n$ lettres.",
+      "Exemple $n=3, k=2$ : positions $\\{1, 2\\}, \\{1, 3\\}, \\{2, 3\\}$.",
+      "$P(Y\\ge1)$ par le contraire $P(Y=0)$."
+    ],
+    "correction": [
+      "1. $\\Omega=\\{P, F\\}^n$, cardinal $2^n$, chaque suite de probabilité ($\\dfrac{1}{2}$)$^n=\\dfrac{1}{2^n}$.",
+      "2. Il y a $C(n, k)$ suites à $k$ piles, chacune de probabilité $\\dfrac{1}{2^n}$, donc $P(Y=k)=\\dfrac{C(n, k)}{2^n}$ pour $0\\le k\\le n$ : $Y\\sim B(n, \\frac{1}{2})$.",
+      "3. $Y=X_1+\\ldots+X_n$ avec $X_i\\sim B(\\frac{1}{2})$ : $E(Y)=\\dfrac{n}{2}, \\operatorname{Var}(Y)=\\dfrac{n}{4}$.",
+      "4. $n=10$ : $C(10, 5)=252, P(Y=5)=\\dfrac{252}{1024}=\\dfrac{63}{256}\\approx0{,}246094$. $P(Y\\ge1)=1-\\dfrac{1}{1024}=\\dfrac{1023}{1024}$. $E(Y)=5, \\operatorname{Var}(Y)=\\dfrac{10}{4}=2{,}5$. En moyenne 5 piles par série de 10, sans obtenir nécessairement 5 à chaque série."
+    ],
+    "reponse": "$Y\\sim B(n, \\frac{1}{2}), P(Y=k)=\\dfrac{C(n, k)}{2^n}, E(Y)=\\dfrac{n}{2}, \\operatorname{Var}(Y)=\\dfrac{n}{4}\\ ;\\ n=10$ : $P(Y=5)\\approx0{,}246, P(Y\\ge1)=\\dfrac{1023}{1024}, E=5, \\operatorname{Var}=2{,}5$.",
+    "erreurs": [
+      "Utiliser $\\dfrac{C(n, k)}{2^n}$ pour $p\\neq\\dfrac{1}{2}$ : les suites ne sont alors plus équiprobables.",
+      "Croire que $P(Y=5)$ doit être proche de 1 parce que 5 est la valeur la plus probable : elle vaut environ $24{,}6\\,\\%$."
+    ]
+  },
+  {
+    "id": "td2-ex6",
+    "td": "TD 2",
+    "numero": 6,
+    "titre": "Loi binomiale et germination de plusieurs graines",
+    "chapitre": "c4",
+    "enonce": "$n$ graines, germinations indépendantes, même probabilité $p\\in(0, 1)\\ ;\\ Y=\\text{nombre de graines germées}$.\n1. Justifier le modèle binomial et établir $P(Y=k)$. 2. Démontrer espérance et variance. 3. Pour $n=5$ et $p=0{,}8$ : probabilité que quatre graines exactement germent, puis qu'au moins une germe ; moments.",
+    "donnees": "$n$ graines indépendantes, même $p\\in(0, 1)$ ; application $n=5, p=0{,}8$.",
+    "inconnue": "Justification binomiale, $P(Y=k), E(Y), \\operatorname{Var}(Y), P(Y=4), P(Y\\ge1)$.",
+    "methode": "Conditions binomiales : nombre d'essais fixé, deux issues, indépendance, $p$ constant. Une suite à $k$ succès a probabilité $p^k$ ($1-p$)$^(n-k)$, et il y a $C(n, k)$ positions : $P(Y=k)=C(n, k)p^k$ ($1-p$)$^(n-k)$. Moments par somme d'indicatrices $B(p)$.",
+    "indices": [
+      "Vérifie les 4 conditions avant d'appliquer la formule.",
+      "« Au moins une » : contraire « aucune », $P(Y=0)=(1-p)^n$.",
+      "Garde le calcul intermédiaire $5\\times 0{,}4096\\times 0{,}2$."
+    ],
+    "correction": [
+      "1. $n$ fixé, deux issues par graine, indépendance, même $p$ : $Y\\sim B(n, p)$ et $P(Y=k)=C(n, k)p^k$ ($1-p$)$^(n-k), k=0, \\ldots, n$.",
+      "2. $Y=\\text{somme}$ de $n$ indicatrices $B(p)$ indépendantes : $E(Y)=np, \\operatorname{Var}(Y)=np(1-p)$ (indépendance requise pour la variance).",
+      "3. $n=5, p=0{,}8$ : $P(Y=4)=C(5, 4)\\times (0{,}8)^4\\times 0{,}2=5\\times 0{,}4096\\times 0{,}2=0{,}4096$. $P(Y\\ge1)=1-(0{,}2)^5=1-0{,}00032=0{,}99968$. $E(Y)=5\\times 0{,}8=4, \\operatorname{Var}(Y)=5\\times 0{,}8\\times 0{,}2=0{,}8$. En moyenne 4 graines sur 5 germent."
+    ],
+    "reponse": "$Y\\sim B(n, p), E(Y)=np, \\operatorname{Var}(Y)=np(1-p)\\ ;\\ n=5, p=0{,}8$ : $P(Y=4)=0{,}4096, P(Y\\ge1)=0{,}99968, E=4, \\operatorname{Var}=0{,}8$.",
+    "erreurs": [
+      "Croire que le coefficient binomial « disparaît » : $P(Y=4)=(0{,}8)^4$ seulement parce que $5\\times 0{,}2=1$, coïncidence.",
+      "Appliquer la binomiale à des graines non indépendantes ou de $p$ différents sans le discuter."
+    ]
+  },
+  {
+    "id": "td2-ex7",
+    "td": "TD 2",
+    "numero": 7,
+    "titre": "Attendre le premier pile : loi géométrique",
+    "chapitre": "c4",
+    "enonce": "Lancers indépendants d'une pièce équilibrée jusqu'au premier pile ; $X=\\text{nombre de lancers nécessaires}$, dernier lancer compté.\n1. Suites correspondant à $X=1, X=2, X=3$. 2. Établir la loi de $X$, vérifier que les probabilités totalisent 1. 3. Calculer $P(X>3)$ et $P(X\\le3)$. 4. Justifier que l'attente est finie presque sûrement. 5. Calculer $E(X)$ et $\\operatorname{Var}(X)$ à l'aide des identités admises, pour $0\\le q<1$ : $\\sum_{k\\ge 1} k q^{k-1}=\\dfrac{1}{(1-q)^2}$ et $\\sum_{k\\ge 2} k(k-1) q^{k-2}=\\dfrac{2}{(1-q)^3}$.",
+    "donnees": "Lancers indépendants équilibrés jusqu'au premier pile ; $X=\\text{rang du premier pile}$, succès inclus.",
+    "inconnue": "Loi de $X, P(X>3), P(X\\le3)$, finitude presque sûre, $E(X), \\operatorname{Var}(X)$.",
+    "methode": "$X=k$ impose $k-1$ faces puis un pile : $P(X=k)=\\left(\\frac{1}{2}\\right)^{k-1}\\times \\left(\\frac{1}{2}\\right)=\\dfrac{1}{2^k}$, support $\\{1, 2, \\ldots\\}$. $\\{X>m\\}=m$ faces d'abord : $P(X>m)=\\dfrac{1}{2^m}$, qui tend vers 0. Moments via les identités admises et $X^2=X(X-1)+X$.",
+    "indices": [
+      "Suites arrêtées : $P, \\mathrm{FP}, \\mathrm{FFP}$.",
+      "$\\{X>3\\}$ signifie trois faces aux trois premiers lancers.",
+      "Applique les identités admises avec $q=\\dfrac{1}{2}$."
+    ],
+    "correction": [
+      "1. $X=1$ : $P\\ ;\\ X=2$ : $\\mathrm{FP}\\ ;\\ X=3$ : $\\mathrm{FFP}$ (probabilités $\\dfrac{1}{2}, \\dfrac{1}{4}, \\dfrac{1}{8}$).",
+      "2. $P(X=k)=\\left(\\frac{1}{2}\\right)^{k-1}\\times \\left(\\frac{1}{2}\\right)=\\dfrac{1}{2^k}$ pour $k\\ge1$ : $X\\sim G(\\frac{1}{2})$. $\\sum_{k\\ge 1} \\frac{1}{2^k}=\\dfrac{\\left(\\frac{1}{2}\\right)}{1-\\frac{1}{2}}=1$.",
+      "3. $P(X>3)=\\left(\\frac{1}{2}\\right)^3=\\dfrac{1}{8}$ (trois faces). $P(X\\le3)=1-\\dfrac{1}{8}=\\dfrac{7}{8}$. En général $P(X>m)=\\dfrac{1}{2^m}$.",
+      "4. $P(X=+\\infty)$ = limite de $\\dfrac{1}{2^m}$ quand $m$ tend vers l'infini $=0$ : l'attente est finie avec probabilité 1, mais sans borne finie garantissant pile ($P(X>m)>0$ pour tout $m$).",
+      "5. $E(X)=\\left(\\frac{1}{2}\\right)\\times \\sum_{k\\ge 1} k\\left(\\frac{1}{2}\\right)^{k-1}=\\dfrac{\\left(\\frac{1}{2}\\right)}{\\left(1-\\frac{1}{2}\\right)^2}=2$. $E[X(X-1)]=\\left(\\frac{1}{4}\\right)\\times \\sum_{k\\ge 2} k(k-1)\\left(\\frac{1}{2}\\right)^{k-2}=\\dfrac{\\left(\\left(\\frac{1}{4}\\right)\\times 2\\right)}{\\left(1-\\frac{1}{2}\\right)^3}=4$. $E(X^2)=4+2=6$. $\\operatorname{Var}(X)=6-2^2=2$."
+    ],
+    "reponse": "$X\\sim G(\\frac{1}{2}), P(X=k)=\\dfrac{1}{2^k}\\ ;\\ P(X>3)=\\dfrac{1}{8}, P(X\\le3)=\\dfrac{7}{8}\\ ;\\ E(X)=2, \\operatorname{Var}(X)=2$. Une attente moyenne de 2 n'impose pas un succès au 2e lancer. Équivalent biologique : nombre de graines à semer avant la première germination.",
+    "erreurs": [
+      "Confondre avec la convention « nombre d'échecs avant le premier succès » (support $\\{0, 1, \\ldots\\}$) : ici le succès est compté.",
+      "Lire « fini presque sûrement » comme « borné »."
+    ]
+  },
+  {
+    "id": "td2-ex8",
+    "td": "TD 2",
+    "numero": 8,
+    "titre": "Premier succès avec une probabilité de 0,25",
+    "chapitre": "c4",
+    "enonce": "Essais indépendants, probabilité de succès constante $p, 0<p<1\\ ;\\ X=\\text{rang du premier succès}$.\n1. Établir la loi de $X$ et $P(X>m)$ pour $m\\ge0$ entier. 2. Avec les identités de l'exercice 7, démontrer $E(X)=\\dfrac{1}{p}$ et $\\operatorname{Var}(X)=\\dfrac{(1-p)}{p^2}$. 3. Pour $p=0{,}25$ : $P(X=3), P(X\\le3), E(X), \\operatorname{Var}(X)$.",
+    "donnees": "Essais indépendants, succès de probabilité constante $p\\in(0, 1)$ ; application $p=0{,}25, q=1-p=0{,}75$.",
+    "inconnue": "Loi de $X, P(X>m), E(X), \\operatorname{Var}(X)$, valeurs pour $p=0{,}25$.",
+    "methode": "$X=k$ : $k-1$ échecs puis un succès, $P(X=k)=q^{k-1}p$ avec $q=1-p$. $\\{X>m\\}$ = échec aux $m$ premiers essais : $P(X>m)=q^m$. Identités admises avec $1-q=p$ pour les moments.",
+    "indices": [
+      "Écris d'abord la suite d'échecs puis le succès.",
+      "$P(X\\le m)=1-q^m$.",
+      "$E[X(X-1)]$ puis $E(X^2)=E[X(X-1)]+E(X)$."
+    ],
+    "correction": [
+      "1. $P(X=k)=q^{k-1}p, k\\ge1$ : $X\\sim G(p)$. $P(X>m)=q^m$, donc $P(X\\le m)=1-q^m$.",
+      "2. $E(X)=p\\times \\sum_{k\\ge 1} k q^{k-1}=\\dfrac{p}{(1-q)^2}=\\dfrac{1}{p}$. $E[X(X-1)]=pq\\times \\sum_{k\\ge 2} k(k-1) q^{k-2}=\\dfrac{2pq}{(1-q)^3}=\\dfrac{2q}{p^2}$. $E(X^2)=\\dfrac{2q}{p^2}+\\dfrac{1}{p}=\\dfrac{(2-p)}{p^2}$. $\\operatorname{Var}(X)=\\dfrac{(2-p)}{p^2}-\\dfrac{1}{p^2}=\\dfrac{(1-p)}{p^2}$.",
+      "3. $p=0{,}25, q=0{,}75$ : $P(X=3)=(0{,}75)^2\\times 0{,}25=0{,}140625$. $P(X\\le3)=1-(0{,}75)^3=0{,}578125$. $E(X)=\\dfrac{1}{0{,}25}=4$. $\\operatorname{Var}(X)=\\dfrac{0{,}75}{(0{,}25)^2}=12$. En moyenne 4 essais pour le premier succès ; espérance et variance ne sont pas égales ici. Cas limites : $p=1$ donne $X=1$ presque sûrement, variance nulle ; $p=0$, aucun succès, pas de loi géométrique sur $\\{1, 2, \\ldots\\}$."
+    ],
+    "reponse": "$X\\sim G(p), E(X)=\\dfrac{1}{p}, \\operatorname{Var}(X)=\\dfrac{(1-p)}{p^2}\\ ;\\ p=0{,}25$ : $P(X=3)=0{,}140625, P(X\\le3)=0{,}578125, E=4, \\operatorname{Var}=12$. Lecture biologique : essais jusqu'au premier événement (première germination, premier cas détecté).",
+    "erreurs": [
+      "Généraliser « espérance = variance » : vrai par coïncidence pour $G(\\frac{1}{2})$ (2 et 2), faux ici (4 et 12).",
+      "Oublier que $p$ doit vérifier $0<p<1$ pour cette loi sur $\\{1, 2, \\ldots\\}$."
+    ]
+  },
+  {
+    "id": "td2-ex9",
+    "td": "TD 2",
+    "numero": 9,
+    "titre": "Deux boules sans remise : loi hypergéométrique",
+    "chapitre": "c4",
+    "enonce": "Sac de cinq boules : deux rouges $R_1, R_2$ et trois bleues $B_1, B_2, B_3$. Tirage uniforme de deux boules sans remise ; $X=\\text{nombre de rouges obtenues}$.\n1. Décrire l'univers des paires non ordonnées et son cardinal. 2. Déterminer la loi de $X$ par dénombrement. 3. Calculer directement espérance et variance. 4. Donner formule de la loi et support pour une population de $N$ individus dont $K$ succès, échantillon de taille $n$ sans remise ; vérifier les formules générales des moments dans le cas du sac.",
+    "donnees": "5 boules (2 rouges, 3 bleues), tirage uniforme de 2 sans remise ; cas général $N, K, n$.",
+    "inconnue": "Univers, loi de $X, E(X), \\operatorname{Var}(X)$, formule générale et support.",
+    "methode": "Les échantillons non ordonnés sont équiprobables : on compte ceux qui contiennent $k$ succès, $C(K, k)\\times C(N-K, n-k)$, sur $C(N, n)$ échantillons. Moments généraux : $E(X)=\\dfrac{nK}{N}, \\operatorname{Var}(X)=n$ ($\\dfrac{K}{N}$)$\\dfrac{\\left(1-\\frac{K}{N}\\right)(N-n)}{N-1}$, avec le facteur de correction pour population finie.",
+    "indices": [
+      "Paires non ordonnées de 2 parmi 5 : $C(5, 2)=10$.",
+      "$X=1$ : choisir 1 rouge parmi 2 et 1 bleue parmi 3.",
+      "Vérifie les formules générales avec $N=5, K=2, n=2$."
+    ],
+    "correction": [
+      "1. Paires : $\\{R_1, R_2\\}\\ ;\\ \\{R_1, B_1\\}, \\{R_1, B_2\\}, \\{R_1, B_3\\}\\ ;\\ \\{R_2, B_1\\}, \\{R_2, B_2\\}, \\{R_2, B_3\\}\\ ;\\ \\{B_1, B_2\\}, \\{B_1, B_3\\}, \\{B_2, B_3\\}$. Cardinal $C(5, 2)=10$, chaque paire de probabilité $\\dfrac{1}{10}$.",
+      "2. $X=0$ : $C(3, 2)=3$ paires, $P(X=0)=\\dfrac{3}{10}$. $X=1$ : $C(2, 1)\\times C(3, 1)=6$ paires, $P(X=1)=\\dfrac{6}{10}=\\dfrac{3}{5}$. $X=2$ : 1 paire, $P(X=2)=\\dfrac{1}{10}$. Somme $=1$.",
+      "3. $E(X)=0\\times \\left(\\frac{3}{10}\\right)+1\\times \\left(\\frac{6}{10}\\right)+2\\times \\left(\\frac{1}{10}\\right)=\\dfrac{4}{5}$. $E(X^2)=\\dfrac{6}{10}+\\dfrac{4}{10}=1$. $\\operatorname{Var}(X)=1-\\left(\\frac{4}{5}\\right)^2=\\dfrac{9}{25}$. En moyenne 0,8 rouge par paire (sac reconstitué entre répétitions).",
+      "4. En général $P(X=k)=\\dfrac{C(K, k)C(N-K, n-k)}{C(N, n)}$, pour $\\max(0, n-(N-K))\\le k\\le\\min(n, K), k$ entier. $E(X)=\\dfrac{nK}{N}$ et $\\operatorname{Var}(X)=n$ ($\\dfrac{K}{N}$)$\\dfrac{\\left(1-\\frac{K}{N}\\right)(N-n)}{N-1}(N>1)$. Vérification : $E=2\\times \\left(\\frac{2}{5}\\right)=\\dfrac{4}{5}\\ ;\\ \\operatorname{Var}=2\\times \\left(\\frac{2}{5}\\right)\\times \\left(\\frac{3}{5}\\right)\\times \\left(\\frac{3}{4}\\right)=\\dfrac{9}{25}$."
+    ],
+    "reponse": "Loi hypergéométrique : $\\left(\\frac{3}{10}, \\frac{6}{10}, \\frac{1}{10}\\right)$ sur $\\{0, 1, 2\\}, E(X)=\\dfrac{4}{5}, \\operatorname{Var}(X)=\\dfrac{9}{25}$. Biologie : échantillon sans remise dans une population finie, par exemple $K$ individus marqués parmi $N$ et recapture de $n$.",
+    "erreurs": [
+      "Appliquer la binomiale à un tirage sans remise dans une petite population.",
+      "Oublier les bornes du support : on ne peut pas tirer plus de succès qu'il n'y en $a$ ($k\\le K$) ni plus que la taille de l'échantillon $(k\\le n)$.",
+      "Mélanger les rôles de $N, K, n$ : les redéfinir à chaque usage."
+    ]
+  },
+  {
+    "id": "td2-ex10",
+    "td": "TD 2",
+    "numero": 10,
+    "titre": "Avec ou sans remise : choisir le bon modèle",
+    "chapitre": "c6",
+    "enonce": "Même sac : deux rouges, trois bleues, deux tirages, on compte les rouges. Protocole $A$ : remise et mélange avant le second tirage. Protocole $B$ : sans remise.\n1. Pour chaque protocole, probabilité d'une rouge au second tirage sachant la couleur de la première ; discuter l'indépendance. 2. Loi du nombre de rouges dans chaque protocole. 3. Comparer espérances et variances ; expliquer le rôle de la remise.",
+    "donnees": "Sac 2 rouges, 3 bleues ; 2 tirages avec remise (A) ou sans remise (B).",
+    "inconnue": "Conditionnelles du 2e tirage, lois de $X_A$ et $X_B, E$ et $\\operatorname{Var}$ comparées.",
+    "methode": "Avec remise, la composition est restaurée : tirages indépendants, modèle binomial $B(2, \\frac{2}{5})$. Sans remise, la première boule modifie la composition : tirages dépendants, modèle hypergéométrique $(N=5, K=2, n=2)$. Même espérance, variance réduite sans remise par le facteur $\\dfrac{(N-n)}{N-1}$.",
+    "indices": [
+      "Après une rouge sans remise, il reste 1 rouge sur 4 ; après une bleue, 2 rouges sur 4.",
+      "Avec remise, la probabilité reste $\\dfrac{2}{5}$ quoi qu'il arrive.",
+      "Compare $\\operatorname{Var}(X_B)$ à $\\operatorname{Var}(X_A)$ : rapport $\\dfrac{3}{4}$."
+    ],
+    "correction": [
+      "1. Avec remise : $P(A_2\\mid A_1)=P(A_2\\mid A_1^c)=\\dfrac{2}{5}$, tirages indépendants. Sans remise : $P(A_2\\mid A_1)=\\dfrac{1}{4}$ et $P(A_2\\mid A_1^c)=\\dfrac{2}{4}$, tirages dépendants.",
+      "2. $X_A\\sim B(2, \\frac{2}{5})$ : $P(X_A=0)=\\left(\\frac{3}{5}\\right)^2=\\dfrac{9}{25}, P(X_A=1)=2\\times \\left(\\frac{2}{5}\\right)\\times \\left(\\frac{3}{5}\\right)=\\dfrac{12}{25}, P(X_A=2)=\\left(\\frac{2}{5}\\right)^2=\\dfrac{4}{25}$. $X_B$ hypergéométrique (exercice 9) : $P(X_B=0)=\\dfrac{3}{10}, P(X_B=1)=\\dfrac{6}{10}, P(X_B=2)=\\dfrac{1}{10}$.",
+      "3. $E(X_A)=E(X_B)=2\\times \\left(\\frac{2}{5}\\right)=\\dfrac{4}{5}$. $\\operatorname{Var}(X_A)=2\\times \\left(\\frac{2}{5}\\right)\\times \\left(\\frac{3}{5}\\right)=\\dfrac{12}{25}$. $\\operatorname{Var}(X_B)=\\dfrac{9}{25}=\\left(\\frac{3}{4}\\right)\\times \\left(\\frac{12}{25}\\right)$, facteur $\\dfrac{(N-n)}{N-1}=\\dfrac{3}{4}$. Sans remise, une rouge tirée diminue la chance d'en tirer une autre : le total est moins dispersé. Bilan : Bernoulli = un essai (0 ou 1) ; binomiale $=n$ essais indépendants, même $p$ (nombre de succès) ; géométrique = essais indépendants, arrêt au premier succès (rang) ; hypergéométrique = échantillon sans remise en population finie (nombre de succès)."
+    ],
+    "reponse": "Même espérance $\\dfrac{4}{5}\\ ;\\ \\operatorname{Var}$ avec remise $\\dfrac{12}{25}$ contre $\\dfrac{9}{25}$ sans remise. Le protocole de tirage choisit le modèle : binomiale avec remise, hypergéométrique sans remise.",
+    "erreurs": [
+      "Choisir le modèle sans regarder le protocole (remise ou non).",
+      "Croire que même espérance implique même variance."
+    ]
+  },
+  {
+    "id": "td2-ex11",
+    "td": "TD 2",
+    "numero": 11,
+    "titre": "Comprendre une moyenne d'appels",
+    "chapitre": "c5",
+    "enonce": "Pendant cinq heures, un accueil reçoit successivement, heure par heure, les nombres d'appels : $0, 1, 2, 3, 4$.\n1. Nombre d'heures observées et nombre total d'appels. 2. Nombre moyen d'appels par heure. 3. Une moyenne de deux signifie-t-elle exactement deux appels chaque heure ? 4. Cette moyenne suffit-elle à affirmer une loi de Poisson ?",
+    "donnees": "Série observée sur 5 heures : $0, 1, 2, 3, 4$ appels.",
+    "inconnue": "Effectif $n$, total, moyenne $\\bar{x}$, interprétation et lien avec Poisson.",
+    "methode": "Moyenne empirique $\\bar{x}=\\dfrac{\\sum_i x_i}{n}$ : elle résume les données observées. Elle ne prouve pas un modèle : une loi de Poisson exige un taux stable, l'indépendance sur périodes disjointes et une faible probabilité d'arrivées multiples en très courte durée. $\\bar{x}$ (données) n'est pas $\\lambda$ (paramètre théorique).",
+    "indices": [
+      "Chaque valeur correspond à une heure.",
+      "Total divisé par le nombre d'heures.",
+      "Regarde la première et la dernière heure."
+    ],
+    "correction": [
+      "1. $n=5\\ \\text{heures}$ observées, total $0+1+2+3+4=10$ appels.",
+      "2. $\\bar{x}=\\dfrac{10}{5}=2$ appels par heure.",
+      "3. Non : 0 appel la première heure, 4 la dernière ; la moyenne n'impose pas la même valeur à chaque heure.",
+      "4. Non : la moyenne seule ne détermine pas la loi. Il faut justifier un rythme moyen stable, l'indépendance des arrivées sur périodes disjointes et la faible probabilité d'arrivées multiples sur une très courte durée."
+    ],
+    "reponse": "$n=5$, total 10, $\\bar{x}=2\\ \\text{appels/heure}$ ; la moyenne ne dit ni la valeur de chaque heure, ni la loi. Attention : $\\bar{x}$ observée $\\neq\\lambda$ théorique.",
+    "erreurs": [
+      "Identifier moyenne et valeur typique de chaque observation.",
+      "Conclure à Poisson à partir de la seule moyenne."
+    ]
+  },
+  {
+    "id": "td2-ex12",
+    "td": "TD 2",
+    "numero": 12,
+    "titre": "Loi de Poisson : aucun, exactement deux ou au moins un appel",
+    "chapitre": "c4",
+    "enonce": "Accueil : en moyenne deux appels par heure ; $X=\\text{nombre d'appels en une heure}$, supposé suivre une loi de Poisson de paramètre $\\lambda=2$.\n1. Valeurs possibles et loi de $X$. 2. Probabilité d'aucun appel. 3. Probabilités d'exactement un appel, puis exactement deux appels. 4. Probabilité d'au moins un appel ; pourquoi utiliser $X=0$ ? 5. Espérance, variance, écart-type.",
+    "donnees": "$X\\sim P(\\lambda)$ avec $\\lambda=2$ appels par heure (modèle supposé).",
+    "inconnue": "Loi de $X, P(X=0), P(X=1), P(X=2), P(X\\ge1), E(X), \\operatorname{Var}(X)$, écart-type.",
+    "methode": "Poisson compte des événements sur $\\{0, 1, 2, \\ldots\\}$ : $P(X=k)=\\dfrac{e^{-\\lambda}\\lambda^k}{k!}$. « Au moins un » par le contraire : $P(X\\ge1)=1-P(X=0)$, ce qui évite une somme infinie. $E(X)=\\operatorname{Var}(X)=\\lambda$.",
+    "indices": [
+      "$0!=1$ et $2^0=1$ pour $k=0$.",
+      "$\\{X\\ge1\\}$ et $\\{X=0\\}$ se partagent toutes les possibilités.",
+      "Écart-type = racine de la variance."
+    ],
+    "correction": [
+      "1. $X\\in\\{0, 1, 2, \\ldots\\}, X\\sim P(2), P(X=k)=e^{-2}\\times \\dfrac{2^k}{k!}$.",
+      "2. $P(X=0)=e^{-2}\\approx0{,}1353$ ($13{,}53\\,\\%$).",
+      "3. $P(X=1)=\\text{2e}^{-2}\\approx0{,}2707$. $P(X=2)=e^{-2}\\times \\dfrac{4}{2}=\\text{2e}^{-2}\\approx0{,}2707$ (égales dans cet exemple particulier).",
+      "4. $P(X\\ge1)=1-P(X=0)=1-e^{-2}\\approx0{,}8647$ ($86{,}47\\,\\%$), car $\\{X=0\\}$ et $\\{X\\ge1\\}$ sont disjoints et couvrent tout.",
+      "5. $E(X)=\\operatorname{Var}(X)=\\lambda=2$ ; écart-type $=\\sqrt{2}\\approx1{,}41$."
+    ],
+    "reponse": "$P(X=0)\\approx0{,}1353\\ ;\\ P(X=1)=P(X=2)\\approx0{,}2707\\ ;\\ P(X\\ge1)\\approx0{,}8647\\ ;\\ E=\\operatorname{Var}=2$. Biologie : nombre d'événements rares par unité de temps ou de surface (colonies, mutations, captures), modèle à justifier.",
+    "erreurs": [
+      "Croire que $P(X=1)=P(X=2)$ est une propriété de Poisson : c'est parce que $\\lambda=2$.",
+      "Additionner $P(X=1)+P(X=2)+\\ldots$ au lieu du contraire pour « au moins un »."
+    ]
+  },
+  {
+    "id": "td2-ex13",
+    "td": "TD 2",
+    "numero": 13,
+    "titre": "Loi de Poisson : adapter la durée",
+    "chapitre": "c4",
+    "enonce": "Appels selon un modèle de Poisson à taux constant de deux appels par heure ; $N_t=\\text{nombre d'appels pendant une durée t en heures}$.\n1. Exprimer le paramètre $\\lambda_t$ en fonction de $t$. 2. Loi pendant trente minutes ; probabilité d'aucun appel. 3. Loi pendant trois heures ; espérance, variance, probabilité d'aucun appel. 4. Comparer les probabilités d'absence d'appels pour trente minutes, une heure, trois heures.",
+    "donnees": "Taux constant $2\\ \\text{appels/heure}$ ; durées 30 minutes, 1 heure, 3 heures.",
+    "inconnue": "$\\lambda_t$, lois et $P(\\text{aucun appel})$ pour chaque durée.",
+    "methode": "$\\lambda_t=\\text{taux}\\times \\text{durée}$, en unités cohérentes : $\\lambda_t=2t$ pour $t$ en heures. $P(N_t=0)=e^{-\\lambda_t}$ décroît quand la durée augmente. Erreur à éviter : calculer $2\\times 30$ pour 30 minutes.",
+    "indices": [
+      "$30\\ \\text{minutes}=\\dfrac{30}{60}=\\dfrac{1}{2}\\ \\text{heure}$.",
+      "$\\lambda_t$ grandit avec $t$, donc $e^{-\\lambda_t}$ diminue.",
+      "La valeur pour 1 heure vient de l'exercice 12."
+    ],
+    "correction": [
+      "1. $\\lambda_t=2t, N_t\\sim P(2t)$ pour $t>0$ ($t$ en heures).",
+      "2. $30\\ \\text{minutes}=\\dfrac{1}{2}\\ \\text{heure}$ : $\\lambda_{\\frac{1}{2}}=1, N_{\\frac{1}{2}}\\sim P(1), P(N_{\\frac{1}{2}}=0)=e^{-1}\\approx0{,}3679=36{,}79\\,\\%$.",
+      "3. 3 heures : $\\lambda_3=6, N_3\\sim P(6), E(N_3)=\\operatorname{Var}(N_3)=6, P(N_3=0)=e^{-6}\\approx0{,}002479=0{,}2479\\,\\%$.",
+      "4. Aucun appel : $30\\ \\text{minutes}\\ e^{-1}\\approx0{,}3679\\ ;\\ 1\\ \\text{heure}\\ e^{-2}\\approx0{,}1353\\ ;\\ 3\\ \\text{heures}\\ e^{-6}\\approx0{,}002479$. Plus la durée est longue, moins l'absence d'appel est probable."
+    ],
+    "reponse": "$\\lambda_t=2t\\ ;\\ P(\\text{aucun})$ : 0,3679 ($30\\ \\mathrm{min}$), 0,1353 ($1\\ \\mathrm{h}$), 0,002479 ($3\\ \\mathrm{h}$). Biologie : adapter $\\lambda$ à la durée d'observation, à la surface d'une boîte de Pétri ou au volume échantillonné.",
+    "erreurs": [
+      "Multiplier le taux horaire par 30 pour 30 minutes au lieu de convertir en heures.",
+      "Garder $\\lambda=2$ quelle que soit la durée."
+    ]
+  },
+  {
+    "id": "td2-ex14",
+    "td": "TD 2",
+    "numero": 14,
+    "titre": "Loi uniforme : attendre un bus",
+    "chapitre": "c5",
+    "enonce": "Bus exactement toutes les dix minutes ; instant d'arrivée choisi uniformément entre deux passages ; $T=\\text{temps d'attente}$, en minutes.\n1. Loi de $T$, valeurs possibles, densité. 2. Probabilité d'attendre entre deux et cinq minutes. 3. Probabilités d'attendre au plus trois minutes, puis plus de sept minutes. 4. Calculer $P(T=3)$ et $P(2{,}9\\le T\\le3{,}1)$. 5. Espérance, variance, écart-type de $T$.",
+    "donnees": "Bus toutes les 10 minutes, arrivée uniforme entre deux passages ; $T$ en minutes.",
+    "inconnue": "Loi et densité de $T$, probabilités d'intervalles, $P(T=3), E(T), \\operatorname{Var}(T)$, écart-type.",
+    "methode": "Uniforme continue $U([a, b])$ : densité $\\dfrac{1}{b-a}, \\text{probabilité}=\\text{aire}=\\dfrac{\\text{longueur favorable}}{\\text{longueur totale}}$. Un point a une probabilité nulle sans être impossible. $E=\\dfrac{(a+b)}{2}$ (milieu), $\\operatorname{Var}=\\dfrac{(b-a)^2}{12}$.",
+    "indices": [
+      "Densité constante sur $[0, 10]$ d'aire totale 1.",
+      "Chaque probabilité est un rapport de longueurs sur 10.",
+      "Intervalle $[2{,}9\\ ;\\ 3{,}1]$ : longueur 0,2."
+    ],
+    "correction": [
+      "1. $T\\sim U([0, 10])$, valeurs fractionnaires possibles (1,5 min, 7,32 min...), densité $f_T(t)=\\dfrac{1}{10}$ si $0\\le t\\le10$, 0 sinon ; aire totale $10\\times \\left(\\frac{1}{10}\\right)=1$.",
+      "2. $P(2\\le T\\le5)=\\dfrac{(5-2)}{10}=0{,}30$.",
+      "3. $P(T\\le3)=\\dfrac{(3-0)}{10}=0{,}30$. $P(T>7)=\\dfrac{(10-7)}{10}=0{,}30$.",
+      "4. $P(T=3)=\\dfrac{(3-3)}{10}=0$. $P(2{,}9\\le T\\le3{,}1)=\\dfrac{(3{,}1-2{,}9)}{10}=0{,}02$.",
+      "5. $E(T)=\\dfrac{(0+10)}{2}=5\\ \\text{minutes}$. $\\operatorname{Var}(T)=\\dfrac{(10-0)^2}{12}=\\dfrac{100}{12}=\\dfrac{25}{3}\\ \\text{minutes}^2$. Écart-type $=\\sqrt{\\frac{25}{3}}\\approx2{,}89\\ \\text{minutes}$."
+    ],
+    "reponse": "$T\\sim U([0, 10])\\ ;\\ P(2\\le T\\le5)=P(T\\le3)=P(T>7)=0{,}30\\ ;\\ P(T=3)=0\\ ;\\ E(T)=5\\ \\mathrm{min}, \\operatorname{Var}(T)=\\dfrac{25}{3}\\ \\mathrm{min}^2$, écart-type $\\approx2{,}89\\ \\mathrm{min}$.",
+    "erreurs": [
+      "Lire $P(T=3)=0$ comme « impossible » : 3 minutes est une valeur possible.",
+      "Confondre densité $\\dfrac{1}{10}$ et probabilité d'un point."
+    ]
+  },
+  {
+    "id": "td2-ex15",
+    "td": "TD 2",
+    "numero": 15,
+    "titre": "Loi uniforme : comparer des intervalles",
+    "chapitre": "c5",
+    "enonce": "1. Pour $T\\sim U([0, 10])$, comparer $P(1\\le T\\le3)$ et $P(6\\le T\\le8)$. 2. Même variable : calculer $P(8\\le T\\le12)$. 3. $S$ uniforme sur $[2, 6]$ (minutes) : densité et $P(3\\le S\\le4)$. 4. Espérance et variance de $S$.",
+    "donnees": "$T\\sim U([0, 10])\\ ;\\ S$ uniforme sur $[2, 6]$, en minutes.",
+    "inconnue": "Comparaison d'intervalles, $P(8\\le T\\le12)$, densité de $S, P(3\\le S\\le4), E(S), \\operatorname{Var}(S)$.",
+    "methode": "Pour l'uniforme, seule la longueur compte, à condition de rester dans le support : si l'intervalle déborde, on prend son intersection avec $[a, b]$. Densité $\\dfrac{1}{b-a}, E=\\dfrac{(a+b)}{2}, \\operatorname{Var}=\\dfrac{(b-a)^2}{12}$.",
+    "indices": [
+      "$[1, 3]$ et $[6, 8]$ ont la même longueur 2.",
+      "$[8, 12]\\cap[0, 10]=[8, 10]$ : longueur utile 2, pas 4.",
+      "Pour $S$, longueur totale $6-2=4$."
+    ],
+    "correction": [
+      "1. $P(1\\le T\\le3)=\\dfrac{2}{10}=0{,}20$ et $P(6\\le T\\le8)=\\dfrac{2}{10}=0{,}20$ : égales, même longueur.",
+      "2. $P(8\\le T\\le12)=\\dfrac{(10-8)}{10}=0{,}20$, en intersectant avec le support $[0, 10]\\ ;\\ \\dfrac{(12-8)}{10}$ serait incorrect.",
+      "3. $f_S(s)=\\dfrac{1}{4}$ si $2\\le s\\le6$, 0 sinon. $P(3\\le S\\le4)=\\dfrac{(4-3)}{6-2}=\\dfrac{1}{4}=0{,}25$.",
+      "4. $E(S)=\\dfrac{(2+6)}{2}=4\\ \\text{minutes}$. $\\operatorname{Var}(S)=\\dfrac{(6-2)^2}{12}=\\dfrac{4}{3}\\ \\text{minutes}^2$."
+    ],
+    "reponse": "$P(1\\le T\\le3)=P(6\\le T\\le8)=P(8\\le T\\le12)=0{,}20$ (translation, puis troncature au support) ; $S$ : densité $\\dfrac{1}{4}, P(3\\le S\\le4)=0{,}25, E(S)=4\\ \\mathrm{min}, \\operatorname{Var}(S)=\\dfrac{4}{3}\\ \\mathrm{min}^2$.",
+    "erreurs": [
+      "Calculer $\\dfrac{(12-8)}{10}$ sans intersecter avec le support.",
+      "Croire que la position de l'intervalle change la probabilité à longueur égale."
+    ]
+  },
+  {
+    "id": "td2-ex16",
+    "td": "TD 2",
+    "numero": 16,
+    "titre": "Cinq graines de probabilité de germination 0,6",
+    "chapitre": "c6",
+    "enonce": "Cinq graines germent indépendamment, chacune avec probabilité $p=0{,}6\\ ;\\ X=\\text{nombre de graines germées}$.\n1. Déterminer la loi de $X$, justifier les conditions du modèle. 2. Espérance et variance de $X$. 3. Probabilité qu'aucune graine ne germe. 4. En déduire la probabilité qu'au moins une graine germe.",
+    "donnees": "5 graines indépendantes, $p=0{,}6$ chacune ; $X=\\text{nombre de germées}$.",
+    "inconnue": "Loi de $X, E(X), \\operatorname{Var}(X), P(X=0), P(X\\ge1)$.",
+    "methode": "Modèle binomial : $n=5$ fixé, deux issues, indépendance, même $p=0{,}6$, donc $X\\sim B(5\\ ;\\ 0{,}6), E=np, \\operatorname{Var}=np(1-p)$. $P(X=0)=(1-p)^n$ (cinq échecs indépendants), puis contraire pour « au moins une ».",
+    "indices": [
+      "Vérifie les 4 conditions du modèle binomial.",
+      "$1-p=0{,}4$.",
+      "« Au moins une » $=1-$ « aucune »."
+    ],
+    "correction": [
+      "1. Nombre fixé (5), deux issues par graine, indépendance, même $p=0{,}6$ : $X\\sim B(5\\ ;\\ 0{,}6), X\\in\\{0, 1, 2, 3, 4, 5\\}$.",
+      "2. $E(X)=5\\times 0{,}6=3$ (en moyenne 3 germinations par groupe de 5). $\\operatorname{Var}(X)=5\\times 0{,}6\\times 0{,}4=1{,}2$.",
+      "3. $P(X=0)=(0{,}4)^5=0{,}01024=1{,}024\\,\\%$.",
+      "4. $P(X\\ge1)=1-0{,}01024=0{,}98976=98{,}976\\,\\%\\approx98{,}98\\,\\%$."
+    ],
+    "reponse": "$X\\sim B(5\\ ;\\ 0{,}6), E(X)=3, \\operatorname{Var}(X)=1{,}2\\ ;\\ P(\\text{aucune})=1{,}024\\,\\%, P(\\text{au moins une})\\approx98{,}98\\,\\%$.",
+    "erreurs": [
+      "Utiliser $p=0{,}6$ au lieu de $1-p=0{,}4$ pour « aucune germination ».",
+      "Additionner les probabilités de 1 à 5 au lieu du contraire."
+    ]
+  },
+  {
+    "id": "tdscan-ex1",
+    "td": "TD scan",
+    "numero": 1,
+    "titre": "Un lancer de dé",
+    "chapitre": "c1",
+    "enonce": "Consigne : justifier chaque réponse par un calcul simple. On lance un dé équilibré à six faces numérotées de 1 à 6. On considère les événements $A=\\{\\text{obtenir un nombre pair}\\}, B=\\{\\text{obtenir un nombre supérieur ou égal à 5}\\}$.\n1. Écrire l'univers $\\Omega$, puis les ensembles $A$ et $B$. 2. Calculer $P(A)$ et $P(B)$. 3. Déterminer $A\\cap B$ et $A\\cup B$, puis calculer leurs probabilités. 4. Décrire l'événement contraire $A^c$ et calculer $P(A^c)$.",
+    "donnees": "Dé équilibré à six faces 1 à 6 ; $A$ = pair, $B$ = supérieur ou égal à 5.",
+    "inconnue": "$\\Omega, A, B, P(A), P(B), A\\cap B, A\\cup B, A^c$ et leurs probabilités.",
+    "methode": "Dé équilibré : six résultats équiprobables, $\\text{probabilité}=\\dfrac{\\text{favorables}}{\\text{possibles}}$. $A\\cap B$ = « pair et $\\ge5$ », $A\\cup B$ = « pair ou $\\ge5$ » sans répéter le 6 ; formule $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$. Contraire : $P(A^c)=1-P(A)$.",
+    "indices": [
+      "Pairs : $2, 4, 6$. Supérieurs ou égaux à $5$ : $5, 6$.",
+      "Seul 6 est à la fois pair et $\\ge5$.",
+      "Non pair = impair."
+    ],
+    "correction": [
+      "1. $\\Omega=\\{1, 2, 3, 4, 5, 6\\}$. $A=\\{2, 4, 6\\}, B=\\{5, 6\\}$.",
+      "2. $P(A)=\\dfrac{3}{6}=\\dfrac{1}{2}$. $P(B)=\\dfrac{2}{6}=\\dfrac{1}{3}$.",
+      "3. $A\\cap B=\\{6\\}, P(A\\cap B)=\\dfrac{1}{6}$. $A\\cup B=\\{2, 4, 5, 6\\}, P(A\\cup B)=\\dfrac{4}{6}=\\dfrac{2}{3}$. Vérification : $P(A)+P(B)-P(A\\cap B)=\\dfrac{3}{6}+\\dfrac{2}{6}-\\dfrac{1}{6}=\\dfrac{4}{6}$.",
+      "4. $A^c=\\{1, 3, 5\\}$ (nombres impairs), $P(A^c)=1-P(A)=1-\\dfrac{1}{2}=\\dfrac{1}{2}$."
+    ],
+    "reponse": "$P(A)=\\dfrac{1}{2}, P(B)=\\dfrac{1}{3}, P(A\\cap B)=\\dfrac{1}{6}, P(A\\cup B)=\\dfrac{2}{3}, P(A^c)=\\dfrac{1}{2}$.",
+    "erreurs": [
+      "Compter le 6 deux fois dans $A\\cup B$.",
+      "Oublier que $\\dfrac{\\text{favorables}}{\\text{possibles}}$ exige l'équiprobabilité."
+    ]
+  },
+  {
+    "id": "tdscan-ex2",
+    "td": "TD scan",
+    "numero": 2,
+    "titre": "Des boules dans une boîte",
+    "chapitre": "c2",
+    "enonce": "Une boîte contient 3 boules rouges et 2 boules bleues. On tire au hasard une première boule, puis une deuxième, sans remettre la première. À chaque tirage, toutes les boules présentes ont la même chance d'être choisies.\n1. Quelle est la probabilité que la première boule soit rouge ? 2. Si la première boule est rouge, combien reste-t-il de boules rouges ? Combien reste-t-il de boules au total ? 3. En déduire la probabilité que la deuxième boule soit rouge sachant que la première est rouge. 4. Calculer la probabilité de tirer deux boules rouges. Aide : pour obtenir deux rouges, multiplier la probabilité du premier tirage rouge par celle du deuxième sachant que le premier est rouge.",
+    "donnees": "3 rouges, 2 bleues, 2 tirages sans remise.",
+    "inconnue": "$P(R_1)$, contenu après une rouge, $P(R_2\\mid R_1), P(\\text{deux rouges})$.",
+    "methode": "Sans remise, on tient compte du contenu de la boîte après le premier tirage : la conditionnelle se calcule parmi les boules restantes. Règle de multiplication : $P(R_1\\cap R_2)=P(R_1)\\times P(R_2\\mid R_1)$.",
+    "indices": [
+      "Au départ : 3 rouges sur 5 boules.",
+      "Après une rouge retirée : 2 rouges et 2 bleues restantes.",
+      "Multiplie les deux probabilités successives."
+    ],
+    "correction": [
+      "1. La boîte contient $3+2=5$ boules dont 3 rouges : $P(R_1)=\\dfrac{3}{5}$.",
+      "2. On retire une rouge sans la remettre : il reste 2 boules rouges et 4 boules au total.",
+      "3. Parmi les 4 boules restantes, 2 sont rouges : $P(R_2\\mid R_1)=\\dfrac{2}{4}=\\dfrac{1}{2}$. Le dénominateur est 4 car la première boule a été retirée.",
+      "4. $P(R_1\\cap R_2)=P(R_1)\\times P(R_2\\mid R_1)=\\left(\\frac{3}{5}\\right)\\times \\left(\\frac{2}{4}\\right)=\\dfrac{6}{20}=\\dfrac{3}{10}=0{,}3=30\\,\\%$."
+    ],
+    "reponse": "$P(R_1)=\\dfrac{3}{5}\\ ;\\ P(R_2\\mid R_1)=\\dfrac{1}{2}\\ ;\\ P(\\text{deux rouges})=\\dfrac{3}{10}=30\\,\\%$.",
+    "erreurs": [
+      "Garder le dénominateur 5 au deuxième tirage alors qu'une boule a été retirée.",
+      "Additionner au lieu de multiplier les probabilités des deux tirages successifs."
+    ]
+  },
+  {
+    "id": "tdscan-ex3",
+    "td": "TD scan",
+    "numero": 3,
+    "titre": "Lire un tableau",
+    "chapitre": "c2",
+    "enonce": "On interroge 20 étudiants sur la pratique d'un sport et la lecture. Tableau : Pratique un sport — Lit 6, Ne lit pas 4, Total 10 ; Ne pratique pas de sport — Lit 2, Ne lit pas 8, Total 10 ; Total — Lit 8, Ne lit pas 12, Total 20. On choisit un étudiant au hasard, chaque étudiant ayant la même probabilité d'être choisi. On note $S$ l'événement « pratique un sport » et $L$ l'événement « lit ».\n1. Calculer $P(S)$ et $P(L)$. 2. Calculer $P(S\\cap L)$. 3. Parmi les sportifs, quelle est la proportion de lecteurs ? Calculer $P(L\\mid S)$. 4. Parmi les lecteurs, quelle est la proportion de sportifs ? Calculer $P(S\\mid L)$.",
+    "donnees": "20 étudiants : $(\\text{sport}, \\text{lit})=6, (\\text{sport}, \\text{ne lit pas})=4, (\\text{non-sport}, \\text{lit})=2, (\\text{non-sport}, \\text{ne lit pas})=8$ ; totaux $\\text{sport}=10, \\text{lit}=8$.",
+    "inconnue": "$P(S), P(L), P(S\\cap L), P(L\\mid S), P(S\\mid L)$.",
+    "methode": "Marginale et conjointe se lisent sur les 20 étudiants. Dans $P(L\\mid S)$, on regarde parmi les sportifs ; dans $P(S\\mid L)$, parmi les lecteurs : le groupe après le symbole $\\mid$ détermine le dénominateur. $P(L\\mid S)=\\dfrac{P(S\\cap L)}{P(S)}$.",
+    "indices": [
+      "10 sportifs et 8 lecteurs parmi 20.",
+      "Case commune sport et lecture : 6 étudiants.",
+      "Dénominateurs : 10 sportifs contre 8 lecteurs."
+    ],
+    "correction": [
+      "1. $P(S)=\\dfrac{10}{20}=\\dfrac{1}{2}=50\\,\\%$. Il y a $6+2=8$ lecteurs : $P(L)=\\dfrac{8}{20}=\\dfrac{2}{5}=40\\,\\%$.",
+      "2. La case $\\text{sport}\\cap\\text{lit}$ contient 6 étudiants : $P(S\\cap L)=\\dfrac{6}{20}=\\dfrac{3}{10}=30\\,\\%$.",
+      "3. Parmi les 10 sportifs, 6 lisent : $P(L\\mid S)=\\dfrac{6}{10}=\\dfrac{3}{5}=60\\,\\%$. Aussi $P(L\\mid S)=\\dfrac{P(S\\cap L)}{P(S)}=\\dfrac{\\left(\\frac{6}{20}\\right)}{\\frac{10}{20}}=\\dfrac{6}{10}$.",
+      "4. Parmi les 8 lecteurs, 6 pratiquent un sport : $P(S\\mid L)=\\dfrac{6}{8}=\\dfrac{3}{4}=75\\,\\%$. Aussi $P(S\\mid L)=\\dfrac{P(S\\cap L)}{P(L)}=\\dfrac{\\left(\\frac{6}{20}\\right)}{\\frac{8}{20}}=\\dfrac{6}{8}$."
+    ],
+    "reponse": "$P(S)=50\\,\\%, P(L)=40\\,\\%, P(S\\cap L)=30\\,\\%\\ ;\\ P(L\\mid S)=60\\,\\%, P(S\\mid L)=75\\,\\%$.",
+    "erreurs": [
+      "Confondre $P(L\\mid S)=\\dfrac{6}{10}$ et $P(S\\mid L)=\\dfrac{6}{8}$ : le groupe de référence change.",
+      "Garder 20 comme dénominateur dans les conditionnelles."
+    ]
+  },
+  {
+    "id": "tdscan-ex4",
+    "td": "TD scan",
+    "numero": 4,
+    "titre": "Le nombre de piles",
+    "chapitre": "c3",
+    "enonce": "On lance deux fois une pièce équilibrée, les deux lancers étant indépendants. On note $P$ pour pile et $F$ pour face. Les quatre issues $\\mathrm{FF}, \\mathrm{FP}, \\mathrm{PF}$ et $\\mathrm{PP}$ ont chacune une probabilité égale à $\\dfrac{1}{4}$. La variable aléatoire $X$ désigne le nombre de piles obtenus.\n1. Donner les valeurs possibles de $X$ et compléter le tableau des $P(X=x)$ pour $x=0, 1, 2$. 2. Calculer $P(X\\le1)$. 3. Calculer $E(X)$, puis $E(X^2)$ et $\\operatorname{Var}(X)$. 4. On pose $Y=X+2$. Calculer $E(Y)$ et $\\operatorname{Var}(Y)$. Rappels : $E(X)=\\sum_x x\\times P(X=x)\\ ;\\ E(X^2)=\\sum_x x^2\\times P(X=x)\\ ;\\ \\operatorname{Var}(X)=E(X^2)-[E(X)]^2\\ ;\\ E(X+2)=E(X)+2\\ ;\\ \\operatorname{Var}(X+2)=\\operatorname{Var}(X)$.",
+    "donnees": "Deux lancers indépendants équilibrés, issues $\\mathrm{FF}, \\mathrm{FP}, \\mathrm{PF}, \\mathrm{PP}$ de probabilité $\\dfrac{1}{4}\\ ;\\ X=\\text{nombre de piles}\\ ;\\ Y=X+2$.",
+    "inconnue": "Loi de $X, P(X\\le1), E(X), E(X^2), \\operatorname{Var}(X), E(Y), \\operatorname{Var}(Y)$.",
+    "methode": "On regroupe les issues par valeur de $X$ pour obtenir la loi, puis on pondère valeurs et carrés par les probabilités. Ajouter 2 à toutes les valeurs ajoute 2 à la moyenne sans modifier la dispersion.",
+    "indices": [
+      "$X(\\mathrm{FF})=0, X(\\mathrm{FP})=1, X(\\mathrm{PF})=1, X(\\mathrm{PP})=2$.",
+      "$\\{X\\le1\\}$ regroupe les valeurs 0 et 1, incompatibles.",
+      "Translation : moyenne décalée, variance inchangée."
+    ],
+    "correction": [
+      "1. $X$ vaut 0, 1 ou 2. Une issue donne 0 pile, deux donnent 1 pile, une donne 2 piles : $P(X=0)=\\dfrac{1}{4}, P(X=1)=\\dfrac{1}{2}, P(X=2)=\\dfrac{1}{4}$ ($\\text{somme}\\ \\dfrac{1}{4}+\\dfrac{1}{2}+\\dfrac{1}{4}=1$).",
+      "2. $P(X\\le1)=P(X=0)+P(X=1)=\\dfrac{1}{4}+\\dfrac{1}{2}=\\dfrac{3}{4}$.",
+      "3. $E(X)=0\\times \\left(\\frac{1}{4}\\right)+1\\times \\left(\\frac{1}{2}\\right)+2\\times \\left(\\frac{1}{4}\\right)=0+\\dfrac{1}{2}+\\dfrac{1}{2}=1$. $E(X^2)=0^2\\times \\left(\\frac{1}{4}\\right)+1^2\\times \\left(\\frac{1}{2}\\right)+2^2\\times \\left(\\frac{1}{4}\\right)=0+\\dfrac{1}{2}+1=\\dfrac{3}{2}$. $\\operatorname{Var}(X)=\\dfrac{3}{2}-1^2=\\dfrac{1}{2}$.",
+      "4. $E(Y)=E(X)+2=1+2=3$. $\\operatorname{Var}(Y)=\\operatorname{Var}(X)=\\dfrac{1}{2}$."
+    ],
+    "reponse": "Loi $\\left(\\frac{1}{4}, \\frac{1}{2}, \\frac{1}{4}\\right)\\ ;\\ P(X\\le1)=\\dfrac{3}{4}\\ ;\\ E(X)=1, \\operatorname{Var}(X)=\\dfrac{1}{2}\\ ;\\ E(Y)=3, \\operatorname{Var}(Y)=\\dfrac{1}{2}$.",
+    "erreurs": [
+      "Oublier qu'une des valeurs regroupe deux issues ($\\mathrm{FP}$ et $\\mathrm{PF}$).",
+      "Croire que $Y=X+2$ change la variance."
+    ]
+  },
+  {
+    "id": "tdscan-ex5",
+    "td": "TD scan",
+    "numero": 5,
+    "titre": "Le temps d'attente du bus",
+    "chapitre": "c5",
+    "enonce": "Le temps d'attente du bus, noté $T$ et exprimé en minutes, est une variable aléatoire à densité. Sa densité est $f(t)=\\dfrac{1}{10}$ si $0\\le t\\le10$, 0 sinon.\n1. Vérifier que $\\int_0^{10} f(t)\\,dt$ vaut 1. 2. Calculer la probabilité d'attendre entre 2 et 4 minutes : $P(2\\le T\\le4)$. 3. Calculer la probabilité d'attendre au plus 3 minutes : $P(T\\le3)$. 4. Donner $P(T=3)$. Les probabilités $P(T<3)$ et $P(T\\le3)$ sont-elles égales ? Aide : pour $0\\le a\\le b\\le10, P(a\\le T\\le b)=\\int_{a}^{b} \\frac{1}{10}\\,dt=\\dfrac{(b-a)}{10}$.",
+    "donnees": "$T$ en minutes, densité $f(t)=\\dfrac{1}{10}$ sur $[0, 10]$, 0 sinon.",
+    "inconnue": "$\\int f, P(2\\le T\\le4), P(T\\le3), P(T=3)$, comparaison $P(T<3)$ et $P(T\\le3)$.",
+    "methode": "Pour une variable à densité, la probabilité d'un intervalle est l'aire sous la densité : longueur de l'intervalle divisée par 10. Un point est un intervalle de longueur nulle : probabilité nulle, donc $<$ et $\\le$ donnent la même probabilité.",
+    "indices": [
+      "Primitive de $\\dfrac{1}{10}$ : $\\dfrac{t}{10}$.",
+      "Intervalle $[2, 4]$ : longueur 2 sur 10.",
+      "$\\{T\\le3\\}=\\{T<3\\}$ plus le point $\\{T=3\\}$, disjoint."
+    ],
+    "correction": [
+      "1. $\\int_{0}^{10} \\frac{1}{10}\\,dt=\\left[\\frac{t}{10}\\right]_0^{10}=\\dfrac{10}{10}-\\dfrac{0}{10}=1$. $f$ est positive ou nulle et nulle hors de $[0, 10]$ : c'est bien une densité de probabilité.",
+      "2. $P(2\\le T\\le4)=\\int_{2}^{4} \\frac{1}{10}\\,dt=\\dfrac{4}{10}-\\dfrac{2}{10}=\\dfrac{2}{10}=\\dfrac{1}{5}=20\\,\\%$. L'intervalle a une longueur de 2 minutes sur 10.",
+      "3. $P(T\\le3)=\\int_{0}^{3} \\frac{1}{10}\\,dt=\\dfrac{3}{10}=30\\,\\%$.",
+      "4. $P(T=3)=0$ : pour une variable à densité, la probabilité d'une valeur isolée est nulle (aire nulle). Comme $\\{T<3\\}$ et $\\{T=3\\}$ sont disjoints, $P(T\\le3)=P(T<3)+P(T=3)=P(T<3)$, donc $P(T<3)=P(T\\le3)=\\dfrac{3}{10}$."
+    ],
+    "reponse": "$P(2\\le T\\le4)=20\\,\\%, P(T\\le3)=30\\,\\%, P(T=3)=0$ et $P(T<3)=P(T\\le3)=\\dfrac{3}{10}$.",
+    "erreurs": [
+      "Lire $f(3)=\\dfrac{1}{10}$ comme $P(T=3)$.",
+      "Croire que $P(T<3)$ et $P(T\\le3)$ diffèrent pour une variable à densité."
+    ]
+  }
+]

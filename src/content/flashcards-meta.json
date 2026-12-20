@@ -1,0 +1,515 @@
+{
+  "meta": [
+    {
+      "index": 0,
+      "chapitre": "c1",
+      "difficulte": "facile",
+      "type": "formule",
+      "tags": [
+        "équiprobabilité",
+        "univers",
+        "cas favorables"
+      ]
+    },
+    {
+      "index": 1,
+      "chapitre": "c1",
+      "difficulte": "facile",
+      "type": "formule",
+      "tags": [
+        "contraire",
+        "complément"
+      ]
+    },
+    {
+      "index": 2,
+      "chapitre": "c1",
+      "difficulte": "moyen",
+      "type": "formule",
+      "tags": [
+        "union",
+        "intersection",
+        "double comptage"
+      ]
+    },
+    {
+      "index": 3,
+      "chapitre": "c1",
+      "difficulte": "moyen",
+      "type": "methode",
+      "tags": [
+        "au moins une",
+        "contraire",
+        "aucune"
+      ]
+    },
+    {
+      "index": 4,
+      "chapitre": "c1",
+      "difficulte": "facile",
+      "type": "formule",
+      "tags": [
+        "combinaison",
+        "factorielle",
+        "ordre indifférent"
+      ]
+    },
+    {
+      "index": 5,
+      "chapitre": "c1",
+      "difficulte": "moyen",
+      "type": "methode",
+      "tags": [
+        "arrangement",
+        "combinaison",
+        "rôles",
+        "ordre"
+      ]
+    },
+    {
+      "index": 6,
+      "chapitre": "c2",
+      "difficulte": "moyen",
+      "type": "formule",
+      "tags": [
+        "conditionnelle",
+        "groupe de référence"
+      ]
+    },
+    {
+      "index": 7,
+      "chapitre": "c2",
+      "difficulte": "moyen",
+      "type": "formule",
+      "tags": [
+        "probabilités totales",
+        "partition",
+        "arbre"
+      ]
+    },
+    {
+      "index": 8,
+      "chapitre": "c2",
+      "difficulte": "difficile",
+      "type": "formule",
+      "tags": [
+        "Bayes",
+        "inversion",
+        "a posteriori"
+      ]
+    },
+    {
+      "index": 9,
+      "chapitre": "c2",
+      "difficulte": "moyen",
+      "type": "definition",
+      "tags": [
+        "indépendance",
+        "produit"
+      ]
+    },
+    {
+      "index": 10,
+      "chapitre": "c2",
+      "difficulte": "moyen",
+      "type": "definition",
+      "tags": [
+        "incompatibilité",
+        "intersection vide"
+      ]
+    },
+    {
+      "index": 11,
+      "chapitre": "c2",
+      "difficulte": "moyen",
+      "type": "methode",
+      "tags": [
+        "sans remise",
+        "conditionnelles",
+        "produit"
+      ]
+    },
+    {
+      "index": 12,
+      "chapitre": "c3",
+      "difficulte": "facile",
+      "type": "definition",
+      "tags": [
+        "loi discrète",
+        "somme des probabilités"
+      ]
+    },
+    {
+      "index": 13,
+      "chapitre": "c3",
+      "difficulte": "moyen",
+      "type": "formule",
+      "tags": [
+        "espérance",
+        "moyenne pondérée"
+      ]
+    },
+    {
+      "index": 14,
+      "chapitre": "c3",
+      "difficulte": "moyen",
+      "type": "formule",
+      "tags": [
+        "variance",
+        "écart type",
+        "dispersion"
+      ]
+    },
+    {
+      "index": 15,
+      "chapitre": "c3",
+      "difficulte": "moyen",
+      "type": "formule",
+      "tags": [
+        "transformation affine",
+        "translation",
+        "étirement"
+      ]
+    },
+    {
+      "index": 16,
+      "chapitre": "c3",
+      "difficulte": "difficile",
+      "type": "formule",
+      "tags": [
+        "covariance",
+        "somme de variables"
+      ]
+    },
+    {
+      "index": 17,
+      "chapitre": "c3",
+      "difficulte": "moyen",
+      "type": "formule",
+      "tags": [
+        "score z",
+        "centrer-réduire",
+        "sans unité"
+      ]
+    },
+    {
+      "index": 18,
+      "chapitre": "c4",
+      "difficulte": "facile",
+      "type": "formule",
+      "tags": [
+        "Bernoulli",
+        "un essai",
+        "succès-échec"
+      ]
+    },
+    {
+      "index": 19,
+      "chapitre": "c4",
+      "difficulte": "moyen",
+      "type": "formule",
+      "tags": [
+        "binomiale",
+        "conditions",
+        "nombre de succès"
+      ]
+    },
+    {
+      "index": 20,
+      "chapitre": "c4",
+      "difficulte": "moyen",
+      "type": "formule",
+      "tags": [
+        "géométrique",
+        "premier succès",
+        "attente"
+      ]
+    },
+    {
+      "index": 21,
+      "chapitre": "c4",
+      "difficulte": "difficile",
+      "type": "formule",
+      "tags": [
+        "hypergéométrique",
+        "sans remise",
+        "population finie"
+      ]
+    },
+    {
+      "index": 22,
+      "chapitre": "c5",
+      "difficulte": "moyen",
+      "type": "formule",
+      "tags": [
+        "Poisson",
+        "comptage",
+        "lambda",
+        "exposition"
+      ]
+    },
+    {
+      "index": 23,
+      "chapitre": "c5",
+      "difficulte": "moyen",
+      "type": "formule",
+      "tags": [
+        "uniforme continue",
+        "densité",
+        "longueur"
+      ]
+    }
+  ],
+  "supplementaires": [
+    {
+      "recto": "Permutations : ranger $n$ éléments distincts ?",
+      "verso": "$n! = n \\times (n-1) \\times \\cdots \\times 1$ façons, avec $0! = 1$ par convention.",
+      "chapitre": "c1",
+      "difficulte": "facile",
+      "type": "formule",
+      "tags": [
+        "permutation",
+        "factorielle",
+        "rangement"
+      ]
+    },
+    {
+      "recto": "Arrangements $A(n,k)$ ?",
+      "verso": "$A(n,k) = \\dfrac{n!}{(n-k)!}$ : choisir $k$ parmi $n$ avec des rôles différents, sans répétition.",
+      "chapitre": "c1",
+      "difficulte": "moyen",
+      "type": "formule",
+      "tags": [
+        "arrangement",
+        "rôles",
+        "ordre important"
+      ]
+    },
+    {
+      "recto": "Principe multiplicatif ?",
+      "verso": "Si une étape a $a$ choix et la suivante $b$ choix, le total vaut $a \\times b$ (on multiplie le long de l'arbre).",
+      "chapitre": "c1",
+      "difficulte": "facile",
+      "type": "methode",
+      "tags": [
+        "arbre",
+        "comptage",
+        "multiplication"
+      ]
+    },
+    {
+      "recto": "Probabilité d'une séquence $P(R_1 \\cap R_2)$ ?",
+      "verso": "$P(R_1 \\cap R_2) = P(R_1) \\times P(R_2 \\mid R_1)$ : règle du produit, indispensable sans remise.",
+      "chapitre": "c2",
+      "difficulte": "moyen",
+      "type": "formule",
+      "tags": [
+        "produit conditionnel",
+        "séquence",
+        "sans remise"
+      ]
+    },
+    {
+      "recto": "Qu'est-ce qu'une partition ?",
+      "verso": "Des groupes qui couvrent toute la population sans se recouvrir, par exemple $S$ et $S^c$ : c'est le point de départ des probabilités totales.",
+      "chapitre": "c2",
+      "difficulte": "facile",
+      "type": "definition",
+      "tags": [
+        "partition",
+        "probabilités totales",
+        "groupes"
+      ]
+    },
+    {
+      "recto": "A priori, a posteriori, fausse alerte ?",
+      "verso": "$P(D)$ est l'a priori, $P(D \\mid T)$ l'a posteriori après le résultat $T$. Une alerte n'est pas un diagnostic : $P(T \\mid D)$ élevé ne donne pas $P(D \\mid T)$ sans Bayes.",
+      "chapitre": "c2",
+      "difficulte": "difficile",
+      "type": "definition",
+      "tags": [
+        "Bayes",
+        "a priori",
+        "a posteriori",
+        "diagnostic"
+      ]
+    },
+    {
+      "recto": "Fonction de répartition $F(t)$ ?",
+      "verso": "$F(t) = P(X \\le t)$ : probabilité cumulée jusqu'à $t$. Pour une variable discrète, c'est un escalier qui saute à chaque valeur possible.",
+      "chapitre": "c3",
+      "difficulte": "moyen",
+      "type": "definition",
+      "tags": [
+        "répartition",
+        "cumul",
+        "variable discrète"
+      ]
+    },
+    {
+      "recto": "Densité $f$ d'une variable continue ?",
+      "verso": "$P(a \\le X \\le b)$ est l'aire sous $f$ entre $a$ et $b$, l'aire totale vaut $1$, et $P(X = x) = 0$ : $f(x)$ est une hauteur, jamais une probabilité.",
+      "chapitre": "c3",
+      "difficulte": "moyen",
+      "type": "definition",
+      "tags": [
+        "densité",
+        "aire",
+        "variable continue",
+        "point"
+      ]
+    },
+    {
+      "recto": "Covariance $\\mathrm{Cov}(U,V)$ ?",
+      "verso": "$\\mathrm{Cov}(U,V) = E(UV) - E(U)E(V)$. Indépendance $\\Rightarrow$ covariance nulle, mais la réciproque est fausse en général.",
+      "chapitre": "c3",
+      "difficulte": "difficile",
+      "type": "formule",
+      "tags": [
+        "covariance",
+        "indépendance",
+        "lien linéaire"
+      ]
+    },
+    {
+      "recto": "Conditions de la loi binomiale ?",
+      "verso": "$n$ fixé à l'avance, deux issues par essai, essais indépendants, même $p$ : alors $Y \\sim \\mathcal{B}(n,p)$. Si une condition manque, ce n'est pas une binomiale.",
+      "chapitre": "c4",
+      "difficulte": "moyen",
+      "type": "methode",
+      "tags": [
+        "binomiale",
+        "conditions",
+        "indépendance",
+        "n fixé"
+      ]
+    },
+    {
+      "recto": "Queue de la loi géométrique $P(X > m)$ ?",
+      "verso": "$P(X > m) = (1-p)^m$ ($m$ échecs de suite), donc $P(X \\le m) = 1 - (1-p)^m$.",
+      "chapitre": "c4",
+      "difficulte": "moyen",
+      "type": "formule",
+      "tags": [
+        "géométrique",
+        "queue",
+        "au moins",
+        "contraire"
+      ]
+    },
+    {
+      "recto": "Facteur de correction hypergéométrique ?",
+      "verso": "$\\mathrm{Var}(X) = n\\,\\dfrac{K}{N}\\left(1-\\dfrac{K}{N}\\right)\\dfrac{N-n}{N-1}$ : la variance binomiale multipliée par $\\dfrac{N-n}{N-1} < 1$, donc moins de dispersion sans remise.",
+      "chapitre": "c4",
+      "difficulte": "difficile",
+      "type": "formule",
+      "tags": [
+        "hypergéométrique",
+        "variance",
+        "population finie",
+        "correction"
+      ]
+    },
+    {
+      "recto": "Lien Bernoulli – binomiale ?",
+      "verso": "La binomiale est la somme de $n$ indicatrices de Bernoulli indépendantes de même $p$ : d'où $E(Y) = np$ et $\\mathrm{Var}(Y) = np(1-p)$.",
+      "chapitre": "c4",
+      "difficulte": "moyen",
+      "type": "definition",
+      "tags": [
+        "Bernoulli",
+        "binomiale",
+        "indicatrice",
+        "somme"
+      ]
+    },
+    {
+      "recto": "Moyenne empirique $\\bar{x}$ ?",
+      "verso": "$\\bar{x} = \\dfrac{x_1 + \\cdots + x_n}{n}$ : elle décrit les données observées, ce n'est pas un paramètre théorique comme $\\lambda$.",
+      "chapitre": "c5",
+      "difficulte": "facile",
+      "type": "formule",
+      "tags": [
+        "statistique descriptive",
+        "moyenne empirique",
+        "données"
+      ]
+    },
+    {
+      "recto": "Médiane d'une série ? (complément descriptif)",
+      "verso": "Valeur centrale de la série triée : la moitié des observations est en dessous, l'autre au-dessus. Contrairement à la moyenne $\\bar{x}$, elle résiste aux valeurs extrêmes.",
+      "chapitre": "c5",
+      "difficulte": "facile",
+      "type": "definition",
+      "tags": [
+        "statistique descriptive",
+        "médiane",
+        "valeur centrale"
+      ]
+    },
+    {
+      "recto": "Adapter $\\lambda$ de Poisson à l'exposition ?",
+      "verso": "$\\lambda = \\text{taux} \\times \\text{exposition}$ (durée, surface, volume), unités cohérentes : durée double $\\Rightarrow$ $\\lambda$ double.",
+      "chapitre": "c5",
+      "difficulte": "moyen",
+      "type": "methode",
+      "tags": [
+        "Poisson",
+        "lambda",
+        "exposition",
+        "unités"
+      ]
+    },
+    {
+      "recto": "Binomiale ou hypergéométrique ?",
+      "verso": "Avec remise / tirages indépendants de même $p$ : binomiale. Sans remise dans une population finie connue ($N$, $K$) : hypergéométrique. Même espérance, variance différente.",
+      "chapitre": "c6",
+      "difficulte": "moyen",
+      "type": "methode",
+      "tags": [
+        "choix du modèle",
+        "remise",
+        "binomiale",
+        "hypergéométrique"
+      ]
+    },
+    {
+      "recto": "Binomiale ou géométrique ?",
+      "verso": "$n$ fixé et on compte les succès : binomiale. On répète jusqu'au premier succès et on note son rang : géométrique. La question posée décide.",
+      "chapitre": "c6",
+      "difficulte": "moyen",
+      "type": "methode",
+      "tags": [
+        "choix du modèle",
+        "n fixé",
+        "premier succès"
+      ]
+    },
+    {
+      "recto": "Reconnaître un modèle de Poisson ?",
+      "verso": "Un nombre d'événements sur une durée, une surface ou un volume, à taux constant et indépendamment : $X \\sim \\mathcal{P}(\\lambda)$, avec $E(X) = \\mathrm{Var}(X) = \\lambda$.",
+      "chapitre": "c6",
+      "difficulte": "moyen",
+      "type": "methode",
+      "tags": [
+        "choix du modèle",
+        "Poisson",
+        "comptage",
+        "exposition"
+      ]
+    },
+    {
+      "recto": "Vérifications avant de rendre un calcul ?",
+      "verso": "Probabilité entre $0$ et $1$, somme d'une loi égale à $1$, unités cohérentes, conditions du modèle vérifiées, et une phrase d'interprétation.",
+      "chapitre": "c6",
+      "difficulte": "facile",
+      "type": "methode",
+      "tags": [
+        "examen",
+        "vérification",
+        "interprétation",
+        "unités"
+      ]
+    }
+  ]
+}

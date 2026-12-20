@@ -1,0 +1,1951 @@
+[
+  {
+    "id": "fractions",
+    "titre": "Les fractions",
+    "categorie": "Nombres et calcul",
+    "definition": "Une fraction décrit une part d'un tout partagé en parts égales. Dans $\\dfrac{a}{b}$, le nombre du haut, $a$, s'appelle le numérateur : il compte les parts que l'on prend. Le nombre du bas, $b$, s'appelle le dénominateur : il dit en combien de parts égales le tout est découpé. Le dénominateur ne peut jamais valoir $0$, car on ne peut pas découper un tout en zéro part.",
+    "intuition": "Imagine une boîte de $20$ graines dont $6$ ont germé : la fraction $\\dfrac{6}{20}$ dit « $6$ graines germées sur un total de $20$ ». En biostatistique, une probabilité est très souvent une fraction de ce type : cas favorables en haut, cas possibles en bas.",
+    "regles": [
+      "Deux fractions sont équivalentes si elles représentent la même quantité : $\\dfrac{6}{20} = \\dfrac{3}{10}$, car on a divisé le haut et le bas par $2$.",
+      "Simplifier une fraction, c'est diviser le numérateur et le dénominateur par un même nombre non nul, jusqu'à ce qu'on ne puisse plus.",
+      "Pour additionner ou soustraire, il faut d'abord le même dénominateur : $\\dfrac{a}{b} + \\dfrac{c}{b} = \\dfrac{a+c}{b}$. Si les dénominateurs diffèrent, on les transforme d'abord en fractions équivalentes de même dénominateur.",
+      "Pour multiplier, on multiplie les numérateurs entre eux et les dénominateurs entre eux : $\\dfrac{a}{b} \\times \\dfrac{c}{d} = \\dfrac{a \\times c}{b \\times d}$. Pas besoin de même dénominateur.",
+      "Diviser par une fraction, c'est multiplier par son inverse : $\\dfrac{a}{b} \\div \\dfrac{c}{d} = \\dfrac{a}{b} \\times \\dfrac{d}{c}$.",
+      "Fraction, décimal, pourcentage sont trois écritures du même nombre : $\\dfrac{7}{20} = 0{,}35 = 35\\ \\%$. Pour passer de la fraction au décimal, on divise le numérateur par le dénominateur.",
+      "En probabilités, si toutes les issues ont la même chance, $P(A) = \\dfrac{\\text{nombre de cas favorables}}{\\text{nombre de cas possibles}}$, et le résultat est toujours entre $0$ et $1$.",
+      "Comparer deux fractions : on peut les mettre au même dénominateur, ou les convertir en décimaux. À numérateur égal, la fraction au plus grand dénominateur est la plus petite, car les parts sont plus petites."
+    ],
+    "exemples": [
+      {
+        "titre": "Simplifier une probabilité",
+        "calcul": "$$P(A) = \\dfrac{6}{20} = \\dfrac{6 \\div 2}{20 \\div 2} = \\dfrac{3}{10} = 0{,}3 = 30\\ \\%$$",
+        "explication": "Sur $20$ graines, $6$ ont germé. On divise le haut et le bas par $2$ : la quantité ne change pas, mais l'écriture devient plus simple. Puis $3 \\div 10 = 0{,}3$, soit $30\\ \\%$."
+      },
+      {
+        "titre": "Additionner avec des dénominateurs différents",
+        "calcul": "$$\\dfrac{1}{4} + \\dfrac{1}{6} = \\dfrac{3}{12} + \\dfrac{2}{12} = \\dfrac{5}{12}$$",
+        "explication": "On ne peut pas additionner directement des quarts et des sixièmes. Le dénominateur commun $12$ convient aux deux : $\\dfrac{1}{4} = \\dfrac{3}{12}$ et $\\dfrac{1}{6} = \\dfrac{2}{12}$. Ensuite on additionne seulement les numérateurs."
+      },
+      {
+        "titre": "Multiplier puis diviser",
+        "calcul": "$$\\dfrac{2}{3} \\times \\dfrac{3}{5} = \\dfrac{6}{15} = \\dfrac{2}{5} \\qquad \\text{et} \\qquad \\dfrac{3}{4} \\div \\dfrac{2}{5} = \\dfrac{3}{4} \\times \\dfrac{5}{2} = \\dfrac{15}{8}$$",
+        "explication": "Pour le produit, haut avec haut et bas avec bas, puis on simplifie par $3$. Pour le quotient, on retourne la deuxième fraction et on multiplie."
+      }
+    ],
+    "erreurs": [
+      "Additionner les dénominateurs : $\\dfrac{1}{4} + \\dfrac{1}{6}$ ne vaut pas $\\dfrac{2}{10}$. Il faut un dénominateur commun avant d'additionner.",
+      "Simplifier en barrant un chiffre ou un terme d'une somme : on ne peut simplifier que par un facteur commun au numérateur entier et au dénominateur entier.",
+      "Oublier que le dénominateur ne peut pas être $0$ : $\\dfrac{5}{0}$ n'existe pas.",
+      "Donner une probabilité supérieure à $1$, par exemple $\\dfrac{12}{10}$ : en probabilités, les cas favorables ne dépassent jamais les cas possibles, donc $0 \\le P(A) \\le 1$.",
+      "Confondre numérateur et dénominateur dans une probabilité : les cas favorables vont toujours en haut."
+    ],
+    "exercices": [
+      {
+        "question": "Quelle fraction est égale à $\\dfrac{4}{10}$ ?",
+        "choix": [
+          "$\\dfrac{2}{5}$",
+          "$\\dfrac{8}{10}$",
+          "$\\dfrac{4}{5}$",
+          "$\\dfrac{1}{4}$"
+        ],
+        "bonne": 0,
+        "explication": "On divise le numérateur et le dénominateur par $2$ : $\\dfrac{4 \\div 2}{10 \\div 2} = \\dfrac{2}{5}$."
+      },
+      {
+        "question": "Calcule $\\dfrac{1}{2} + \\dfrac{1}{3}$.",
+        "choix": [
+          "$\\dfrac{2}{6}$",
+          "$\\dfrac{5}{6}$",
+          "$\\dfrac{2}{5}$",
+          "$\\dfrac{1}{6}$"
+        ],
+        "bonne": 1,
+        "explication": "Dénominateur commun $6$ : $\\dfrac{1}{2} = \\dfrac{3}{6}$ et $\\dfrac{1}{3} = \\dfrac{2}{6}$, donc $\\dfrac{3}{6} + \\dfrac{2}{6} = \\dfrac{5}{6}$."
+      },
+      {
+        "question": "Dans un lot de $25$ plantules, $10$ sont malades. Quelle est la proportion de plantules malades, en pourcentage ?",
+        "choix": [
+          "$25\\ \\%$",
+          "$60\\ \\%$",
+          "$10\\ \\%$",
+          "$40\\ \\%$"
+        ],
+        "bonne": 3,
+        "explication": "$\\dfrac{10}{25} = \\dfrac{2}{5} = 0{,}4$, et $0{,}4 \\times 100 = 40$, donc $40\\ \\%$."
+      }
+    ],
+    "applicationBio": "Proportions de graines germées, de cellules marquées, de patients guéris : en biologie, presque chaque proportion est une fraction. La probabilité d'un événement, quand les issues sont équiprobables, est aussi une fraction.",
+    "lienChapitres": "c1 (Probabilités de base et combinatoire) pour les probabilités en fraction ; c2 pour les probabilités conditionnelles, qui sont aussi des fractions ; tous les chapitres ensuite.",
+    "formulesCles": [
+      "$\\dfrac{a}{b} \\quad \\text{avec} \\quad b \\ne 0$",
+      "$\\dfrac{a}{b} + \\dfrac{c}{b} = \\dfrac{a+c}{b}$",
+      "$\\dfrac{a}{b} \\times \\dfrac{c}{d} = \\dfrac{a \\times c}{b \\times d}$",
+      "$\\dfrac{a}{b} \\div \\dfrac{c}{d} = \\dfrac{a}{b} \\times \\dfrac{d}{c}$",
+      "$P(A) = \\dfrac{\\text{cas favorables}}{\\text{cas possibles}}$"
+    ]
+  },
+  {
+    "id": "puissances",
+    "titre": "Les puissances",
+    "categorie": "Nombres et calcul",
+    "definition": "Une puissance est une multiplication répétée. Dans $a^n$, $a$ est la base (le nombre que l'on multiplie) et $n$ est l'exposant (le nombre de fois où $a$ apparaît dans le produit). Par exemple $2^3 = 2 \\times 2 \\times 2 = 8$.",
+    "intuition": "Imagine des bactéries qui doublent à chaque heure : après $1$ heure il y en a $2$ fois plus, après $2$ heures $4$ fois plus, après $3$ heures $8$ fois plus. Les puissances de $2$ décrivent cette croissance rapide, et les puissances de $10$ décrivent les très grands et très petits nombres, comme la taille d'une cellule.",
+    "regles": [
+      "Exposant positif : $a^3 = a \\times a \\times a$. En particulier $a^1 = a$ et $a^2 = a \\times a$ se lit « $a$ au carré ».",
+      "Exposant nul : $a^0 = 1$ pour tout $a \\ne 0$. Par exemple $5^0 = 1$.",
+      "Exposant négatif : $a^{-n} = \\dfrac{1}{a^n}$. Par exemple $2^{-2} = \\dfrac{1}{2^2} = \\dfrac{1}{4} = 0{,}25$.",
+      "Produit de puissances de même base : on additionne les exposants, $a^m \\times a^n = a^{m+n}$. Exemple : $2^3 \\times 2^2 = 2^5 = 32$.",
+      "Quotient de puissances de même base : on soustrait les exposants, $\\dfrac{a^m}{a^n} = a^{m-n}$.",
+      "Puissance d'une puissance : on multiplie les exposants, $(a^m)^n = a^{m \\times n}$. Exemple : $(3^2)^2 = 3^4 = 81$.",
+      "Puissances de $10$ : $10^3 = 1\\,000$, $10^{-3} = 0{,}001$. L'exposant compte les zéros, ou le rang du $1$ après la virgule.",
+      "Notation scientifique : on écrit un nombre sous la forme $a \\times 10^n$ avec $1 \\le a < 10$. Exemple : $0{,}00045 = 4{,}5 \\times 10^{-4}$ et $12\\,000 = 1{,}2 \\times 10^{4}$.",
+      "En probabilités, répéter une épreuve indépendante fait apparaître des puissances : si $P(\\text{succès}) = p$, alors $P(\\text{succès } n \\text{ fois de suite}) = p^n$, et $P(\\text{échec}) = 1-p$ donne $(1-p)^n$."
+    ],
+    "exemples": [
+      {
+        "titre": "Calculer une puissance simple",
+        "calcul": "$$2^4 = 2 \\times 2 \\times 2 \\times 2 = 16$$",
+        "explication": "La base est $2$, l'exposant est $4$ : on multiplie $2$ par lui-même $4$ fois. Attention, ce n'est pas $2 \\times 4 = 8$."
+      },
+      {
+        "titre": "Exposant négatif et notation scientifique",
+        "calcul": "$$10^{-3} = \\dfrac{1}{10^3} = \\dfrac{1}{1\\,000} = 0{,}001 \\qquad \\text{et} \\qquad 0{,}00045 = 4{,}5 \\times 10^{-4}$$",
+        "explication": "Un exposant négatif signifie « un sur ». Pour la notation scientifique de $0{,}00045$, on déplace la virgule de $4$ rangs vers la droite pour obtenir $4{,}5$, donc l'exposant est $-4$."
+      },
+      {
+        "titre": "Puissance en probabilités",
+        "calcul": "$$P(\\text{trois piles de suite}) = \\left(\\dfrac{1}{2}\\right)^3 = \\dfrac{1}{8} = 0{,}125$$",
+        "explication": "À chaque lancer, la probabilité de pile est $\\dfrac{1}{2}$. Les lancers sont indépendants, donc on multiplie : $\\dfrac{1}{2} \\times \\dfrac{1}{2} \\times \\dfrac{1}{2} = \\dfrac{1}{8}$."
+      }
+    ],
+    "erreurs": [
+      "Confondre $2^3$ et $2 \\times 3$ : $2^3 = 8$, alors que $2 \\times 3 = 6$. L'exposant compte les facteurs, il ne multiplie pas la base.",
+      "Croire que $a^0 = 0$ : en réalité $a^0 = 1$ dès que $a \\ne 0$.",
+      "Écrire $2^{-2} = -4$ : un exposant négatif ne rend pas le résultat négatif, il donne un inverse, $2^{-2} = \\dfrac{1}{4}$.",
+      "Additionner les bases ou multiplier les exposants dans un produit : $2^3 \\times 2^2 = 2^{3+2} = 2^5$, on additionne les exposants seulement si la base est la même.",
+      "Oublier les parenthèses : $(-2)^2 = 4$ mais $-2^2 = -4$, car dans le second cas le carré ne porte que sur $2$."
+    ],
+    "exercices": [
+      {
+        "question": "Que vaut $3^3$ ?",
+        "choix": [
+          "$27$",
+          "$6$",
+          "$9$",
+          "$12$"
+        ],
+        "bonne": 0,
+        "explication": "$3^3 = 3 \\times 3 \\times 3 = 27$."
+      },
+      {
+        "question": "Que vaut $10^{-2}$ ?",
+        "choix": [
+          "$0{,}1$",
+          "$100$",
+          "$-100$",
+          "$0{,}01$"
+        ],
+        "bonne": 3,
+        "explication": "$10^{-2} = \\dfrac{1}{10^2} = \\dfrac{1}{100} = 0{,}01$."
+      },
+      {
+        "question": "Une graine germe avec probabilité $0{,}8$, indépendamment des autres. Quelle est la probabilité que $3$ graines germent toutes ?",
+        "choix": [
+          "$0{,}8^3 = 0{,}512$",
+          "$1 - 0{,}8^3 = 0{,}488$",
+          "$0{,}2^3 = 0{,}008$",
+          "$0{,}8 \\times 3 = 2{,}4$"
+        ],
+        "bonne": 0,
+        "explication": "Les germinations sont indépendantes, on multiplie : $0{,}8 \\times 0{,}8 \\times 0{,}8 = 0{,}512$. Le choix $0{,}2^3$ serait la probabilité qu'aucune ne germe, et $1 - 0{,}8^3$ celle qu'au moins une ne germe pas."
+      }
+    ],
+    "applicationBio": "Croissance bactérienne, dilutions en série ($10^{-1}$, $10^{-2}$, $10^{-3}$), concentrations très petites, probabilités répétées $p^n$ et $(1-p)^n$ dans la loi binomiale.",
+    "lienChapitres": "c4 (Bernoulli, binomiale, géométrique, hypergéométrique) pour $p^k$ et $(1-p)^{n-k}$ ; c5 pour les très petits nombres et la loi de Poisson.",
+    "formulesCles": [
+      "$a^n = \\underbrace{a \\times a \\times \\cdots \\times a}_{n\\ \\text{facteurs}}$",
+      "$a^0 = 1 \\quad \\text{si} \\quad a \\ne 0$",
+      "$a^{-n} = \\dfrac{1}{a^n}$",
+      "$a^m \\times a^n = a^{m+n}$",
+      "$(a^m)^n = a^{m \\times n}$",
+      "$a \\times 10^n \\quad \\text{avec} \\quad 1 \\le a < 10$"
+    ]
+  },
+  {
+    "id": "pourcentages",
+    "titre": "Les pourcentages",
+    "categorie": "Nombres et calcul",
+    "definition": "Un pourcentage est une fraction dont le dénominateur est $100$ : $x\\ \\% = \\dfrac{x}{100}$. Dire « $35\\ \\%$ des graines ont germé » signifie que, sur $100$ graines, environ $35$ ont germé.",
+    "intuition": "Pense à un échantillon ramené à $100$ individus pour pouvoir comparer : $35\\ \\%$ de germination dans un lot et $40\\ \\%$ dans un autre se comparent immédiatement, même si les lots n'ont pas la même taille.",
+    "regles": [
+      "Passer d'un pourcentage à un décimal : on divise par $100$. Exemple : $75\\ \\% = 0{,}75$.",
+      "Passer d'un décimal ou d'une probabilité à un pourcentage : on multiplie par $100$. Exemple : $0{,}35 = 35\\ \\%$.",
+      "Calculer $x\\ \\%$ d'une quantité $Q$ : on calcule $Q \\times \\dfrac{x}{100}$. Exemple : $20\\ \\%$ de $60$ vaut $60 \\times 0{,}20 = 12$.",
+      "Trouver quel pourcentage représente une partie : $\\dfrac{\\text{partie}}{\\text{total}} \\times 100$.",
+      "Augmenter de $x\\ \\%$ revient à multiplier par $1 + \\dfrac{x}{100}$ ; diminuer de $x\\ \\%$ revient à multiplier par $1 - \\dfrac{x}{100}$.",
+      "Une probabilité est un nombre entre $0$ et $1$ ; en pourcentage, elle est entre $0\\ \\%$ et $100\\ \\%$. Un résultat comme $125\\ \\%$ pour une probabilité signale une erreur.",
+      "Attention : passer de $40\\ \\%$ à $50\\ \\%$ est une hausse de $10$ points de pourcentage, ce qui n'est pas la même chose qu'une hausse de $10\\ \\%$ (qui donnerait $44\\ \\%$)."
+    ],
+    "exemples": [
+      {
+        "titre": "D'une proportion au pourcentage",
+        "calcul": "$$\\dfrac{15}{60} = 0{,}25 = 25\\ \\%$$",
+        "explication": "$15$ graines germées sur $60$ : on divise $15$ par $60$, on obtient $0{,}25$, puis on multiplie par $100$ pour lire $25\\ \\%$."
+      },
+      {
+        "titre": "Calculer un pourcentage d'une quantité",
+        "calcul": "$$30\\ \\% \\text{ de } 200 = 200 \\times \\dfrac{30}{100} = 200 \\times 0{,}30 = 60$$",
+        "explication": "On transforme $30\\ \\%$ en $0{,}30$, puis on multiplie par la quantité totale $200$."
+      },
+      {
+        "titre": "Augmentation et diminution",
+        "calcul": "$$200 \\times 1{,}15 = 230 \\qquad \\text{et} \\qquad 80 \\times 0{,}75 = 60$$",
+        "explication": "Augmenter $200$ de $15\\ \\%$ : on multiplie par $1 + 0{,}15 = 1{,}15$, on obtient $230$. Diminuer $80$ de $25\\ \\%$ : on multiplie par $1 - 0{,}25 = 0{,}75$, on obtient $60$."
+      }
+    ],
+    "erreurs": [
+      "Oublier de diviser par $100$ : $30\\ \\%$ de $200$ n'est pas $200 \\times 30$.",
+      "Confondre probabilité et pourcentage : $0{,}35$ et $35\\ \\%$ disent la même chose, mais $35$ tout court n'est pas une probabilité.",
+      "Additionner des pourcentages qui n'ont pas le même total de référence : $20\\ \\%$ d'un petit lot plus $30\\ \\%$ d'un grand lot ne font pas $50\\ \\%$ de l'ensemble.",
+      "Croire qu'augmenter de $20\\ \\%$ puis diminuer de $20\\ \\%$ ramène au départ : $100 \\times 1{,}20 = 120$, puis $120 \\times 0{,}80 = 96$, pas $100$."
+    ],
+    "exercices": [
+      {
+        "question": "Que vaut $45\\ \\%$ en écriture décimale ?",
+        "choix": [
+          "$0{,}45$",
+          "$45$",
+          "$0{,}045$",
+          "$4{,}5$"
+        ],
+        "bonne": 0,
+        "explication": "On divise par $100$ : $\\dfrac{45}{100} = 0{,}45$."
+      },
+      {
+        "question": "Combien font $10\\ \\%$ de $350$ cellules ?",
+        "choix": [
+          "$3{,}5$",
+          "$0{,}35$",
+          "$350$",
+          "$35$"
+        ],
+        "bonne": 3,
+        "explication": "$350 \\times 0{,}10 = 35$ cellules."
+      },
+      {
+        "question": "Sur $80$ patients, $20$ sont guéris. Quel est le pourcentage de guérison ?",
+        "choix": [
+          "$80\\ \\%$",
+          "$25\\ \\%$",
+          "$40\\ \\%$",
+          "$20\\ \\%$"
+        ],
+        "bonne": 1,
+        "explication": "$\\dfrac{20}{80} = 0{,}25 = 25\\ \\%$."
+      }
+    ],
+    "applicationBio": "Taux de germination, prévalence d'une maladie, sensibilité et spécificité d'un test, fréquences relatives en statistique descriptive : tout se lit souvent en pourcentages.",
+    "lienChapitres": "c1 et c2 pour lire une probabilité en pourcentage ; c5 (statistique descriptive) pour les fréquences relatives.",
+    "formulesCles": [
+      "$x\\ \\% = \\dfrac{x}{100}$",
+      "$x\\ \\% \\text{ de } Q = Q \\times \\dfrac{x}{100}$",
+      "$\\text{pourcentage} = \\dfrac{\\text{partie}}{\\text{total}} \\times 100$",
+      "$\\text{augmenter de } x\\ \\% : \\text{ multiplier par } 1 + \\dfrac{x}{100}$"
+    ]
+  },
+  {
+    "id": "nombres-decimaux",
+    "titre": "Les nombres décimaux",
+    "categorie": "Nombres et calcul",
+    "definition": "Un nombre décimal s'écrit avec une virgule : la partie avant la virgule compte les unités entières, la partie après compte des fractions d'unité. Dans $3{,}47$, le $4$ vaut $4$ dixièmes et le $7$ vaut $7$ centièmes : $3{,}47 = 3 + \\dfrac{4}{10} + \\dfrac{7}{100}$.",
+    "intuition": "Une probabilité comme $0{,}35$ est un décimal entre $0$ et $1$ : imagine une jauge remplie à $35\\ \\%$. Une mesure biologique comme une masse de $2{,}6$ grammes se lit de la même façon : $2$ grammes entiers et $6$ dixièmes de gramme.",
+    "regles": [
+      "Chaque rang après la virgule vaut $10$ fois moins que le précédent : dixièmes, centièmes, millièmes.",
+      "Comparer deux décimaux : on compare d'abord la partie entière, puis les dixièmes, puis les centièmes. Ainsi $0{,}35 < 0{,}4$ car $3$ dixièmes est inférieur à $4$ dixièmes, même si $35$ semble plus grand que $4$.",
+      "Additionner et soustraire : on aligne les virgules, puis on calcule rang par rang.",
+      "Multiplier : on multiplie comme des entiers, puis on place la virgule avec autant de chiffres après la virgule que les deux facteurs réunis. Exemple : $0{,}4 \\times 0{,}3 = 0{,}12$.",
+      "Multiplier par $10$, $100$, $1\\,000$ décale la virgule vers la droite ; diviser par $10$, $100$ la décale vers la gauche.",
+      "Arrondir : on regarde le premier chiffre que l'on supprime. S'il vaut $5$ ou plus, on augmente le dernier chiffre gardé de $1$. Exemple : $0{,}356$ arrondi au centième donne $0{,}36$.",
+      "Une probabilité décimale est toujours entre $0$ et $1$ ; un décimal comme $1{,}25$ ne peut pas être une probabilité.",
+      "Le symbole $\\approx$ signifie « environ égal » : on l'utilise après un arrondi, par exemple $\\dfrac{1}{3} \\approx 0{,}333$."
+    ],
+    "exemples": [
+      {
+        "titre": "Additionner des décimaux",
+        "calcul": "$$3{,}47 + 2{,}60 = 6{,}07$$",
+        "explication": "On écrit $2{,}6$ sous la forme $2{,}60$ pour aligner les rangs : $7$ centièmes plus $0$ centième font $7$ centièmes, $4$ dixièmes plus $6$ dixièmes font $10$ dixièmes, soit $1$ unité de retenue, puis $3 + 2 + 1 = 6$."
+      },
+      {
+        "titre": "Multiplier des probabilités décimales",
+        "calcul": "$$0{,}4 \\times 0{,}3 = 0{,}12$$",
+        "explication": "$4 \\times 3 = 12$, et il y a un chiffre après la virgule dans chaque facteur, donc deux chiffres après la virgule dans le résultat : $0{,}12$. Remarque : le produit de deux probabilités est plus petit que chacune d'elles."
+      },
+      {
+        "titre": "Arrondir une probabilité",
+        "calcul": "$$\\dfrac{2}{3} \\approx 0{,}667 \\quad \\text{(au millième)} \\qquad \\text{et} \\qquad \\dfrac{2}{3} \\approx 0{,}67 \\quad \\text{(au centième)}$$",
+        "explication": "$2 \\div 3 = 0{,}6666\\ldots$ Le chiffre suivant le rang gardé est $6$, supérieur ou égal à $5$, donc on arrondit vers le haut."
+      }
+    ],
+    "erreurs": [
+      "Comparer $0{,}35$ et $0{,}4$ en regardant seulement $35$ et $4$ : c'est $0{,}4$ le plus grand.",
+      "Oublier la virgule dans un produit de probabilités : $0{,}4 \\times 0{,}3$ vaut $0{,}12$, pas $1{,}2$ ni $12$.",
+      "Arrondir trop tôt dans un calcul enchaîné : garde plusieurs chiffres pendant les calculs intermédiaires, arrondis seulement le résultat final.",
+      "Écrire une probabilité avec un point au lieu d'une virgule dans un devoir en français : on écrit $0{,}35$.",
+      "Confondre $0{,}05$ et $0{,}5$ : le premier vaut $5\\ \\%$, le second $50\\ \\%$."
+    ],
+    "exercices": [
+      {
+        "question": "Quel nombre est le plus grand ?",
+        "choix": [
+          "$0{,}39$",
+          "$0{,}35$",
+          "$0{,}099$",
+          "$0{,}4$"
+        ],
+        "bonne": 3,
+        "explication": "On compare les dixièmes : $0{,}4$ a $4$ dixièmes, les autres en ont $3$ ou $0$. Donc $0{,}4$ est le plus grand."
+      },
+      {
+        "question": "Calcule $0{,}2 \\times 0{,}5$.",
+        "choix": [
+          "$0{,}7$",
+          "$0{,}10$",
+          "$0{,}01$",
+          "$1{,}0$"
+        ],
+        "bonne": 1,
+        "explication": "$2 \\times 5 = 10$, avec deux chiffres après la virgule au total : $0{,}10$, c'est-à-dire $0{,}1$."
+      },
+      {
+        "question": "Arrondis $0{,}847$ au centième.",
+        "choix": [
+          "$0{,}84$",
+          "$0{,}847$",
+          "$0{,}85$",
+          "$0{,}8$"
+        ],
+        "bonne": 2,
+        "explication": "Le chiffre des millièmes est $7$, supérieur ou égal à $5$, donc le chiffre des centièmes passe de $4$ à $5$ : $0{,}85$."
+      }
+    ],
+    "applicationBio": "Probabilités décimales, mesures de masse, de longueur, de concentration, moyennes de mesures : les décimaux sont partout en biologie, et bien les comparer évite de grosses erreurs d'interprétation.",
+    "lienChapitres": "Tous les chapitres : c1 à c6 manipulent des probabilités décimales ; c5 pour les moyennes et écarts types de mesures.",
+    "formulesCles": [
+      "$3{,}47 = 3 + \\dfrac{4}{10} + \\dfrac{7}{100}$",
+      "$0 \\le P(A) \\le 1$",
+      "$\\dfrac{1}{3} \\approx 0{,}333$"
+    ]
+  },
+  {
+    "id": "priorites-calcul",
+    "titre": "Les priorités de calcul",
+    "categorie": "Nombres et calcul",
+    "definition": "Les priorités de calcul sont les règles qui disent dans quel ordre effectuer les opérations quand une expression en contient plusieurs. Sans elles, deux personnes pourraient trouver deux résultats différents pour le même calcul.",
+    "intuition": "C'est comme un protocole de laboratoire : l'ordre des étapes change le résultat. D'abord ce qui est entre parenthèses (l'échantillon déjà préparé), puis les puissances et racines, puis les multiplications et divisions, et seulement à la fin les additions et soustractions.",
+    "regles": [
+      "Ordre à retenir : $1)$ parenthèses, $2)$ puissances et racines carrées, $3)$ multiplications et divisions, $4)$ additions et soustractions.",
+      "À priorité égale, on calcule de gauche à droite : $20 \\div 5 \\times 2 = 4 \\times 2 = 8$, et non $20 \\div 10 = 2$.",
+      "Une barre de fraction joue le rôle de parenthèses : dans $\\dfrac{3+5}{2}$, on calcule d'abord $3+5=8$, puis $8 \\div 2 = 4$.",
+      "Le signe moins devant une parenthèse change tous les signes à l'intérieur : $-(a-b) = -a+b$.",
+      "Dans les formules de probabilités, les parenthèses sont essentielles : $(1-p)^2$ n'est pas $1-p^2$, et $\\dfrac{n!}{k!(n-k)!}$ exige de calculer tout le dénominateur avant de diviser.",
+      "Quand tu tapes un calcul à la calculatrice, ajoute des parenthèses dès qu'il y a un doute : elles ne coûtent rien et évitent les erreurs."
+    ],
+    "exemples": [
+      {
+        "titre": "Multiplication avant addition",
+        "calcul": "$$2 + 3 \\times 4 = 2 + 12 = 14 \\qquad \\text{mais} \\qquad (2 + 3) \\times 4 = 5 \\times 4 = 20$$",
+        "explication": "Sans parenthèses, la multiplication passe avant l'addition. Avec des parenthèses, on calcule d'abord $2+3$. Les deux résultats sont différents : les parenthèses comptent."
+      },
+      {
+        "titre": "Puissance avant soustraction",
+        "calcul": "$$10 - 2^2 = 10 - 4 = 6 \\qquad \\text{mais} \\qquad (10 - 2)^2 = 8^2 = 64$$",
+        "explication": "Sans parenthèses, on calcule d'abord $2^2 = 4$. Avec parenthèses, la soustraction passe en premier et le résultat change complètement."
+      },
+      {
+        "titre": "Une formule de variance, pas à pas",
+        "calcul": "$$\\text{Si } E(X^2) = 5 \\text{ et } E(X) = 2, \\text{ alors } \\operatorname{Var}(X) = 5 - 2^2 = 5 - 4 = 1$$",
+        "explication": "Dans $\\operatorname{Var}(X) = E(X^2) - (E(X))^2$, le carré porte sur $E(X)$ seulement : on calcule $2^2 = 4$ avant de soustraire."
+      }
+    ],
+    "erreurs": [
+      "Calculer de gauche à droite sans tenir compte des priorités : $2 + 3 \\times 4$ ne vaut pas $20$.",
+      "Oublier les parenthèses dans $(1-p)^n$ et calculer $1 - p^n$ : ce sont deux quantités différentes, par exemple avec $p = 0{,}5$ et $n = 2$, $(1-0{,}5)^2 = 0{,}25$ alors que $1 - 0{,}5^2 = 0{,}75$.",
+      "À la calculatrice, taper une fraction sans parenthèses autour du dénominateur : le résultat devient faux sans qu'on s'en aperçoive.",
+      "Croire que la multiplication passe toujours avant la division : elles ont la même priorité, on va de gauche à droite."
+    ],
+    "exercices": [
+      {
+        "question": "Calcule $5 + 2 \\times 3$.",
+        "choix": [
+          "$30$",
+          "$10$",
+          "$11$",
+          "$21$"
+        ],
+        "bonne": 2,
+        "explication": "La multiplication d'abord : $2 \\times 3 = 6$, puis $5 + 6 = 11$."
+      },
+      {
+        "question": "Calcule $(5 + 2) \\times 3$.",
+        "choix": [
+          "$10$",
+          "$15$",
+          "$21$",
+          "$11$"
+        ],
+        "bonne": 2,
+        "explication": "Les parenthèses d'abord : $5 + 2 = 7$, puis $7 \\times 3 = 21$."
+      },
+      {
+        "question": "Avec $p = 0{,}2$, que vaut $(1-p)^2$ ?",
+        "choix": [
+          "$1 - 0{,}04 = 0{,}96$",
+          "$0{,}8^2 = 0{,}64$",
+          "$0{,}2^2 = 0{,}04$",
+          "$1{,}44$"
+        ],
+        "bonne": 1,
+        "explication": "On calcule d'abord $1 - 0{,}2 = 0{,}8$, puis le carré : $0{,}8^2 = 0{,}64$. C'est la probabilité de deux échecs de suite si $p$ est la probabilité de succès."
+      }
+    ],
+    "applicationBio": "Toutes les formules du cours : loi binomiale, variance, écart type, formule de Bayes. Une parenthèse oubliée change le résultat biologique que l'on conclut.",
+    "lienChapitres": "Tous les chapitres c1 à c6 ; particulièrement c3 (variance) et c4 (loi binomiale).",
+    "formulesCles": [
+      "$\\text{parenthèses} \\;\\to\\; \\text{puissances et racines} \\;\\to\\; \\times \\text{ et } \\div \\;\\to\\; + \\text{ et } -$",
+      "$\\dfrac{a+b}{c} : \\text{calculer } a+b \\text{ avant de diviser par } c$"
+    ]
+  },
+  {
+    "id": "racines-carrees",
+    "titre": "Les racines carrées",
+    "categorie": "Nombres et calcul",
+    "definition": "La racine carrée d'un nombre positif $a$, notée $\\sqrt{a}$, est le nombre positif dont le carré vaut $a$. Par exemple $\\sqrt{49} = 7$ car $7^2 = 49$. La racine carrée « défait » le carré.",
+    "intuition": "En statistique, la variance est en unités au carré (par exemple des grammes au carré), ce qui ne se lit pas bien. L'écart type est la racine carrée de la variance : il revient dans l'unité d'origine, par exemple en grammes, et dit de combien les mesures s'écartent typiquement de la moyenne.",
+    "regles": [
+      "$\\sqrt{a}$ n'existe, dans les nombres réels, que si $a \\ge 0$. On ne prend jamais la racine carrée d'un nombre négatif dans ce cours.",
+      "$(\\sqrt{a})^2 = a$ et $\\sqrt{a^2} = |a|$ ; si $a \\ge 0$, $\\sqrt{a^2} = a$.",
+      "$\\sqrt{a \\times b} = \\sqrt{a} \\times \\sqrt{b}$ pour $a, b \\ge 0$. Exemple : $\\sqrt{18} = \\sqrt{9 \\times 2} = 3\\sqrt{2}$.",
+      "$\\sqrt{\\dfrac{a}{b}} = \\dfrac{\\sqrt{a}}{\\sqrt{b}}$ pour $a \\ge 0$ et $b > 0$.",
+      "Attention, la racine ne se distribue pas sur une somme : $\\sqrt{a+b} \\ne \\sqrt{a} + \\sqrt{b}$ en général. Par exemple $\\sqrt{9+16} = \\sqrt{25} = 5$, alors que $\\sqrt{9} + \\sqrt{16} = 3 + 4 = 7$.",
+      "Racines à connaître : $\\sqrt{1} = 1$, $\\sqrt{4} = 2$, $\\sqrt{9} = 3$, $\\sqrt{16} = 4$, $\\sqrt{25} = 5$, $\\sqrt{0{,}25} = 0{,}5$, et $\\sqrt{2} \\approx 1{,}414$.",
+      "Écart type : $\\sigma = \\sqrt{\\operatorname{Var}(X)}$. La variance est toujours positive ou nulle, donc sa racine existe."
+    ],
+    "exemples": [
+      {
+        "titre": "Racine d'un carré parfait",
+        "calcul": "$$\\sqrt{49} = 7 \\quad \\text{car} \\quad 7^2 = 49$$",
+        "explication": "On cherche le nombre positif qui, multiplié par lui-même, donne $49$ : c'est $7$."
+      },
+      {
+        "titre": "Simplifier une racine",
+        "calcul": "$$\\sqrt{18} = \\sqrt{9 \\times 2} = \\sqrt{9} \\times \\sqrt{2} = 3\\sqrt{2} \\approx 4{,}24$$",
+        "explication": "On fait sortir le carré parfait $9$ de la racine. À la calculatrice, $\\sqrt{18} \\approx 4{,}24$, et $3 \\times 1{,}414 \\approx 4{,}24$ : les deux écritures concordent."
+      },
+      {
+        "titre": "De la variance à l'écart type",
+        "calcul": "$$\\operatorname{Var}(X) = 0{,}25 \\quad \\Longrightarrow \\quad \\sigma = \\sqrt{0{,}25} = 0{,}5$$",
+        "explication": "Si la variance d'une mesure vaut $0{,}25$ (en grammes au carré), l'écart type vaut $0{,}5$ gramme : les mesures s'écartent typiquement d'environ un demi-gramme de la moyenne."
+      }
+    ],
+    "erreurs": [
+      "Écrire $\\sqrt{9+16} = 3 + 4$ : la racine d'une somme n'est pas la somme des racines.",
+      "Donner un résultat négatif : $\\sqrt{49} = 7$, jamais $-7$, même si $(-7)^2 = 49$ aussi. La racine carrée est par définition positive ou nulle.",
+      "Oublier la racine dans l'écart type et donner la variance à la place : vérifie toujours l'unité, l'écart type a la même unité que les données.",
+      "Croire que $\\sqrt{0{,}25} = 0{,}05$ : en réalité $0{,}5^2 = 0{,}25$, donc $\\sqrt{0{,}25} = 0{,}5$."
+    ],
+    "exercices": [
+      {
+        "question": "Que vaut $\\sqrt{36}$ ?",
+        "choix": [
+          "$3$",
+          "$12$",
+          "$6$",
+          "$18$"
+        ],
+        "bonne": 2,
+        "explication": "$6^2 = 36$, donc $\\sqrt{36} = 6$."
+      },
+      {
+        "question": "Que vaut $\\sqrt{9 + 16}$ ?",
+        "choix": [
+          "$25$",
+          "$7$",
+          "$\\sqrt{9} + \\sqrt{16}$ sans simplification",
+          "$5$"
+        ],
+        "bonne": 3,
+        "explication": "On additionne d'abord : $9 + 16 = 25$, puis $\\sqrt{25} = 5$."
+      },
+      {
+        "question": "Une variance vaut $4$. Quel est l'écart type ?",
+        "choix": [
+          "$4$",
+          "$2$",
+          "$0{,}5$",
+          "$16$"
+        ],
+        "bonne": 1,
+        "explication": "$\\sigma = \\sqrt{4} = 2$, dans l'unité des données."
+      }
+    ],
+    "applicationBio": "Écart type d'une série de mesures (masses, tailles, concentrations), écart type d'une variable aléatoire : la racine carrée ramène la dispersion dans l'unité biologique d'origine.",
+    "lienChapitres": "c3 (moments, variance, écart type) et c5 (statistique descriptive).",
+    "formulesCles": [
+      "$\\sqrt{a} \\text{ est le nombre positif tel que } (\\sqrt{a})^2 = a$",
+      "$\\sqrt{a \\times b} = \\sqrt{a} \\times \\sqrt{b}$",
+      "$\\sigma = \\sqrt{\\operatorname{Var}(X)}$"
+    ]
+  },
+  {
+    "id": "equations-simples",
+    "titre": "Les équations simples",
+    "categorie": "Algèbre",
+    "definition": "Une équation est une égalité contenant une inconnue, souvent notée $x$. Résoudre l'équation, c'est trouver la ou les valeurs de $x$ qui rendent l'égalité vraie. On peut faire la même opération des deux côtés du signe $=$ sans changer les solutions : c'est comme une balance en équilibre, on ajoute ou retire la même masse des deux côtés.",
+    "intuition": "En biologie, on cherche souvent une quantité inconnue : quelle concentration initiale donne telle concentration finale après dilution, ou pour quelle valeur du paramètre une probabilité vaut $0{,}5$ ? L'équation est l'outil qui permet de retrouver l'inconnue.",
+    "regles": [
+      "But : isoler $x$ d'un côté, les nombres de l'autre, en « défaisant » les opérations dans l'ordre inverse des priorités.",
+      "Si $x + a = b$, alors $x = b - a$ : on soustrait $a$ des deux côtés.",
+      "Si $a \\times x = b$ avec $a \\ne 0$, alors $x = \\dfrac{b}{a}$ : on divise des deux côtés par $a$.",
+      "Si $\\dfrac{x}{a} = b$, alors $x = a \\times b$ : on multiplie des deux côtés par $a$.",
+      "Quand on passe un terme de l'autre côté du signe $=$, son signe change ; quand on passe un facteur, il devient un diviseur, et inversement.",
+      "Toujours vérifier en remplaçant $x$ par la valeur trouvée dans l'équation de départ.",
+      "Dans un problème de probabilités, la solution doit rester cohérente : une probabilité trouvée doit être entre $0$ et $1$, un effectif doit être positif."
+    ],
+    "exemples": [
+      {
+        "titre": "Équation en deux étapes",
+        "calcul": "$$3x + 5 = 20 \\;\\Longrightarrow\\; 3x = 20 - 5 = 15 \\;\\Longrightarrow\\; x = \\dfrac{15}{3} = 5$$",
+        "explication": "On retire d'abord le $+5$ en soustrayant $5$ des deux côtés, puis on divise par $3$. Vérification : $3 \\times 5 + 5 = 20$, c'est correct."
+      },
+      {
+        "titre": "Inconnue dans une fraction",
+        "calcul": "$$\\dfrac{x}{4} = 3 \\;\\Longrightarrow\\; x = 4 \\times 3 = 12$$",
+        "explication": "Diviser par $4$ se défait en multipliant par $4$ des deux côtés. Vérification : $\\dfrac{12}{4} = 3$."
+      },
+      {
+        "titre": "Parenthèses à défaire",
+        "calcul": "$$2(x - 1) = 10 \\;\\Longrightarrow\\; x - 1 = \\dfrac{10}{2} = 5 \\;\\Longrightarrow\\; x = 6$$",
+        "explication": "On divise d'abord des deux côtés par $2$, puis on ajoute $1$. Vérification : $2 \\times (6 - 1) = 2 \\times 5 = 10$."
+      }
+    ],
+    "erreurs": [
+      "Changer le signe d'un terme sans le passer de l'autre côté, ou passer un terme sans changer son signe.",
+      "Diviser seulement un côté de l'équation : toute opération doit être faite des deux côtés.",
+      "Confondre $3x$ (qui signifie $3 \\times x$) avec $3 + x$ : pour isoler $x$ dans $3x = 15$, on divise par $3$, on ne soustrait pas $3$.",
+      "Ne pas vérifier : une vérification de quelques secondes évite de rendre une valeur impossible, comme une probabilité négative."
+    ],
+    "exercices": [
+      {
+        "question": "Résous $x + 7 = 12$.",
+        "choix": [
+          "$x = 7$",
+          "$x = 19$",
+          "$x = 5$",
+          "$x = 12$"
+        ],
+        "bonne": 2,
+        "explication": "On soustrait $7$ des deux côtés : $x = 12 - 7 = 5$."
+      },
+      {
+        "question": "Résous $4x = 28$.",
+        "choix": [
+          "$x = 24$",
+          "$x = 32$",
+          "$x = 7$",
+          "$x = 4$"
+        ],
+        "bonne": 2,
+        "explication": "On divise des deux côtés par $4$ : $x = \\dfrac{28}{4} = 7$."
+      },
+      {
+        "question": "Une probabilité $p$ vérifie $1 - p = 0{,}3$. Que vaut $p$ ?",
+        "choix": [
+          "$p = 1{,}3$",
+          "$p = -0{,}7$",
+          "$p = 0{,}3$",
+          "$p = 0{,}7$"
+        ],
+        "bonne": 3,
+        "explication": "$p = 1 - 0{,}3 = 0{,}7$. C'est le passage classique entre probabilité d'un événement et probabilité de son contraire."
+      }
+    ],
+    "applicationBio": "Retrouver une concentration après dilution, un effectif inconnu dans un tableau, un paramètre $p$ à partir de $1-p$, ou la valeur qui rend une espérance égale à une cible.",
+    "lienChapitres": "c2 (retrouver une probabilité par le contraire ou par Bayes), c3 et c4 (retrouver un paramètre à partir de l'espérance).",
+    "formulesCles": [
+      "$x + a = b \\;\\Longrightarrow\\; x = b - a$",
+      "$a x = b \\;\\Longrightarrow\\; x = \\dfrac{b}{a} \\quad \\text{si} \\quad a \\ne 0$",
+      "$\\dfrac{x}{a} = b \\;\\Longrightarrow\\; x = a b$"
+    ]
+  },
+  {
+    "id": "inegalites",
+    "titre": "Les inégalités",
+    "categorie": "Algèbre",
+    "definition": "Une inégalité compare deux quantités qui ne sont pas forcément égales. Les symboles sont : $<$ « strictement inférieur à », $\\le$ « inférieur ou égal à », $>$ « strictement supérieur à », $\\ge$ « supérieur ou égal à ». Résoudre une inégalité, c'est trouver toutes les valeurs de l'inconnue qui rendent la comparaison vraie : la réponse est souvent un intervalle, pas une seule valeur.",
+    "intuition": "Pense à une norme biologique : une concentration doit rester inférieure ou égale à un seuil, une probabilité est toujours entre $0$ et $1$. En probabilités, « au plus $2$ succès » s'écrit $X \\le 2$ et « au moins $1$ succès » s'écrit $X \\ge 1$ : bien traduire ces mots en symboles est la moitié du travail.",
+    "regles": [
+      "On peut ajouter ou soustraire le même nombre des deux côtés sans changer le sens de l'inégalité.",
+      "On peut multiplier ou diviser des deux côtés par un nombre strictement positif sans changer le sens.",
+      "Piège principal : multiplier ou diviser par un nombre strictement négatif renverse le sens de l'inégalité. Exemple : $-2x < 6$ donne $x > -3$.",
+      "« Au plus $k$ » signifie $\\le k$ ; « au moins $k$ » signifie $\\ge k$ ; « strictement plus de $k$ » signifie $> k$ ; « moins de $k$ » signifie $< k$.",
+      "Pour une variable qui compte des succès, $X \\ge 1$ est le contraire de $X = 0$, et $P(X \\ge 1) = 1 - P(X = 0)$ : c'est le réflexe « au moins un » du cours.",
+      "Une probabilité vérifie toujours $0 \\le P(A) \\le 1$ ; si ton calcul sort de cet intervalle, il y a une erreur quelque part.",
+      "Lire un intervalle : $8 < x < 12$ signifie que $x$ est strictement entre $8$ et $12$."
+    ],
+    "exemples": [
+      {
+        "titre": "Inégalité simple",
+        "calcul": "$$x + 3 \\ge 7 \\;\\Longrightarrow\\; x \\ge 7 - 3 = 4$$",
+        "explication": "On soustrait $3$ des deux côtés, le sens ne change pas. Toutes les valeurs à partir de $4$ conviennent : $4$, $5$, $4{,}5$, etc."
+      },
+      {
+        "titre": "Le piège du nombre négatif",
+        "calcul": "$$-2x < 6 \\;\\Longrightarrow\\; x > \\dfrac{6}{-2} = -3$$",
+        "explication": "On divise des deux côtés par $-2$, qui est négatif : le sens de l'inégalité se renverse, $<$ devient $>$. Vérification avec $x = 0$ : $-2 \\times 0 = 0 < 6$, c'est vrai, et $0 > -3$ aussi."
+      },
+      {
+        "titre": "Traduire « au moins un » en probabilités",
+        "calcul": "$$P(X \\ge 1) = 1 - P(X = 0)$$",
+        "explication": "« Au moins un succès » est le contraire de « aucun succès ». Au lieu d'additionner $P(X=1) + P(X=2) + \\cdots$, on calcule un seul terme, $P(X=0)$, et on le retire de $1$."
+      }
+    ],
+    "erreurs": [
+      "Oublier de renverser le sens quand on multiplie ou divise par un nombre négatif.",
+      "Confondre « au plus » ($\\le$) et « moins de » ($<$) : « au plus $2$ » inclut $2$, « moins de $2$ » l'exclut.",
+      "Traduire « au moins $1$ » par $X > 1$ : « au moins $1$ » inclut $1$, donc $X \\ge 1$.",
+      "Donner une seule valeur comme solution alors que l'inégalité admet tout un intervalle de valeurs."
+    ],
+    "exercices": [
+      {
+        "question": "Résous $x - 2 < 5$.",
+        "choix": [
+          "$x < -7$",
+          "$x < 7$",
+          "$x > 7$",
+          "$x < 3$"
+        ],
+        "bonne": 1,
+        "explication": "On ajoute $2$ des deux côtés : $x < 5 + 2 = 7$."
+      },
+      {
+        "question": "Résous $-3x \\le 12$.",
+        "choix": [
+          "$x \\ge -4$",
+          "$x \\le 4$",
+          "$x \\ge 4$",
+          "$x \\le -4$"
+        ],
+        "bonne": 0,
+        "explication": "On divise par $-3$, négatif, donc le sens se renverse : $x \\ge \\dfrac{12}{-3} = -4$."
+      },
+      {
+        "question": "« Au plus $3$ graines malades » se traduit par :",
+        "choix": [
+          "$X < 3$",
+          "$X = 3$",
+          "$X \\le 3$",
+          "$X \\ge 3$"
+        ],
+        "bonne": 2,
+        "explication": "« Au plus $3$ » veut dire $3$ ou moins : $X \\le 3$, la valeur $3$ est incluse."
+      }
+    ],
+    "applicationBio": "Seuils de concentration, normes de qualité, « au moins une graine germée », « au plus deux malades » : les inégalités traduisent les questions biologiques en langage mathématique.",
+    "lienChapitres": "c3 (fonction de répartition $F(t) = P(X \\le t)$), c4 et c5 (« au moins un » pour les lois binomiale et de Poisson).",
+    "formulesCles": [
+      "$< \\text{ strictement inférieur}, \\quad \\le \\text{ inférieur ou égal}$",
+      "$\\text{diviser par un négatif renverse le sens}$",
+      "$P(X \\ge 1) = 1 - P(X = 0)$",
+      "$0 \\le P(A) \\le 1$"
+    ]
+  },
+  {
+    "id": "valeur-absolue",
+    "titre": "La valeur absolue",
+    "categorie": "Algèbre",
+    "definition": "La valeur absolue d'un nombre, notée $|x|$, est sa distance à zéro, donc toujours positive ou nulle. Si $x \\ge 0$, alors $|x| = x$ ; si $x < 0$, alors $|x| = -x$. Par exemple $|5| = 5$ et $|-5| = 5$.",
+    "intuition": "Imagine l'écart entre une mesure et une valeur cible : que la mesure soit au-dessus ou en dessous, ce qui compte souvent est la taille de l'écart, pas son signe. $|x - 10|$ mesure la distance entre $x$ et $10$, dans un sens ou dans l'autre.",
+    "regles": [
+      "$|x| \\ge 0$ toujours, et $|x| = 0$ seulement si $x = 0$.",
+      "$|a - b|$ est la distance entre $a$ et $b$ sur la droite des nombres ; $|a-b| = |b-a|$.",
+      "$|x| < r$ (avec $r > 0$) signifie $-r < x < r$ : $x$ est proche de $0$ à moins de $r$.",
+      "$|x - c| < r$ signifie $c - r < x < c + r$ : $x$ est à distance inférieure à $r$ de la cible $c$.",
+      "$|x \\times y| = |x| \\times |y|$ et $\\left|\\dfrac{x}{y}\\right| = \\dfrac{|x|}{|y|}$ si $y \\ne 0$.",
+      "En statistique, l'écart moyen absolu utilise des valeurs absolues, alors que la variance utilise des carrés : les deux empêchent les écarts positifs et négatifs de s'annuler."
+    ],
+    "exemples": [
+      {
+        "titre": "Distance entre deux valeurs",
+        "calcul": "$$|3 - 5| = |-2| = 2 \\qquad \\text{et} \\qquad |5 - 3| = |2| = 2$$",
+        "explication": "L'écart entre $3$ et $5$ vaut $2$, quel que soit l'ordre de la soustraction : la valeur absolue enlève le signe."
+      },
+      {
+        "titre": "Mesure proche d'une cible",
+        "calcul": "$$|x - 10| < 2 \\;\\Longrightarrow\\; 10 - 2 < x < 10 + 2 \\;\\Longrightarrow\\; 8 < x < 12$$",
+        "explication": "Dire que la distance entre la mesure $x$ et la cible $10$ est inférieure à $2$ revient à dire que $x$ est entre $8$ et $12$."
+      },
+      {
+        "titre": "Écarts à la moyenne",
+        "calcul": "$$\\text{Valeurs } 2, 4, 6 \\text{ ; moyenne } 4 \\text{ ; écarts absolus : } |2-4| = 2, \\ |4-4| = 0, \\ |6-4| = 2$$",
+        "explication": "Sans valeur absolue, les écarts $-2$, $0$, $+2$ s'annulent en s'additionnant. Avec la valeur absolue, on voit la dispersion réelle : en moyenne $\\dfrac{2+0+2}{3} \\approx 1{,}33$."
+      }
+    ],
+    "erreurs": [
+      "Écrire $|-5| = -5$ : une valeur absolue n'est jamais négative.",
+      "Retirer les barres sans réfléchir quand l'intérieur peut être négatif : $|x-10|$ ne vaut $x-10$ que si $x \\ge 10$.",
+      "Confondre $|x| < 2$ avec seulement $x < 2$ : il faut aussi $x > -2$.",
+      "Additionner les écarts signés pour mesurer une dispersion : ils s'annulent toujours, c'est pour cela qu'on prend des valeurs absolues ou des carrés."
+    ],
+    "exercices": [
+      {
+        "question": "Que vaut $|-7|$ ?",
+        "choix": [
+          "$\\dfrac{1}{7}$",
+          "$0$",
+          "$-7$",
+          "$7$"
+        ],
+        "bonne": 3,
+        "explication": "La distance de $-7$ à zéro vaut $7$."
+      },
+      {
+        "question": "Que vaut $|4 - 9|$ ?",
+        "choix": [
+          "$0$",
+          "$5$",
+          "$-5$",
+          "$13$"
+        ],
+        "bonne": 1,
+        "explication": "$4 - 9 = -5$, et $|-5| = 5$."
+      },
+      {
+        "question": "Une température $T$ doit vérifier $|T - 37| \\le 1$. Quelles températures conviennent ?",
+        "choix": [
+          "$T \\ge 36$ seulement",
+          "$36 \\le T \\le 38$",
+          "$T = 37$ seulement",
+          "$T \\le 38$ seulement"
+        ],
+        "bonne": 1,
+        "explication": "Être à distance au plus $1$ de $37$ signifie être entre $37 - 1 = 36$ et $37 + 1 = 38$."
+      }
+    ],
+    "applicationBio": "Tolérances de mesure, écarts à une valeur de référence (température, pH, concentration cible), écart absolu moyen en statistique descriptive.",
+    "lienChapitres": "c5 (statistique descriptive, dispersion) et c3 (écarts à l'espérance, en lien avec la variance).",
+    "formulesCles": [
+      "$|x| = x \\text{ si } x \\ge 0, \\quad |x| = -x \\text{ si } x < 0$",
+      "$|a-b| : \\text{distance entre } a \\text{ et } b$",
+      "$|x-c| < r \\;\\Longrightarrow\\; c-r < x < c+r$"
+    ]
+  },
+  {
+    "id": "factorielles",
+    "titre": "Les factorielles",
+    "categorie": "Dénombrement",
+    "definition": "La factorielle d'un entier $n$, notée $n!$, est le produit de tous les entiers de $1$ à $n$ : $n! = 1 \\times 2 \\times \\cdots \\times n$. Par convention, $0! = 1$.",
+    "intuition": "Imagine que tu ranges des tubes sur un portoir : pour la première place tu as beaucoup de choix, puis un de moins à chaque place. La factorielle compte exactement ce type de rangements, et elle apparaît dans les arrangements, les combinaisons et la loi de Poisson.",
+    "regles": [
+      "$1! = 1$, $2! = 2$, $3! = 6$, $4! = 24$, $5! = 120$ : la factorielle grandit très vite.",
+      "$0! = 1$ par convention : c'est ce qui rend les formules de combinaisons correctes quand on choisit $0$ objet ou tous les objets.",
+      "Relation de passage : $(n+1)! = (n+1) \\times n!$. Exemple : $6! = 6 \\times 5! = 6 \\times 120 = 720$.",
+      "Simplifier un quotient de factorielles : $\\dfrac{6!}{4!} = 6 \\times 5 = 30$, car $4!$ se simplifie avec le début de $6!$. On ne calcule jamais $6!$ et $4!$ séparément si on peut simplifier.",
+      "$n!$ compte le nombre de façons de ranger $n$ objets distincts en ligne (les permutations).",
+      "Dans la loi de Poisson, $P(X = k) = e^{-\\lambda} \\dfrac{\\lambda^k}{k!}$ : la factorielle au dénominateur évite de compter plusieurs fois les mêmes arrivées."
+    ],
+    "exemples": [
+      {
+        "titre": "Calculer une factorielle",
+        "calcul": "$$5! = 5 \\times 4 \\times 3 \\times 2 \\times 1 = 120$$",
+        "explication": "On multiplie tous les entiers de $5$ jusqu'à $1$. Il y a donc $120$ façons de ranger $5$ étudiants distincts en ligne."
+      },
+      {
+        "titre": "Simplifier avant de calculer",
+        "calcul": "$$\\dfrac{6!}{4!} = \\dfrac{6 \\times 5 \\times 4!}{4!} = 6 \\times 5 = 30$$",
+        "explication": "On écrit $6! = 6 \\times 5 \\times 4!$, puis $4!$ se simplifie. C'est beaucoup plus rapide et plus sûr que de calculer $720 \\div 24$."
+      },
+      {
+        "titre": "Le cas $0!$",
+        "calcul": "$$\\binom{6}{0} = \\dfrac{6!}{0! \\times 6!} = \\dfrac{6!}{1 \\times 6!} = 1$$",
+        "explication": "Choisir $0$ objet parmi $6$ ne peut se faire que d'une seule façon : ne rien choisir. La convention $0! = 1$ donne exactement ce résultat."
+      }
+    ],
+    "erreurs": [
+      "Croire que $0! = 0$ : par convention $0! = 1$, et les formules en ont besoin.",
+      "Confondre $n!$ avec $n \\times 2$ ou avec une puissance : $4! = 24$, alors que $4^2 = 16$.",
+      "Calculer de grandes factorielles en entier au lieu de simplifier le quotient d'abord : les nombres deviennent vite énormes et la calculatrice sature.",
+      "Oublier que $n!$ n'est défini ici que pour les entiers $n \\ge 0$."
+    ],
+    "exercices": [
+      {
+        "question": "Que vaut $4!$ ?",
+        "choix": [
+          "$8$",
+          "$12$",
+          "$16$",
+          "$24$"
+        ],
+        "bonne": 3,
+        "explication": "$4! = 4 \\times 3 \\times 2 \\times 1 = 24$."
+      },
+      {
+        "question": "Que vaut $\\dfrac{7!}{5!}$ ?",
+        "choix": [
+          "$42$",
+          "$35$",
+          "$\\dfrac{7}{5}$",
+          "$7$"
+        ],
+        "bonne": 0,
+        "explication": "$\\dfrac{7!}{5!} = 7 \\times 6 = 42$, après simplification par $5!$."
+      },
+      {
+        "question": "Combien de façons de ranger $3$ tubes distincts en ligne ?",
+        "choix": [
+          "$27$",
+          "$3$",
+          "$9$",
+          "$6$"
+        ],
+        "bonne": 3,
+        "explication": "$3! = 3 \\times 2 \\times 1 = 6$ rangements."
+      }
+    ],
+    "applicationBio": "Rangements d'échantillons, ordres de passage, et surtout ingrédient de base des arrangements, des combinaisons et de la loi de Poisson.",
+    "lienChapitres": "c1 (combinatoire) et c5 (loi de Poisson, avec $k!$ au dénominateur).",
+    "formulesCles": [
+      "$n! = 1 \\times 2 \\times \\cdots \\times n$",
+      "$0! = 1$",
+      "$(n+1)! = (n+1) \\times n!$"
+    ]
+  },
+  {
+    "id": "arrangements",
+    "titre": "Les arrangements",
+    "categorie": "Dénombrement",
+    "definition": "Un arrangement compte les choix ordonnés de $k$ objets distincts parmi $n$, sans répétition : l'ordre compte. Le nombre d'arrangements de $k$ parmi $n$ est $A_n^k = \\dfrac{n!}{(n-k)!} = n \\times (n-1) \\times \\cdots \\times (n-k+1)$, un produit de $k$ facteurs décroissants.",
+    "intuition": "Pense à élire un responsable et un adjoint parmi les étudiants : choisir « A responsable, B adjoint » n'est pas la même chose que « B responsable, A adjoint ». Quand les rôles ou l'ordre changent le résultat, c'est un arrangement.",
+    "regles": [
+      "Question test : si j'échange deux objets choisis, est-ce que le résultat change ? Si oui, c'est un arrangement (ordre important).",
+      "$A_n^k = n \\times (n-1) \\times \\cdots \\times (n-k+1)$ : on s'arrête après $k$ facteurs.",
+      "$A_n^n = n!$ : choisir les $n$ objets dans un ordre, c'est les ranger tous, donc une permutation.",
+      "$A_n^1 = n$ : choisir un seul objet parmi $n$, l'ordre ne joue pas encore.",
+      "Les arrangements correspondent aux tirages successifs sans remise quand l'ordre des tirages compte.",
+      "Il faut $0 \\le k \\le n$ : on ne peut pas choisir plus d'objets distincts qu'il n'y en a."
+    ],
+    "exemples": [
+      {
+        "titre": "Responsable et adjoint",
+        "calcul": "$$A_5^2 = 5 \\times 4 = 20$$",
+        "explication": "Parmi $5$ étudiants, $5$ choix pour le responsable, puis $4$ choix restants pour l'adjoint : $20$ couples ordonnés. Échanger les deux personnes donne un autre couple, donc l'ordre compte."
+      },
+      {
+        "titre": "Podium parmi dix",
+        "calcul": "$$A_{10}^3 = 10 \\times 9 \\times 8 = 720$$",
+        "explication": "Premier, deuxième, troisième : $10$ choix, puis $9$, puis $8$. Le produit a $3$ facteurs car on choisit $3$ places ordonnées."
+      },
+      {
+        "titre": "Arrangement ou pas ?",
+        "calcul": "$$\\text{Binôme sans rôles parmi } 5 : \\text{ pas un arrangement, car } \\{A, B\\} = \\{B, A\\}$$",
+        "explication": "Si les deux personnes ont le même rôle, échanger ne change rien : il faudra utiliser les combinaisons, qui donnent $\\binom{5}{2} = 10$, la moitié de $20$."
+      }
+    ],
+    "erreurs": [
+      "Utiliser les arrangements quand l'ordre ne compte pas : on compte alors chaque groupe plusieurs fois.",
+      "Oublier de s'arrêter après $k$ facteurs et calculer $n!$ à la place.",
+      "Confondre $A_n^k$ et $n^k$ : $n^k$ correspond aux tirages avec remise (répétitions permises), $A_n^k$ aux tirages sans remise.",
+      "Inverser $n$ et $k$ : on choisit $k$ objets parmi $n$, donc $n$ est le total de départ, le plus grand des deux."
+    ],
+    "exercices": [
+      {
+        "question": "Que vaut $A_4^2$ ?",
+        "choix": [
+          "$12$",
+          "$16$",
+          "$8$",
+          "$24$"
+        ],
+        "bonne": 0,
+        "explication": "$A_4^2 = 4 \\times 3 = 12$."
+      },
+      {
+        "question": "On choisit un président et un secrétaire distincts parmi $6$ personnes. Combien de choix ?",
+        "choix": [
+          "$12$",
+          "$30$",
+          "$36$",
+          "$15$"
+        ],
+        "bonne": 1,
+        "explication": "L'ordre compte car les rôles diffèrent : $A_6^2 = 6 \\times 5 = 30$."
+      },
+      {
+        "question": "Que vaut $A_5^5$ ?",
+        "choix": [
+          "$120$",
+          "$5$",
+          "$25$",
+          "$3125$"
+        ],
+        "bonne": 0,
+        "explication": "$A_5^5 = 5! = 120$ : ranger les $5$ objets, c'est une permutation. Le choix $3125 = 5^5$ serait avec répétitions."
+      }
+    ],
+    "applicationBio": "Ordres de passage au laboratoire, attributions de rôles distincts, tirages successifs sans remise où l'ordre des résultats compte.",
+    "lienChapitres": "c1 (combinatoire) ; utile aussi en c2 pour les tirages successifs sans remise.",
+    "formulesCles": [
+      "$A_n^k = \\dfrac{n!}{(n-k)!}$",
+      "$A_n^k = n \\times (n-1) \\times \\cdots \\times (n-k+1)$",
+      "$A_n^n = n!$"
+    ]
+  },
+  {
+    "id": "combinaisons",
+    "titre": "Les combinaisons",
+    "categorie": "Dénombrement",
+    "definition": "Une combinaison compte les choix de $k$ objets distincts parmi $n$ quand l'ordre ne compte pas : on forme un groupe. Le nombre de combinaisons, noté $\\binom{n}{k}$ et lu « $k$ parmi $n$ », vaut $\\binom{n}{k} = \\dfrac{n!}{k! \\times (n-k)!}$.",
+    "intuition": "Pense à former un binôme de TP ou à choisir $3$ graines parmi $10$ pour un test : le groupe $\\{A, B, C\\}$ est le même quel que soit l'ordre dans lequel on nomme ses membres. Quand seul le groupe compte, c'est une combinaison.",
+    "regles": [
+      "Question test : si j'échange deux objets choisis, le résultat est-il le même ? Si oui, c'est une combinaison.",
+      "$\\binom{n}{k} = \\dfrac{A_n^k}{k!}$ : on part des choix ordonnés et on divise par le nombre d'ordres possibles du même groupe, $k!$.",
+      "Symétrie : $\\binom{n}{k} = \\binom{n}{n-k}$. Choisir les $k$ qui entrent, c'est aussi choisir les $n-k$ qui restent dehors. Exemple : $\\binom{5}{3} = \\binom{5}{2} = 10$.",
+      "Cas extrêmes : $\\binom{n}{0} = 1$ (ne rien choisir), $\\binom{n}{n} = 1$ (tout prendre), $\\binom{n}{1} = n$.",
+      "Les combinaisons servent dans la loi binomiale : $\\binom{n}{k}$ compte les façons de placer $k$ succès parmi $n$ épreuves.",
+      "Dans un tirage simultané sans remise, les combinaisons comptent les groupes possibles : c'est la base de la loi hypergéométrique.",
+      "Simplifie toujours avant de calculer : $\\binom{10}{3} = \\dfrac{10 \\times 9 \\times 8}{3 \\times 2 \\times 1} = \\dfrac{720}{6} = 120$."
+    ],
+    "exemples": [
+      {
+        "titre": "Choisir un binôme",
+        "calcul": "$$\\binom{5}{2} = \\dfrac{5 \\times 4}{2 \\times 1} = \\dfrac{20}{2} = 10$$",
+        "explication": "Parmi $5$ étudiants, il y a $10$ binômes possibles. C'est la moitié des $20$ couples ordonnés, car chaque binôme $\\{A,B\\}$ correspond à $2$ ordres."
+      },
+      {
+        "titre": "Choisir trois graines parmi dix",
+        "calcul": "$$\\binom{10}{3} = \\dfrac{10 \\times 9 \\times 8}{3!} = \\dfrac{720}{6} = 120$$",
+        "explication": "On écrit le numérateur comme un produit de $3$ facteurs décroissants, puis on divise par $3! = 6$. Résultat : $120$ groupes de $3$ graines."
+      },
+      {
+        "titre": "Utiliser la symétrie",
+        "calcul": "$$\\binom{10}{8} = \\binom{10}{2} = \\dfrac{10 \\times 9}{2} = 45$$",
+        "explication": "Choisir $8$ graines parmi $10$, c'est laisser $2$ graines de côté : le calcul avec $2$ est beaucoup plus court."
+      }
+    ],
+    "erreurs": [
+      "Utiliser les combinaisons quand l'ordre compte (rôles distincts, podium) : il faut alors les arrangements.",
+      "Oublier de diviser par $k!$ et donner le nombre d'arrangements à la place.",
+      "Inverser $n$ et $k$ dans la notation $\\binom{n}{k}$ : le total $n$ est en haut, le nombre choisi $k$ est en bas.",
+      "Calculer $n!$ en entier pour de grandes valeurs au lieu de simplifier la fraction d'abord."
+    ],
+    "exercices": [
+      {
+        "question": "Que vaut $\\binom{6}{2}$ ?",
+        "choix": [
+          "$36$",
+          "$12$",
+          "$30$",
+          "$15$"
+        ],
+        "bonne": 3,
+        "explication": "$\\binom{6}{2} = \\dfrac{6 \\times 5}{2} = 15$. Le choix $30$ serait le nombre d'arrangements."
+      },
+      {
+        "question": "On choisit $3$ plantes parmi $7$ pour un traitement, sans ordre. Combien de groupes ?",
+        "choix": [
+          "$35$",
+          "$343$",
+          "$21$",
+          "$210$"
+        ],
+        "bonne": 0,
+        "explication": "$\\binom{7}{3} = \\dfrac{7 \\times 6 \\times 5}{6} = 35$ groupes."
+      },
+      {
+        "question": "Que vaut $\\binom{9}{9}$ ?",
+        "choix": [
+          "$0$",
+          "$9$",
+          "$1$",
+          "$81$"
+        ],
+        "bonne": 2,
+        "explication": "Prendre les $9$ objets ne peut se faire que d'une façon : $\\binom{9}{9} = 1$."
+      }
+    ],
+    "applicationBio": "Former des groupes, choisir un échantillon, placer $k$ succès parmi $n$ épreuves (loi binomiale), tirer simultanément des boules ou des graines (loi hypergéométrique).",
+    "lienChapitres": "c1 (combinatoire), c4 (binomiale et hypergéométrique).",
+    "formulesCles": [
+      "$\\binom{n}{k} = \\dfrac{n!}{k! \\times (n-k)!}$",
+      "$\\binom{n}{k} = \\binom{n}{n-k}$",
+      "$\\binom{n}{0} = \\binom{n}{n} = 1$"
+    ]
+  },
+  {
+    "id": "permutations",
+    "titre": "Les permutations",
+    "categorie": "Dénombrement",
+    "definition": "Une permutation est un rangement ordonné de tous les objets : on utilise les $n$ objets distincts, chacun exactement une fois, et l'ordre compte. Le nombre de permutations de $n$ objets est $n!$.",
+    "intuition": "Pense à l'ordre de passage de $4$ étudiants à un oral, ou à la disposition de $4$ tubes distincts sur un portoir : chaque ordre différent est une permutation, et il y en a $4! = 24$.",
+    "regles": [
+      "Nombre de permutations de $n$ objets distincts : $n! = n \\times (n-1) \\times \\cdots \\times 1$.",
+      "Raisonnement : $n$ choix pour la première place, $n-1$ pour la deuxième, et ainsi de suite jusqu'à $1$ choix pour la dernière.",
+      "Une permutation est un cas particulier d'arrangement : $A_n^n = n!$, on choisit tous les objets dans un ordre.",
+      "Si certains objets sont identiques, le nombre de rangements distincts diminue : échanger deux objets identiques ne crée pas un nouveau rangement. Dans ce cours, on travaille le plus souvent avec des objets distincts.",
+      "Différence avec les combinaisons : une permutation range tout, dans un ordre ; une combinaison choisit un groupe, sans ordre."
+    ],
+    "exemples": [
+      {
+        "titre": "Ranger quatre étudiants",
+        "calcul": "$$4! = 4 \\times 3 \\times 2 \\times 1 = 24$$",
+        "explication": "$4$ choix pour la première place, $3$ pour la deuxième, $2$ pour la troisième, $1$ pour la dernière : $24$ ordres possibles."
+      },
+      {
+        "titre": "Ranger trois tubes",
+        "calcul": "$$3! = 6 \\quad \\text{ordres : } ABC, ACB, BAC, BCA, CAB, CBA$$",
+        "explication": "Avec $3$ tubes distincts $A$, $B$, $C$, on peut énumérer les $6$ ordres : c'est une bonne façon de vérifier la formule sur un petit cas."
+      },
+      {
+        "titre": "Permutation ou combinaison ?",
+        "calcul": "$$\\text{Ranger } 5 \\text{ plantes en ligne : } 5! = 120 \\qquad \\text{Choisir } 2 \\text{ plantes parmi } 5 : \\binom{5}{2} = 10$$",
+        "explication": "Dans le premier cas on utilise toutes les plantes et l'ordre compte : permutation. Dans le deuxième on forme un groupe de $2$ sans ordre : combinaison."
+      }
+    ],
+    "erreurs": [
+      "Utiliser $n!$ alors qu'on ne choisit qu'une partie des objets : si on choisit $k$ objets ordonnés parmi $n$ avec $k < n$, c'est un arrangement $A_n^k$.",
+      "Compter des rangements distincts alors que des objets sont identiques et interchangeables.",
+      "Confondre permutations et combinaisons : dès que l'ordre ne compte pas, $n!$ surcompte énormément."
+    ],
+    "exercices": [
+      {
+        "question": "Combien de façons de ranger $5$ livres distincts sur une étagère ?",
+        "choix": [
+          "$5$",
+          "$120$",
+          "$20$",
+          "$25$"
+        ],
+        "bonne": 1,
+        "explication": "$5! = 120$ rangements."
+      },
+      {
+        "question": "Combien d'ordres de passage pour $2$ étudiants ?",
+        "choix": [
+          "$1$",
+          "$2$",
+          "$4$",
+          "$0$"
+        ],
+        "bonne": 1,
+        "explication": "$2! = 2$ : soit $AB$, soit $BA$."
+      },
+      {
+        "question": "On range $6$ échantillons distincts en ligne. Combien d'ordres ?",
+        "choix": [
+          "$36$",
+          "$120$",
+          "$720$",
+          "$46656$"
+        ],
+        "bonne": 2,
+        "explication": "$6! = 720$. Le choix $120$ serait $5!$, et $46656 = 6^6$ correspondrait à des répétitions permises."
+      }
+    ],
+    "applicationBio": "Ordres de passage, dispositions d'échantillons, plans d'expérience où chaque unité reçoit une position distincte.",
+    "lienChapitres": "c1 (combinatoire, avec arrangements et combinaisons).",
+    "formulesCles": [
+      "$\\text{permutations de } n \\text{ objets distincts} : n!$",
+      "$A_n^n = n!$"
+    ]
+  },
+  {
+    "id": "sommes-sigma",
+    "titre": "Les sommes et le symbole sigma",
+    "categorie": "Notations",
+    "definition": "Le symbole $\\sum$ (sigma majuscule) est une abréviation pour une addition répétée. $\\sum_{i=1}^{n} x_i$ se lit « somme des $x_i$ pour $i$ allant de $1$ à $n$ » et signifie $x_1 + x_2 + \\cdots + x_n$. La lettre $i$ est un compteur : elle prend successivement les valeurs $1, 2, \\ldots, n$.",
+    "intuition": "Pense à additionner les masses de toutes les plantes d'un lot, ou toutes les probabilités d'une loi : sigma évite d'écrire une longue addition. La moyenne, l'espérance et la variance du cours sont toutes des sommes écrites avec sigma.",
+    "regles": [
+      "$\\sum_{i=1}^{n} x_i = x_1 + x_2 + \\cdots + x_n$ : en bas du sigma, le départ du compteur ; en haut, la fin.",
+      "La lettre du compteur est libre : $\\sum_{i=1}^{n} x_i$ et $\\sum_{j=1}^{n} x_j$ désignent la même somme.",
+      "Somme d'une constante : $\\sum_{i=1}^{n} c = n \\times c$, car on additionne $c$ exactement $n$ fois.",
+      "On peut sortir un facteur constant : $\\sum_{i=1}^{n} c \\times x_i = c \\times \\sum_{i=1}^{n} x_i$.",
+      "Somme d'une somme : $\\sum_{i=1}^{n} (x_i + y_i) = \\sum_{i=1}^{n} x_i + \\sum_{i=1}^{n} y_i$.",
+      "La somme des probabilités d'une loi vaut toujours $1$ : $\\sum_i P(X = x_i) = 1$. C'est un contrôle très utile.",
+      "Espérance d'une variable discrète : $E(X) = \\sum_i x_i \\times P(X = x_i)$, une moyenne pondérée par les probabilités.",
+      "Moyenne d'une série : $\\bar{x} = \\dfrac{1}{n} \\sum_{i=1}^{n} x_i$.",
+      "Attention : $\\sum x_i^2$ (somme des carrés) n'est pas $(\\sum x_i)^2$ (carré de la somme)."
+    ],
+    "exemples": [
+      {
+        "titre": "Déplier une somme",
+        "calcul": "$$\\sum_{i=1}^{5} i = 1 + 2 + 3 + 4 + 5 = 15$$",
+        "explication": "Le compteur $i$ prend les valeurs $1$ à $5$, et on additionne ces valeurs une à une."
+      },
+      {
+        "titre": "Espérance comme somme pondérée",
+        "calcul": "$$E(X) = 0 \\times 0{,}25 + 1 \\times 0{,}5 + 2 \\times 0{,}25 = 0 + 0{,}5 + 0{,}5 = 1$$",
+        "explication": "Chaque valeur possible de $X$ est multipliée par sa probabilité, puis on additionne. Vérification : $0{,}25 + 0{,}5 + 0{,}25 = 1$, les probabilités forment bien une loi."
+      },
+      {
+        "titre": "Moyenne de mesures",
+        "calcul": "$$\\bar{x} = \\dfrac{1}{4} (2 + 4 + 6 + 8) = \\dfrac{20}{4} = 5$$",
+        "explication": "On additionne les $4$ mesures, puis on divise par l'effectif $4$. C'est exactement $\\dfrac{1}{n} \\sum_{i=1}^{n} x_i$ avec $n = 4$."
+      }
+    ],
+    "erreurs": [
+      "Oublier un terme ou compter un terme en trop : vérifie toujours les bornes du compteur, de la première à la dernière valeur incluse.",
+      "Confondre $\\sum x_i^2$ et $(\\sum x_i)^2$ : dans le premier cas on élève chaque valeur au carré avant d'additionner.",
+      "Sortir de la somme un facteur qui dépend du compteur : on ne peut sortir que les constantes.",
+      "Oublier de vérifier que la somme des probabilités vaut $1$ : si elle vaut $0{,}9$ ou $1{,}1$, la loi est fausse ou incomplète."
+    ],
+    "exercices": [
+      {
+        "question": "Que vaut $\\sum_{i=1}^{4} i$ ?",
+        "choix": [
+          "$16$",
+          "$10$",
+          "$4$",
+          "$24$"
+        ],
+        "bonne": 1,
+        "explication": "$1 + 2 + 3 + 4 = 10$."
+      },
+      {
+        "question": "Une loi donne les probabilités $0{,}2$, $0{,}3$ et $0{,}5$. Leur somme vaut :",
+        "choix": [
+          "$0{,}5$",
+          "$1{,}1$",
+          "$1$",
+          "$0{,}9$"
+        ],
+        "bonne": 2,
+        "explication": "$0{,}2 + 0{,}3 + 0{,}5 = 1$ : c'est bien une loi de probabilité complète."
+      },
+      {
+        "question": "La moyenne des valeurs $3$, $5$, $7$ vaut :",
+        "choix": [
+          "$15$",
+          "$7$",
+          "$3$",
+          "$5$"
+        ],
+        "bonne": 3,
+        "explication": "$\\dfrac{3 + 5 + 7}{3} = \\dfrac{15}{3} = 5$."
+      }
+    ],
+    "applicationBio": "Totaux d'effectifs, moyennes de mesures biologiques, espérance et variance d'une variable aléatoire, vérification qu'une loi de probabilité est complète.",
+    "lienChapitres": "c3 (espérance, variance), c5 (moyenne et dispersion en statistique descriptive), et partout où une loi est présentée en tableau.",
+    "formulesCles": [
+      "$\\sum_{i=1}^{n} x_i = x_1 + \\cdots + x_n$",
+      "$\\sum_i P(X = x_i) = 1$",
+      "$E(X) = \\sum_i x_i P(X = x_i)$",
+      "$\\bar{x} = \\dfrac{1}{n} \\sum_{i=1}^{n} x_i$"
+    ]
+  },
+  {
+    "id": "ensembles",
+    "titre": "Les ensembles",
+    "categorie": "Ensembles et logique",
+    "definition": "Un ensemble est une collection d'objets, appelés éléments, écrits entre accolades : par exemple $\\{2, 4, 6\\}$. En probabilités, l'ensemble de toutes les issues possibles d'une expérience s'appelle l'univers, noté $\\Omega$, et un événement est un sous-ensemble de $\\Omega$.",
+    "intuition": "Pense à l'ensemble des graines d'un lot, ou à l'ensemble des résultats possibles d'un lancer de dé, $\\Omega = \\{1, 2, 3, 4, 5, 6\\}$. Un événement comme « obtenir un nombre pair » est le sous-ensemble $A = \\{2, 4, 6\\}$ : il regroupe les issues qui nous intéressent.",
+    "regles": [
+      "$x \\in A$ se lit « $x$ appartient à $A$ » ; $x \\notin A$ se lit « $x$ n'appartient pas à $A$ ».",
+      "$A \\subset B$ signifie que tout élément de $A$ est aussi dans $B$ : $A$ est inclus dans $B$.",
+      "L'ensemble vide, noté $\\emptyset$, ne contient aucun élément : c'est l'événement impossible, de probabilité $0$.",
+      "L'univers $\\Omega$ contient toutes les issues : c'est l'événement certain, de probabilité $1$.",
+      "Le cardinal d'un ensemble, noté $|A|$ ou $\\operatorname{card}(A)$, est son nombre d'éléments. Exemple : $|\\{2,4,6\\}| = 3$.",
+      "Dans un ensemble, l'ordre des éléments ne compte pas et on n'écrit pas deux fois le même élément : $\\{2, 4, 6\\} = \\{6, 2, 4\\}$.",
+      "En équiprobabilité, $P(A) = \\dfrac{|A|}{|\\Omega|}$ : nombre d'issues favorables divisé par nombre d'issues possibles."
+    ],
+    "exemples": [
+      {
+        "titre": "Univers et événement pour un dé",
+        "calcul": "$$\\Omega = \\{1, 2, 3, 4, 5, 6\\}, \\quad A = \\{2, 4, 6\\}, \\quad P(A) = \\dfrac{|A|}{|\\Omega|} = \\dfrac{3}{6} = \\dfrac{1}{2}$$",
+        "explication": "L'univers contient les $6$ faces. L'événement « nombre pair » en contient $3$. Le dé étant équilibré, chaque face a la même probabilité, donc $P(A) = \\dfrac{3}{6}$."
+      },
+      {
+        "titre": "Appartenance et inclusion",
+        "calcul": "$$4 \\in A, \\quad 5 \\notin A, \\quad A \\subset \\Omega$$",
+        "explication": "$4$ est un nombre pair, il appartient à $A$ ; $5$ n'y appartient pas. Et tous les éléments de $A$ sont dans $\\Omega$, donc $A$ est inclus dans $\\Omega$."
+      },
+      {
+        "titre": "Événements certain et impossible",
+        "calcul": "$$P(\\Omega) = 1 \\qquad \\text{et} \\qquad P(\\emptyset) = 0$$",
+        "explication": "Obtenir un résultat entre $1$ et $6$ au dé est certain ; obtenir $7$ est impossible. Ces deux valeurs bornent toutes les probabilités."
+      }
+    ],
+    "erreurs": [
+      "Confondre un élément et un ensemble : $4$ est un élément, $\\{4\\}$ est l'ensemble qui le contient. On écrit $4 \\in A$, pas $\\{4\\} \\in A$ dans ce contexte.",
+      "Oublier des issues dans l'univers : si $\\Omega$ est incomplet, toutes les probabilités calculées ensuite sont fausses.",
+      "Écrire deux fois le même élément dans un ensemble et compter un cardinal trop grand.",
+      "Utiliser $P(A) = \\dfrac{|A|}{|\\Omega|}$ sans équiprobabilité : cette formule exige que toutes les issues aient la même probabilité."
+    ],
+    "exercices": [
+      {
+        "question": "Pour un lancer de pièce, l'univers est :",
+        "choix": [
+          "$\\{\\text{pile}, \\text{face}\\}$",
+          "$\\{\\text{pile}\\}$",
+          "$\\emptyset$",
+          "$\\{1, 2, 3, 4, 5, 6\\}$"
+        ],
+        "bonne": 0,
+        "explication": "Les deux issues possibles sont pile et face : $\\Omega = \\{\\text{pile}, \\text{face}\\}$."
+      },
+      {
+        "question": "Si $A = \\{1, 3, 5\\}$ pour un dé équilibré, $P(A)$ vaut :",
+        "choix": [
+          "$\\dfrac{1}{2}$",
+          "$\\dfrac{1}{6}$",
+          "$\\dfrac{2}{3}$",
+          "$3$"
+        ],
+        "bonne": 0,
+        "explication": "$|A| = 3$ et $|\\Omega| = 6$, donc $P(A) = \\dfrac{3}{6} = \\dfrac{1}{2}$."
+      },
+      {
+        "question": "Lequel de ces ensembles est vide pour un dé à six faces ?",
+        "choix": [
+          "$\\{7\\}$ pris dans $\\Omega$ : aucune face ne vaut $7$",
+          "$\\{6\\}$",
+          "$\\{1, 2\\}$",
+          "$\\Omega$"
+        ],
+        "bonne": 0,
+        "explication": "Aucune issue du dé ne vaut $7$ : l'événement « obtenir $7$ » est l'ensemble vide, de probabilité $0$."
+      }
+    ],
+    "applicationBio": "Décrire les issues d'une expérience (germination ou non, malade ou sain), définir proprement les événements avant tout calcul de probabilité.",
+    "lienChapitres": "c1 (univers, événements, équiprobabilité), puis tous les chapitres qui manipulent des événements.",
+    "formulesCles": [
+      "$x \\in A : x \\text{ appartient à } A$",
+      "$A \\subset B : A \\text{ inclus dans } B$",
+      "$P(\\Omega) = 1, \\quad P(\\emptyset) = 0$",
+      "$P(A) = \\dfrac{|A|}{|\\Omega|} \\quad \\text{en équiprobabilité}$"
+    ]
+  },
+  {
+    "id": "union-intersection",
+    "titre": "Union et intersection",
+    "categorie": "Ensembles et logique",
+    "definition": "L'intersection $A \\cap B$ regroupe les éléments qui sont à la fois dans $A$ et dans $B$ : elle traduit le mot « et ». L'union $A \\cup B$ regroupe les éléments qui sont dans $A$, dans $B$, ou dans les deux : elle traduit le mot « ou » au sens large, « l'un ou l'autre ou les deux ».",
+    "intuition": "Imagine deux critères sur des plantes : $A$ = « la plante a germé », $B$ = « la plante est grande ». $A \\cap B$ désigne les plantes germées et grandes ; $A \\cup B$ désigne les plantes germées, ou grandes, ou les deux. Sur un diagramme de Venn, l'intersection est la zone commune aux deux cercles, l'union est toute la surface couverte.",
+    "regles": [
+      "$A \\cap B$ : « $A$ et $B$ », les deux à la fois. $A \\cup B$ : « $A$ ou $B$ », au moins l'un des deux.",
+      "Formule de l'union : $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$. On retire l'intersection car elle a été comptée deux fois.",
+      "Si $A$ et $B$ sont incompatibles (ils ne peuvent pas se produire ensemble), alors $A \\cap B = \\emptyset$ et $P(A \\cup B) = P(A) + P(B)$ : c'est là, et seulement là, qu'on additionne directement.",
+      "$P(A \\cap B)$ se calcule souvent par $P(A) \\times P(B \\mid A)$ (probabilité conditionnelle), ou par $P(A) \\times P(B)$ si $A$ et $B$ sont indépendants.",
+      "Ne confonds pas incompatible et indépendant : incompatible veut dire « ne peuvent pas arriver ensemble », indépendant veut dire « l'un ne change pas la probabilité de l'autre ».",
+      "Le mot « ou » en mathématiques inclut le cas « les deux » ; si un énoncé veut « l'un ou l'autre mais pas les deux », il le précise."
+    ],
+    "exemples": [
+      {
+        "titre": "Intersection et union sur un dé",
+        "calcul": "$$A = \\{2, 4, 6\\}, \\quad B = \\{5, 6\\}, \\quad A \\cap B = \\{6\\}, \\quad A \\cup B = \\{2, 4, 5, 6\\}$$",
+        "explication": "Le seul élément commun est $6$. L'union rassemble tous les éléments des deux ensembles, sans répéter $6$."
+      },
+      {
+        "titre": "Probabilité de l'union",
+        "calcul": "$$P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = \\dfrac{3}{6} + \\dfrac{2}{6} - \\dfrac{1}{6} = \\dfrac{4}{6} = \\dfrac{2}{3}$$",
+        "explication": "On additionne les probabilités, puis on retire la part commune comptée deux fois. Vérification directe : $A \\cup B$ contient $4$ faces sur $6$."
+      },
+      {
+        "titre": "Cas incompatible : on additionne",
+        "calcul": "$$P(\\text{obtenir } 1 \\text{ ou } 2) = \\dfrac{1}{6} + \\dfrac{1}{6} = \\dfrac{2}{6} = \\dfrac{1}{3}$$",
+        "explication": "Obtenir $1$ et obtenir $2$ au même lancer sont incompatibles : l'intersection est vide, donc on additionne simplement."
+      }
+    ],
+    "erreurs": [
+      "Additionner $P(A) + P(B)$ sans retirer $P(A \\cap B)$ quand les événements peuvent se produire ensemble : on compte la zone commune deux fois.",
+      "Confondre « et » (intersection, on multiplie souvent) et « ou » (union, on additionne avec correction).",
+      "Croire que deux événements incompatibles sont indépendants : c'est le contraire, si l'un se produit, l'autre devient impossible, donc ils s'influencent fortement.",
+      "Lire le « ou » mathématique comme un choix exclusif alors qu'il inclut « les deux »."
+    ],
+    "exercices": [
+      {
+        "question": "Si $A = \\{1, 2, 3\\}$ et $B = \\{3, 4\\}$, alors $A \\cap B$ vaut :",
+        "choix": [
+          "$\\{3\\}$",
+          "$\\{1, 2, 3, 4\\}$",
+          "$\\emptyset$",
+          "$\\{1, 2, 4\\}$"
+        ],
+        "bonne": 0,
+        "explication": "Le seul élément commun aux deux ensembles est $3$."
+      },
+      {
+        "question": "On sait $P(A) = 0{,}5$, $P(B) = 0{,}4$ et $P(A \\cap B) = 0{,}2$. Alors $P(A \\cup B)$ vaut :",
+        "choix": [
+          "$1{,}1$",
+          "$0{,}9$",
+          "$0{,}2$",
+          "$0{,}7$"
+        ],
+        "bonne": 3,
+        "explication": "$P(A \\cup B) = 0{,}5 + 0{,}4 - 0{,}2 = 0{,}7$."
+      },
+      {
+        "question": "Deux événements sont incompatibles. Que vaut $P(A \\cap B)$ ?",
+        "choix": [
+          "$P(A) + P(B)$",
+          "$1$",
+          "$P(A) \\times P(B)$",
+          "$0$"
+        ],
+        "bonne": 3,
+        "explication": "Incompatibles signifie qu'ils ne peuvent pas se produire ensemble : $A \\cap B = \\emptyset$, donc $P(A \\cap B) = 0$."
+      }
+    ],
+    "applicationBio": "Plantes germées et grandes, patients malades ou positifs au test, critères combinés dans un tableau d'effectifs : union et intersection décrivent ces croisements.",
+    "lienChapitres": "c1 (réunion et intersection), c2 (incompatibilité contre indépendance, probabilités conditionnelles).",
+    "formulesCles": [
+      "$A \\cap B : \\text{« } A \\text{ et } B \\text{ »}$",
+      "$A \\cup B : \\text{« } A \\text{ ou } B \\text{ » (au moins un)}$",
+      "$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$",
+      "$\\text{incompatibles} : P(A \\cup B) = P(A) + P(B)$"
+    ]
+  },
+  {
+    "id": "complementaire",
+    "titre": "Le complémentaire (événement contraire)",
+    "categorie": "Ensembles et logique",
+    "definition": "Le complémentaire d'un événement $A$, noté $A^c$ ou $\\bar{A}$, regroupe toutes les issues de l'univers qui ne sont pas dans $A$ : c'est l'événement contraire, « $A$ ne se produit pas ». Sa probabilité est $P(A^c) = 1 - P(A)$.",
+    "intuition": "Si $A$ = « la graine germe », alors $A^c$ = « la graine ne germe pas ». Ensemble, $A$ et $A^c$ couvrent toutes les possibilités sans se recouvrir : leurs probabilités additionnées font $1$, comme les deux parts d'un tout.",
+    "regles": [
+      "$P(A) + P(A^c) = 1$, donc $P(A^c) = 1 - P(A)$ et $P(A) = 1 - P(A^c)$.",
+      "$A \\cap A^c = \\emptyset$ et $A \\cup A^c = \\Omega$ : un événement et son contraire sont incompatibles et couvrent tout.",
+      "Réflexe « au moins un » : $P(\\text{au moins un succès}) = 1 - P(\\text{aucun succès})$. Souvent, « aucun » est beaucoup plus simple à calculer.",
+      "Le contraire de « tous » est « au moins un ne l'est pas » ; le contraire de « au moins un » est « aucun ». Bien formuler le contraire est l'étape clé.",
+      "Si $P(\\text{succès}) = p$, alors $P(\\text{échec}) = 1 - p$, souvent noté $q$. Dans la loi binomiale, on utilise $p$ et $q = 1-p$ en permanence.",
+      "Le contraire d'une intersection et d'une union s'échangent : $(A \\cap B)^c = A^c \\cup B^c$ et $(A \\cup B)^c = A^c \\cap B^c$ (lois de De Morgan), utiles pour reformuler un énoncé."
+    ],
+    "exemples": [
+      {
+        "titre": "Probabilité du contraire",
+        "calcul": "$$P(A) = 0{,}3 \\quad \\Longrightarrow \\quad P(A^c) = 1 - 0{,}3 = 0{,}7$$",
+        "explication": "Si $30\\ \\%$ des graines germent, alors $70\\ \\%$ ne germent pas : les deux proportions complètent le tout."
+      },
+      {
+        "titre": "Au moins une rouge",
+        "calcul": "$$P(\\text{au moins une rouge}) = 1 - P(\\text{aucune rouge})$$",
+        "explication": "Plutôt que d'additionner « exactement une rouge » et « deux rouges », on calcule le seul cas contraire, « aucune rouge », et on le retire de $1$."
+      },
+      {
+        "titre": "Succès et échec",
+        "calcul": "$$p = 0{,}8 \\quad \\Longrightarrow \\quad q = 1 - p = 0{,}2$$",
+        "explication": "Si une graine germe avec probabilité $0{,}8$, elle ne germe pas avec probabilité $0{,}2$. Dans les calculs binomiaux, $q$ apparaît autant que $p$."
+      }
+    ],
+    "erreurs": [
+      "Formuler un contraire faux : le contraire de « au moins deux » n'est pas « au plus deux », c'est « zéro ou un », c'est-à-dire $X \\le 1$.",
+      "Oublier le réflexe du contraire et se lancer dans une longue addition de cas, avec des erreurs à la clé.",
+      "Écrire $P(A^c) = 1 + P(A)$ ou confondre avec un inverse : c'est $1$ moins la probabilité.",
+      "Confondre $A^c$ (le contraire de $A$) avec une puissance : l'exposant $c$ ne signifie pas « au cube », il signifie « complémentaire »."
+    ],
+    "exercices": [
+      {
+        "question": "Si $P(A) = 0{,}65$, alors $P(A^c)$ vaut :",
+        "choix": [
+          "$-0{,}65$",
+          "$0{,}35$",
+          "$1{,}65$",
+          "$0{,}65$"
+        ],
+        "bonne": 1,
+        "explication": "$P(A^c) = 1 - 0{,}65 = 0{,}35$."
+      },
+      {
+        "question": "Le contraire de « au moins un malade » est :",
+        "choix": [
+          "au moins un sain",
+          "exactement un malade",
+          "aucun malade",
+          "tous malades"
+        ],
+        "bonne": 2,
+        "explication": "« Au moins un » a pour contraire « aucun » : $P(X \\ge 1) = 1 - P(X = 0)$."
+      },
+      {
+        "question": "Une pièce tombe sur pile avec probabilité $0{,}5$. La probabilité d'obtenir au moins un pile en deux lancers indépendants vaut :",
+        "choix": [
+          "$0{,}5$",
+          "$0{,}25$",
+          "$0{,}75$",
+          "$1$"
+        ],
+        "bonne": 2,
+        "explication": "Contraire : aucun pile, soit deux faces, de probabilité $0{,}5^2 = 0{,}25$. Donc $1 - 0{,}25 = 0{,}75$."
+      }
+    ],
+    "applicationBio": "Graines qui ne germent pas, patients non malades, tests négatifs, « au moins un » dans presque tous les exercices de probabilités.",
+    "lienChapitres": "c1 et c2 (contraire, au moins un), c4 (le $q = 1-p$ de Bernoulli et de la binomiale), c5 (au moins un événement de Poisson).",
+    "formulesCles": [
+      "$P(A^c) = 1 - P(A)$",
+      "$P(\\text{au moins un}) = 1 - P(\\text{aucun})$",
+      "$q = 1 - p$"
+    ]
+  },
+  {
+    "id": "logarithmes-exponentielles",
+    "titre": "Logarithmes et exponentielles",
+    "categorie": "Fonctions",
+    "definition": "La fonction exponentielle, notée $e^x$ ou $\\exp(x)$, croît très vite : $e^0 = 1$, $e^1 = e \\approx 2{,}718$, $e^2 \\approx 7{,}389$. Le logarithme népérien, noté $\\ln$, est son opération inverse : $\\ln(e^x) = x$ et $e^{\\ln x} = x$ pour $x > 0$. Le logarithme décimal $\\log_{10}$ est l'inverse de $10^x$ : $\\log_{10}(1\\,000) = 3$.",
+    "intuition": "En biologie, les populations de bactéries croissent de façon exponentielle, et les échelles comme le pH sont logarithmiques : $\\text{pH} = -\\log_{10}([H^+])$, donc un pH de $7$ correspond à une concentration de $10^{-7}$. Dans ce cours, l'exponentielle sert surtout dans la loi de Poisson, avec le facteur $e^{-\\lambda}$.",
+    "regles": [
+      "$e^0 = 1$, $e^{-x} = \\dfrac{1}{e^x}$ : une exponentielle est toujours strictement positive, jamais nulle ni négative.",
+      "$e^{a+b} = e^a \\times e^b$ et $e^{a-b} = \\dfrac{e^a}{e^b}$ : additionner les exposants correspond à multiplier les valeurs.",
+      "$\\ln(1) = 0$, $\\ln(e) = 1$, et $\\ln$ n'est défini que pour des nombres strictement positifs.",
+      "$\\ln(a \\times b) = \\ln a + \\ln b$ et $\\ln\\left(\\dfrac{a}{b}\\right) = \\ln a - \\ln b$ pour $a, b > 0$ : le logarithme transforme les produits en sommes.",
+      "$\\ln(a^n) = n \\times \\ln a$ : utile pour faire descendre un exposant.",
+      "Résoudre $e^x = c$ (avec $c > 0$) donne $x = \\ln c$. Résoudre $\\ln x = c$ donne $x = e^c$.",
+      "Dans la loi de Poisson, $P(X = k) = e^{-\\lambda} \\dfrac{\\lambda^k}{k!}$ : le facteur $e^{-\\lambda}$ est un simple nombre entre $0$ et $1$, calculé à la calculatrice. Par exemple $e^{-2} \\approx 0{,}135$.",
+      "À la calculatrice, repère les touches $e^x$ (souvent en fonction seconde de $\\ln$) et $\\ln$ : confondre les deux est une erreur classique."
+    ],
+    "exemples": [
+      {
+        "titre": "Calculer un facteur de Poisson",
+        "calcul": "$$\\lambda = 2 \\quad \\Longrightarrow \\quad e^{-\\lambda} = e^{-2} \\approx 0{,}135$$",
+        "explication": "C'est la probabilité $P(X = 0)$ d'une loi de Poisson de paramètre $2$ : environ $13{,}5\\ \\%$ de chances de n'observer aucun événement."
+      },
+      {
+        "titre": "Inverser une exponentielle",
+        "calcul": "$$e^x = 5 \\quad \\Longrightarrow \\quad x = \\ln 5 \\approx 1{,}61$$",
+        "explication": "On applique $\\ln$ des deux côtés : $\\ln(e^x) = x$ à gauche, $\\ln 5$ à droite. Vérification : $e^{1{,}61} \\approx 5$."
+      },
+      {
+        "titre": "Le pH, un logarithme décimal",
+        "calcul": "$$[H^+] = 10^{-7} \\quad \\Longrightarrow \\quad \\text{pH} = -\\log_{10}(10^{-7}) = 7$$",
+        "explication": "Le logarithme décimal lit l'exposant de $10$ : $\\log_{10}(10^{-7}) = -7$, et le signe moins donne un pH de $7$, neutre."
+      }
+    ],
+    "erreurs": [
+      "Écrire $\\ln(a+b) = \\ln a + \\ln b$ : c'est faux, la règle vaut pour un produit, pas pour une somme.",
+      "Calculer $e^{-2}$ comme $-e^2$ ou comme $-(2{,}718)^2$ : $e^{-2} = \\dfrac{1}{e^2} \\approx 0{,}135$, un petit nombre positif.",
+      "Prendre le logarithme d'un nombre négatif ou de zéro : $\\ln$ exige un nombre strictement positif.",
+      "Confondre $\\ln$ et $\\log_{10}$ à la calculatrice : dans la loi de Poisson, c'est l'exponentielle $e^{-\\lambda}$ qui compte, pas une puissance de $10$.",
+      "Oublier que $e^x$ est toujours positif : une probabilité calculée avec $e^{-\\lambda}$ ne peut pas être négative."
+    ],
+    "exercices": [
+      {
+        "question": "Que vaut $e^0$ ?",
+        "choix": [
+          "$0$",
+          "$1$",
+          "$e$",
+          "$2{,}718$"
+        ],
+        "bonne": 1,
+        "explication": "Toute puissance d'exposant $0$ vaut $1$ : $e^0 = 1$."
+      },
+      {
+        "question": "Que vaut $\\ln(e^3)$ ?",
+        "choix": [
+          "$3$",
+          "$e^3$",
+          "$1$",
+          "$\\ln 3$"
+        ],
+        "bonne": 0,
+        "explication": "$\\ln$ et l'exponentielle s'annulent : $\\ln(e^3) = 3$."
+      },
+      {
+        "question": "Pour une loi de Poisson de paramètre $\\lambda = 3$, $P(X = 0) = e^{-3}$ vaut environ :",
+        "choix": [
+          "$20{,}09$",
+          "$-20{,}09$",
+          "$0{,}050$",
+          "$0{,}333$"
+        ],
+        "bonne": 2,
+        "explication": "$e^{-3} = \\dfrac{1}{e^3} \\approx \\dfrac{1}{20{,}09} \\approx 0{,}050$ : environ $5\\ \\%$ de chances de n'observer aucun événement."
+      }
+    ],
+    "applicationBio": "Croissance bactérienne, pH et échelles logarithmiques, décroissance d'un produit, et dans ce cours le facteur $e^{-\\lambda}$ de la loi de Poisson.",
+    "lienChapitres": "c5 (loi de Poisson) principalement ; utile aussi pour lire des échelles biologiques logarithmiques.",
+    "formulesCles": [
+      "$e^0 = 1, \\quad e^{-x} = \\dfrac{1}{e^x}$",
+      "$\\ln(e^x) = x, \\quad e^{\\ln x} = x \\text{ si } x > 0$",
+      "$\\ln(a \\times b) = \\ln a + \\ln b$",
+      "$P(X = k) = e^{-\\lambda} \\dfrac{\\lambda^k}{k!} \\quad \\text{(Poisson)}$"
+    ]
+  },
+  {
+    "id": "tableaux-graphiques",
+    "titre": "Lire les tableaux et les graphiques",
+    "categorie": "Lecture de données",
+    "definition": "Un tableau d'effectifs croise deux critères : les lignes donnent un critère, les colonnes un autre, et chaque case contient le nombre d'individus qui vérifient les deux à la fois. Les marges (totaux de lignes et de colonnes) donnent les effectifs d'un seul critère. Un graphique représente les mêmes informations visuellement : il faut toujours lire le titre, les axes, les unités et l'échelle avant les valeurs.",
+    "intuition": "Pense à un tableau croisant « pratique un sport » et « lit » chez $20$ personnes, ou « malade » et « test positif » chez des patients. La case au croisement d'une ligne et d'une colonne est une intersection ; le total d'une ligne est l'effectif du critère seul. En probabilités, choisir une personne au hasard dans le tableau transforme chaque effectif en probabilité en le divisant par l'effectif total.",
+    "regles": [
+      "Effectif d'une case : nombre d'individus vérifiant les deux critères, c'est-à-dire une intersection. Exemple : sport et lit, $4$ personnes.",
+      "Total d'une ligne ou d'une colonne : effectif d'un seul critère, toutes valeurs de l'autre critère confondues.",
+      "Fréquence relative : effectif divisé par l'effectif total. Exemple : $\\dfrac{6}{20} = 0{,}3 = 30\\ \\%$.",
+      "Probabilité conditionnelle dans un tableau : on restreint l'univers à une ligne ou une colonne. $P(L \\mid S)$ se lit dans la ligne $S$ seulement, avec le total de cette ligne comme dénominateur.",
+      "Vérifie toujours que la somme des cases d'une ligne égale le total de la ligne, et que le total général est le même en lignes et en colonnes.",
+      "Sur un graphique, lis d'abord le titre, puis ce que mesurent les axes et leurs unités, puis l'échelle : un axe qui ne commence pas à zéro peut exagérer visuellement les différences.",
+      "Diagramme en barres : la hauteur de chaque barre est proportionnelle à l'effectif ou à la fréquence. Histogramme : pour des classes de valeurs continues, c'est l'aire qui compte, et les barres se touchent.",
+      "Nuage de points : chaque point est un individu avec deux mesures ; on y lit une tendance éventuelle entre les deux variables.",
+      "Boîte à moustaches : elle résume médiane, quartiles et valeurs extrêmes d'une série de mesures."
+    ],
+    "exemples": [
+      {
+        "titre": "Lire un tableau croisé",
+        "calcul": "$$\\text{Sport et lit : } 4 \\quad ; \\quad \\text{total sport : } 10 \\quad ; \\quad \\text{total général : } 20$$",
+        "explication": "La case « sport et lit » vaut $4$, la ligne « sport » totalise $10$ personnes, et l'ensemble compte $20$ personnes. Chaque nombre a un rôle différent : intersection, marge, total."
+      },
+      {
+        "titre": "D'un effectif à une probabilité",
+        "calcul": "$$P(L) = \\dfrac{6}{20} = 0{,}3 \\qquad \\text{et} \\qquad P(L \\mid S) = \\dfrac{4}{10} = 0{,}4$$",
+        "explication": "Sur les $20$ personnes, $6$ lisent : $P(L) = 0{,}3$. Mais parmi les $10$ sportifs seulement, $4$ lisent : la probabilité conditionnelle $P(L \\mid S)$ utilise le dénominateur $10$, pas $20$. C'est la différence entre probabilité simple et conditionnelle."
+      },
+      {
+        "titre": "Lire une fréquence sur un graphique",
+        "calcul": "$$\\text{Barre de hauteur } 14 \\text{ sur un total de } 20 : \\quad \\dfrac{14}{20} = 0{,}7 = 70\\ \\%$$",
+        "explication": "Avant de conclure, on rapporte la hauteur de la barre à l'effectif total : $14$ personnes sur $20$ ne lisent pas, soit $70\\ \\%$."
+      }
+    ],
+    "erreurs": [
+      "Utiliser le total général comme dénominateur d'une probabilité conditionnelle : pour $P(L \\mid S)$, le dénominateur est le total de la ligne $S$.",
+      "Confondre la case d'intersection avec le total de la ligne : $4$ personnes font du sport et lisent, mais $10$ font du sport au total.",
+      "Lire un graphique sans regarder l'échelle des axes : des barres peuvent sembler très différentes pour de petits écarts réels.",
+      "Mélanger effectifs et fréquences : $14$ est un nombre de personnes, $0{,}7$ est une proportion ; précise toujours de quoi tu parles.",
+      "Oublier de vérifier les totaux du tableau avant de calculer."
+    ],
+    "exercices": [
+      {
+        "question": "Dans un tableau de $20$ personnes, la ligne « sport » totalise $10$ et la case « sport et lit » vaut $4$. $P(\\text{lit} \\mid \\text{sport})$ vaut :",
+        "choix": [
+          "$\\dfrac{10}{20} = 0{,}5$",
+          "$\\dfrac{4}{10} = 0{,}4$",
+          "$\\dfrac{6}{20} = 0{,}3$",
+          "$\\dfrac{4}{20} = 0{,}2$"
+        ],
+        "bonne": 1,
+        "explication": "On se restreint aux $10$ sportifs, dont $4$ lisent : $\\dfrac{4}{10} = 0{,}4$."
+      },
+      {
+        "question": "Une barre d'un diagramme atteint $15$ sur un effectif total de $50$. La fréquence correspondante est :",
+        "choix": [
+          "$30\\ \\%$",
+          "$0{,}15$ sans unité",
+          "$15\\ \\%$",
+          "$50\\ \\%$"
+        ],
+        "bonne": 0,
+        "explication": "$\\dfrac{15}{50} = 0{,}3 = 30\\ \\%$."
+      },
+      {
+        "question": "Avant de lire les valeurs d'un graphique, il faut d'abord regarder :",
+        "choix": [
+          "la dernière barre seulement",
+          "la couleur des barres",
+          "le titre, les axes, les unités et l'échelle",
+          "le nom du fichier"
+        ],
+        "bonne": 2,
+        "explication": "Titre, axes, unités et échelle disent ce que le graphique mesure et comment lire les hauteurs sans se tromper."
+      }
+    ],
+    "applicationBio": "Tableaux croisés malade et test, sport et lecture, effectifs de germination selon le traitement ; graphiques de mesures biologiques, histogrammes de tailles ou de masses.",
+    "lienChapitres": "c2 (tableaux, conditionnelles, Bayes), c5 (statistique descriptive et représentations graphiques).",
+    "formulesCles": [
+      "$\\text{fréquence} = \\dfrac{\\text{effectif}}{\\text{effectif total}}$",
+      "$P(L \\mid S) = \\dfrac{\\text{case } S \\cap L}{\\text{total de la ligne } S}$"
+    ]
+  },
+  {
+    "id": "notations-biostatistique",
+    "titre": "Les notations des TD de biostatistique",
+    "categorie": "Notations",
+    "definition": "Les notations sont le langage abrégé des mathématiques : chaque symbole remplace une phrase entière. Les connaître permet de lire un énoncé de TD sans se perdre. Ici, on rassemble celles qui reviennent dans tout le cours, avec leur lecture en français simple.",
+    "intuition": "Pense à une étiquette de laboratoire : $P(A \\mid B)$ se lit en une phrase, « probabilité de $A$ sachant $B$ ». Une fois le code connu, les formules deviennent des phrases courtes et lisibles, au lieu d'un mur de symboles.",
+    "regles": [
+      "$\\Omega$ (oméga majuscule) : l'univers, l'ensemble de toutes les issues possibles.",
+      "$A$, $B$ : des événements, c'est-à-dire des ensembles d'issues. $A^c$ ou $\\bar{A}$ : le contraire de $A$.",
+      "$P(A)$ : probabilité de l'événement $A$, un nombre entre $0$ et $1$.",
+      "$P(A \\mid B)$ : probabilité de $A$ sachant que $B$ est réalisé (probabilité conditionnelle). La barre verticale se lit « sachant ».",
+      "$A \\cap B$ : « $A$ et $B$ » ; $A \\cup B$ : « $A$ ou $B$ » ; $\\emptyset$ : l'ensemble vide, événement impossible.",
+      "$X$, $Y$ en majuscules : des variables aléatoires, c'est-à-dire des quantités numériques qui dépendent du hasard, comme le nombre de graines germées. $x$, $y$ en minuscules : des valeurs particulières prises par ces variables.",
+      "$P(X = k)$ : probabilité que la variable $X$ prenne exactement la valeur $k$. $P(X \\le k)$ : probabilité qu'elle prenne une valeur au plus égale à $k$.",
+      "$E(X)$ : espérance de $X$, sa valeur moyenne théorique. $\\operatorname{Var}(X)$ : variance de $X$, mesure de dispersion. $\\sigma$ (sigma minuscule) : écart type, racine carrée de la variance.",
+      "$F(t) = P(X \\le t)$ : fonction de répartition de $X$ au point $t$.",
+      "$n$ : nombre d'épreuves ou taille de l'échantillon ; $k$ : nombre de succès comptés ; $p$ : probabilité de succès ; $q = 1-p$ : probabilité d'échec.",
+      "$\\lambda$ (lambda) : paramètre de la loi de Poisson, le nombre moyen d'événements par unité de temps ou d'espace. $\\mu$ (mu) : une moyenne théorique, souvent $E(X)$.",
+      "$\\binom{n}{k}$ : nombre de combinaisons de $k$ parmi $n$, lu « $k$ parmi $n$ ». $n!$ : factorielle de $n$.",
+      "$\\sum$ : somme. $\\in$ : appartient à. $\\subset$ : inclus dans. $\\le$, $\\ge$ : inférieur ou égal, supérieur ou égal. $\\approx$ : environ égal. $\\ne$ : différent de.",
+      "$\\bar{x}$ : moyenne d'une série de mesures. $x_i$ : la $i$-ème mesure, l'indice $i$ sert de compteur.",
+      "$\\mathcal{B}(n, p)$ désigne souvent la loi binomiale de paramètres $n$ et $p$ ; $\\mathcal{P}(\\lambda)$ la loi de Poisson ; $\\mathcal{U}[a, b]$ la loi uniforme sur l'intervalle $[a, b]$. Vérifie toujours la convention de ton cours."
+    ],
+    "exemples": [
+      {
+        "titre": "Lire une probabilité conditionnelle",
+        "calcul": "$$P(L \\mid S) = 0{,}4 \\quad \\text{se lit : probabilité de lire sachant qu'on pratique un sport} = 0{,}4$$",
+        "explication": "La barre verticale signifie « sachant ». On ne regarde que les sportifs, et parmi eux la proportion de lecteurs est $0{,}4$."
+      },
+      {
+        "titre": "Lire une loi en une ligne",
+        "calcul": "$$X \\sim \\mathcal{B}(10 ; 0{,}8) \\quad \\text{signifie : } X \\text{ suit la loi binomiale de paramètres } n = 10 \\text{ et } p = 0{,}8$$",
+        "explication": "Le symbole $\\sim$ se lit « suit la loi ». Ici, $X$ compte les succès en $10$ épreuves indépendantes de probabilité de succès $0{,}8$, par exemple $10$ graines qui germent chacune avec probabilité $0{,}8$."
+      },
+      {
+        "titre": "Lire une espérance et une variance",
+        "calcul": "$$E(X) = 8 \\quad \\text{et} \\quad \\operatorname{Var}(X) = 1{,}6 \\quad \\Longrightarrow \\quad \\sigma = \\sqrt{1{,}6} \\approx 1{,}26$$",
+        "explication": "En moyenne, on attend $8$ succès ; l'écart type d'environ $1{,}26$ dit que le nombre réel de succès s'écarte typiquement d'un peu plus d'une unité de cette moyenne. Ce sont les valeurs $n p = 10 \\times 0{,}8 = 8$ et $n p q = 10 \\times 0{,}8 \\times 0{,}2 = 1{,}6$ de la loi binomiale."
+      }
+    ],
+    "erreurs": [
+      "Confondre $X$ (la variable aléatoire, en majuscule) et $x$ (une valeur, en minuscule) : $P(X = 3)$ a un sens, $P(x = 3)$ beaucoup moins.",
+      "Lire $P(A \\mid B)$ comme une division : la barre verticale signifie « sachant », ce n'est pas une fraction, même si la formule de Bayes fait apparaître un quotient.",
+      "Confondre $\\sum$ (somme, sigma majuscule) et $\\sigma$ (écart type, sigma minuscule).",
+      "Oublier de définir les événements et la variable au début d'un exercice : écrire « soit $X$ le nombre de graines germées » évite la moitié des confusions.",
+      "Utiliser une notation sans l'expliquer dans une copie : une phrase de définition vaut mieux qu'un symbole mystérieux."
+    ],
+    "exercices": [
+      {
+        "question": "Que signifie $P(A \\mid B)$ ?",
+        "choix": [
+          "probabilité du contraire de $A$",
+          "probabilité de $A$ et $B$",
+          "probabilité de $A$ sachant $B$",
+          "probabilité de $A$ divisée par $B$"
+        ],
+        "bonne": 2,
+        "explication": "La barre verticale se lit « sachant » : c'est une probabilité conditionnelle."
+      },
+      {
+        "question": "Dans $X \\sim \\mathcal{B}(20 ; 0{,}3)$, que représentent $20$ et $0{,}3$ ?",
+        "choix": [
+          "deux valeurs de $X$",
+          "$20$ succès certains et $0{,}3$ échec",
+          "la moyenne et la variance",
+          "le nombre d'épreuves $n = 20$ et la probabilité de succès $p = 0{,}3$"
+        ],
+        "bonne": 3,
+        "explication": "La loi binomiale est définie par le nombre d'épreuves $n$ et la probabilité de succès $p$ à chaque épreuve."
+      },
+      {
+        "question": "Que désigne $E(X)$ ?",
+        "choix": [
+          "l'espérance de $X$, sa moyenne théorique",
+          "l'écart type de $X$",
+          "l'ensemble des valeurs de $X$",
+          "la plus grande valeur de $X$"
+        ],
+        "bonne": 0,
+        "explication": "$E(X)$ est la valeur moyenne que prend $X$ en théorie, la moyenne pondérée par les probabilités."
+      }
+    ],
+    "applicationBio": "Toutes les notations servent à décrire proprement une expérience biologique : événements, nombre de succès, moyenne attendue, dispersion, paramètre d'une loi.",
+    "lienChapitres": "Tous les chapitres c1 à c6 ; cette fiche est la référence à garder ouverte pendant les TD.",
+    "formulesCles": [
+      "$P(A \\mid B) : \\text{probabilité de } A \\text{ sachant } B$",
+      "$E(X) \\text{ espérance}, \\quad \\operatorname{Var}(X) \\text{ variance}, \\quad \\sigma \\text{ écart type}$",
+      "$X \\sim \\mathcal{B}(n, p) : X \\text{ suit la loi binomiale}$"
+    ]
+  },
+  {
+    "id": "quelle-formule",
+    "titre": "Quelle formule dois-je utiliser ?",
+    "categorie": "Choisir une formule",
+    "definition": "Choisir une formule, ce n'est pas deviner : c'est décrire l'expérience avec les bons mots. « Ou » appelle une addition, « et » appelle une multiplication, « sachant » appelle une probabilité conditionnelle, « groupe sans ordre » appelle les combinaisons, et chaque loi correspond à un type d'expérience précis. L'arbre de décision ci-dessous pose les questions dans le bon ordre.",
+    "intuition": "Imagine-toi devant un protocole : avant de prendre un instrument, tu te demandes ce que tu mesures. Ici, avant de calculer, demande-toi : est-ce un « ou » ou un « et » ? L'ordre compte-t-il ? Les épreuves sont-elles indépendantes, avec ou sans remise ? On compte des succès, on attend le premier, ou on compte des événements dans un temps ? Chaque réponse désigne un instrument, c'est-à-dire une formule.",
+    "regles": [
+      "Étape $1$ : définis les événements ou la variable en une phrase, avec des lettres. La moitié des erreurs disparaît à cette étape.",
+      "Étape $2$ : repère les mots-clés. « Ou », « au moins l'un » : addition. « Et », « à la fois », « de suite » : multiplication. « Sachant », « parmi », « chez les » : conditionnelle. « Au moins un » : contraire.",
+      "Étape $3$ : demande-toi si l'ordre compte (arrangements, permutations) ou non (combinaisons), et si les tirages sont avec remise (indépendance, binomiale) ou sans remise (conditionnelles, hypergéométrique).",
+      "Étape $4$ : pour une loi, décris l'expérience : une épreuve (Bernoulli), $n$ épreuves indépendantes et comptage des succès (binomiale), attente du premier succès (géométrique), échantillon sans remise (hypergéométrique), événements dans un temps avec un taux moyen (Poisson), temps d'attente également probable sur un intervalle (uniforme continue).",
+      "Étape $5$ : vérifie le résultat. Une probabilité est entre $0$ et $1$ ; une espérance de comptage est entre $0$ et $n$ ; la somme des probabilités d'une loi vaut $1$. Si ce n'est pas le cas, la formule choisie ou le calcul est faux.",
+      "En cas de doute entre deux formules, teste-les sur un petit cas que tu peux énumérer à la main : la bonne formule doit redonner le comptage direct."
+    ],
+    "exemples": [
+      {
+        "titre": "Scénario : deux graines indépendantes",
+        "calcul": "$$P(\\text{les deux germent}) = 0{,}8 \\times 0{,}8 = 0{,}64 \\qquad \\text{et} \\qquad P(\\text{au moins une germe}) = 1 - 0{,}2^2 = 0{,}96$$",
+        "explication": "« Les deux » est un « et » entre événements indépendants : on multiplie. « Au moins une » passe par le contraire « aucune » : $1 - 0{,}04 = 0{,}96$. Deux questions, deux réflexes différents."
+      },
+      {
+        "titre": "Scénario : choisir un groupe ou attribuer des rôles",
+        "calcul": "$$\\text{Binôme parmi } 6 : \\binom{6}{2} = 15 \\qquad \\text{Président et secrétaire parmi } 6 : A_6^2 = 30$$",
+        "explication": "Même effectif de départ, réponses différentes : sans rôles, l'ordre ne compte pas, combinaisons ; avec rôles distincts, l'ordre compte, arrangements."
+      },
+      {
+        "titre": "Scénario : reconnaître la loi",
+        "calcul": "$$10 \\text{ graines indépendantes, } p = 0{,}8, \\text{ nombre de germinations} \\;\\Longrightarrow\\; X \\sim \\mathcal{B}(10 ; 0{,}8)$$",
+        "explication": "Nombre d'épreuves fixé ($10$), indépendance, même $p$, comptage des succès : les quatre conditions de la binomiale sont réunies. Si les graines étaient tirées sans remise d'un petit lot, ce serait l'hypergéométrique ; si on attendait la première germination, la géométrique."
+      }
+    ],
+    "erreurs": [
+      "Choisir la formule d'après les nombres de l'énoncé plutôt que d'après la structure de l'expérience.",
+      "Additionner pour un « et » ou multiplier pour un « ou » : relis la question et souligne le mot de liaison.",
+      "Utiliser la binomiale pour des tirages sans remise dans une petite population : c'est l'hypergéométrique, car $p$ change à chaque tirage.",
+      "Confondre incompatible et indépendant : le premier donne une intersection nulle, le second un produit de probabilités.",
+      "Répondre $P(A \\mid B)$ quand la question demande $P(B \\mid A)$ : c'est le piège de Bayes, fréquent avec les tests de dépistage.",
+      "Ne pas vérifier qu'une probabilité calculée est entre $0$ et $1$."
+    ],
+    "exercices": [
+      {
+        "question": "On tire deux boules sans remise dans une boîte et on veut la probabilité que les deux soient rouges. Le bon réflexe est :",
+        "choix": [
+          "calculer une combinaison seule, sans probabilité",
+          "additionner les deux probabilités",
+          "utiliser la loi de Poisson",
+          "multiplier $P(\\text{première rouge})$ par $P(\\text{deuxième rouge} \\mid \\text{première rouge})$"
+        ],
+        "bonne": 3,
+        "explication": "C'est un « et » entre deux tirages dépendants, car sans remise : $P(A \\cap B) = P(A) \\times P(B \\mid A)$, avec la deuxième probabilité recalculée après le premier tirage."
+      },
+      {
+        "question": "On compte le nombre d'appels reçus en une heure, en moyenne $3$ par heure. Quelle loi ?",
+        "choix": [
+          "binomiale",
+          "uniforme continue",
+          "Poisson de paramètre $\\lambda = 3$",
+          "Bernoulli"
+        ],
+        "bonne": 2,
+        "explication": "Des événements dans un temps donné, sans nombre d'épreuves fixé, avec un taux moyen : c'est la loi de Poisson."
+      },
+      {
+        "question": "On choisit $4$ plantes parmi $12$ pour un traitement, sans ordre ni rôles. Quel comptage ?",
+        "choix": [
+          "$A_{12}^4$",
+          "$12^4$",
+          "$12!$",
+          "$\\binom{12}{4}$"
+        ],
+        "bonne": 3,
+        "explication": "Un groupe sans ordre : combinaisons, $\\binom{12}{4}$. Les arrangements compteraient chaque groupe $4!$ fois."
+      }
+    ],
+    "applicationBio": "Tous les scénarios biologiques du cours passent par ce choix : germination de graines, tests de dépistage, comptage de colonies ou d'appels, temps d'attente, formation de groupes de TP.",
+    "lienChapitres": "c6 (Choisir le bon modèle et réussir l'examen) en priorité ; l'arbre mobilise c1 (événements, combinatoire), c2 (conditionnelles, Bayes, indépendance), c3 (moyenne et variance), c4 (Bernoulli, binomiale, géométrique, hypergéométrique) et c5 (Poisson, uniforme, descriptive).",
+    "formulesCles": [
+      "$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$",
+      "$P(A \\cap B) = P(A) \\times P(B \\mid A)$",
+      "$P(X \\ge 1) = 1 - P(X = 0)$",
+      "$\\binom{n}{k} = \\dfrac{n!}{k!(n-k)!} \\quad \\text{et} \\quad A_n^k = \\dfrac{n!}{(n-k)!}$",
+      "$P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k} \\quad \\text{(binomiale)}$",
+      "$P(X = k) = e^{-\\lambda} \\dfrac{\\lambda^k}{k!} \\quad \\text{(Poisson)}$"
+    ],
+    "arbreDecision": {
+      "modeEmploi": "Lis l'énoncé lentement, puis parcours les noeuds dans l'ordre. À chaque noeud, choisis l'option qui correspond à ta situation : elle te donne la formule, pourquoi c'est celle-là, et pourquoi les autres ne conviennent pas. Les noeuds $1$ à $3$ concernent les probabilités d'événements, le noeud $4$ le dénombrement, le noeud $5$ les résumés numériques, et les noeuds $6$ et $7$ le choix d'une loi. Tu n'as pas besoin de tout parcourir : va directement au noeud qui correspond à ta question.",
+      "noeuds": [
+        {
+          "id": "addition-ou-multiplication",
+          "etape": 1,
+          "question": "Dans l'énoncé, les événements sont-ils reliés par « ou » ou par « et » ? Cherche les mots : ou, au moins l'un, l'un ou l'autre, contre et, à la fois, les deux, puis, ensuite, de suite.",
+          "options": [
+            {
+              "reponse": "C'est un « ou » : je veux la probabilité que $A$ se produise, ou $B$, ou les deux.",
+              "conclusion": "Additionner, avec correction si les deux peuvent arriver ensemble.",
+              "formule": "$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$, et si $A$ et $B$ sont incompatibles, $P(A \\cup B) = P(A) + P(B)$.",
+              "pourquoi": "L'union rassemble des cas différents : on additionne leurs probabilités. Si la zone commune existe, elle a été comptée deux fois, on la retire une fois.",
+              "pasLesAutres": "Multiplier donnerait la probabilité que les deux arrivent ensemble, ce qui est une question différente et un résultat plus petit. Exemple : $P(A) = 0{,}5$, $P(B) = 0{,}4$, $P(A \\cap B) = 0{,}2$ donnent $P(A \\cup B) = 0{,}5 + 0{,}4 - 0{,}2 = 0{,}7$, alors que le produit vaudrait $0{,}2$."
+            },
+            {
+              "reponse": "C'est un « et » : je veux la probabilité que $A$ et $B$ se produisent tous les deux, par exemple deux tirages de suite.",
+              "conclusion": "Multiplier, le long du chemin : probabilité du premier, fois probabilité du second sachant le premier.",
+              "formule": "$P(A \\cap B) = P(A) \\times P(B \\mid A)$, et si $A$ et $B$ sont indépendants, $P(A \\cap B) = P(A) \\times P(B)$.",
+              "pourquoi": "Exiger deux choses à la fois restreint les cas possibles : la probabilité diminue, ce que traduit une multiplication par un nombre entre $0$ et $1$.",
+              "pasLesAutres": "Additionner répondrait à « l'un ou l'autre » et pourrait dépasser $1$, ce qui est impossible pour une probabilité. Exemple : deux piles de suite avec une pièce équilibrée valent $\\dfrac{1}{2} \\times \\dfrac{1}{2} = \\dfrac{1}{4}$, pas $\\dfrac{1}{2} + \\dfrac{1}{2} = 1$."
+            },
+            {
+              "reponse": "C'est un « au moins un » : au moins une graine germée, au moins un malade, au moins un appel.",
+              "conclusion": "Passer par le contraire : $1$ moins la probabilité d'aucun.",
+              "formule": "$P(X \\ge 1) = 1 - P(X = 0)$.",
+              "pourquoi": "« Au moins un » regroupe beaucoup de cas ($1$, $2$, $3$, et ainsi de suite), alors que son contraire « aucun » est un seul cas, souvent facile à calculer.",
+              "pasLesAutres": "Additionner $P(X=1) + P(X=2) + \\cdots$ est correct en théorie mais long et source d'erreurs ; multiplier ne correspond pas à la question. Le contraire donne le même résultat en un calcul."
+            }
+          ]
+        },
+        {
+          "id": "independants-ou-incompatibles",
+          "etape": 2,
+          "question": "Les deux événements peuvent-ils se produire ensemble ? Et si l'un se produit, est-ce que la probabilité de l'autre change ?",
+          "options": [
+            {
+              "reponse": "Ils ne peuvent pas se produire ensemble : par exemple obtenir $1$ et obtenir $2$ au même lancer de dé.",
+              "conclusion": "Événements incompatibles : intersection vide, on additionne pour l'union.",
+              "formule": "$A \\cap B = \\emptyset$, $P(A \\cap B) = 0$, $P(A \\cup B) = P(A) + P(B)$.",
+              "pourquoi": "Aucune issue n'appartient aux deux événements à la fois, donc la probabilité des deux ensemble est nulle et il n'y a rien à retirer dans l'addition.",
+              "pasLesAutres": "Ils ne sont surtout pas indépendants : si $A$ se produit, $B$ devient impossible, donc $P(B \\mid A) = 0 \\ne P(B)$. Deux événements incompatibles de probabilités strictement positives ne peuvent jamais être indépendants."
+            },
+            {
+              "reponse": "Ils peuvent se produire ensemble, et l'un ne change pas la probabilité de l'autre : par exemple deux lancers de pièce séparés, ou des graines qui germent chacune de son côté.",
+              "conclusion": "Événements indépendants : on multiplie les probabilités pour l'intersection.",
+              "formule": "$P(A \\cap B) = P(A) \\times P(B)$ et $P(B \\mid A) = P(B)$.",
+              "pourquoi": "Savoir que $A$ s'est produit n'apprend rien sur $B$ : la probabilité conditionnelle égale la probabilité simple, et la formule générale $P(A) \\times P(B \\mid A)$ devient $P(A) \\times P(B)$.",
+              "pasLesAutres": "Ce n'est pas de l'incompatibilité, car les deux peuvent arriver ensemble avec une probabilité strictement positive, par exemple deux piles de probabilité $\\dfrac{1}{4}$. Et pour l'union, il faut toujours retirer l'intersection : $P(A \\cup B) = P(A) + P(B) - P(A)P(B)$."
+            },
+            {
+              "reponse": "Ils peuvent se produire ensemble, mais l'un change la probabilité de l'autre : par exemple deux tirages sans remise dans une même boîte.",
+              "conclusion": "Ni incompatibles ni indépendants : utiliser la probabilité conditionnelle.",
+              "formule": "$P(A \\cap B) = P(A) \\times P(B \\mid A)$, avec $P(B \\mid A)$ recalculée après le premier tirage.",
+              "pourquoi": "Sans remise, la composition de la boîte change après le premier tirage : la deuxième probabilité dépend du premier résultat. Exemple : $3$ boules rouges et $1$ bleue, $P(\\text{deux rouges}) = \\dfrac{3}{4} \\times \\dfrac{2}{3} = \\dfrac{1}{2}$.",
+              "pasLesAutres": "Multiplier $P(A) \\times P(B)$ comme si c'était indépendant donnerait $\\dfrac{3}{4} \\times \\dfrac{3}{4}$, ce qui ignore la boule déjà retirée. Additionner répondrait à un « ou », pas à un « et »."
+            }
+          ]
+        },
+        {
+          "id": "simple-ou-conditionnelle",
+          "etape": 3,
+          "question": "La question donne-t-elle une information déjà connue, du type « sachant que », « parmi », « chez les », « étant donné que » ? Et dans quel sens va la question par rapport aux données ?",
+          "options": [
+            {
+              "reponse": "Aucune information préalable : on demande la probabilité d'un événement dans l'ensemble de départ.",
+              "conclusion": "Probabilité simple, dans l'univers entier.",
+              "formule": "En équiprobabilité, $P(A) = \\dfrac{\\text{cas favorables}}{\\text{cas possibles}}$ ; dans un tableau, effectif de la case ou de la marge divisé par l'effectif total.",
+              "pourquoi": "On ne restreint pas l'univers : le dénominateur est le total de départ. Exemple : sur $20$ personnes dont $6$ lisent, $P(L) = \\dfrac{6}{20} = 0{,}3$.",
+              "pasLesAutres": "Une probabilité conditionnelle utiliserait un dénominateur plus petit (un sous-groupe) et répondrait à une autre question."
+            },
+            {
+              "reponse": "On sait déjà qu'un événement $B$ est réalisé, et on demande la probabilité de $A$ dans ce sous-groupe.",
+              "conclusion": "Probabilité conditionnelle : on restreint l'univers à $B$.",
+              "formule": "$P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}$, et dans un tableau, case commune divisée par le total de la ligne ou de la colonne $B$.",
+              "pourquoi": "L'information « $B$ est réalisé » élimine toutes les issues hors de $B$ : le nouvel univers est $B$, d'où le dénominateur $P(B)$. Exemple : parmi $10$ sportifs dont $4$ lisent, $P(L \\mid S) = \\dfrac{4}{10} = 0{,}4$, différent de $P(L) = 0{,}3$.",
+              "pasLesAutres": "La probabilité simple $P(A)$ ignorerait l'information donnée. Et $P(B \\mid A)$ irait dans le mauvais sens : l'ordre des lettres compte, $P(A \\mid B) \\ne P(B \\mid A)$ en général."
+            },
+            {
+              "reponse": "On connaît les probabilités dans un sens (par exemple $P(\\text{test positif} \\mid \\text{malade})$) mais la question demande le sens inverse (probabilité d'être malade sachant le test positif).",
+              "conclusion": "Formule de Bayes, avec les probabilités totales au dénominateur.",
+              "formule": "$P(B \\mid A) = \\dfrac{P(A \\mid B) \\times P(B)}{P(A)}$, où $P(A) = P(A \\mid B)P(B) + P(A \\mid B^c)P(B^c)$.",
+              "pourquoi": "Bayes inverse le conditionnement en tenant compte de la fréquence de départ de $B$ : un test positif ne signifie pas automatiquement malade, surtout si la maladie est rare. Exemple du tableau sport et lecture : $P(S \\mid L) = \\dfrac{4}{6} = \\dfrac{2}{3}$, alors que $P(L \\mid S) = 0{,}4$.",
+              "pasLesAutres": "Répondre directement $P(A \\mid B)$ confond les deux sens, erreur classique des tests de dépistage. La probabilité simple ne tient pas compte de l'information observée."
+            },
+            {
+              "reponse": "On demande la probabilité d'un événement qui peut arriver par plusieurs chemins exclusifs, par exemple être positif en étant malade ou en étant sain.",
+              "conclusion": "Probabilités totales : additionner les chemins.",
+              "formule": "$P(A) = P(A \\mid B)P(B) + P(A \\mid B^c)P(B^c)$.",
+              "pourquoi": "On découpe l'univers en deux groupes incompatibles, $B$ et $B^c$, on calcule la contribution de chaque chemin (une multiplication), puis on additionne les chemins (un « ou »).",
+              "pasLesAutres": "Un seul terme oublierait un des chemins ; une probabilité conditionnelle seule répondrait à « sachant $B$ », alors que la question ne donne aucune information préalable."
+            }
+          ]
+        },
+        {
+          "id": "arrangements-ou-combinaisons",
+          "etape": 4,
+          "question": "On choisit des objets parmi un ensemble. Si j'échange deux objets choisis, est-ce que le résultat change ? Et est-ce que je choisis tous les objets ?",
+          "options": [
+            {
+              "reponse": "Oui, l'ordre change le résultat (rôles distincts, podium, ordre de passage), et je choisis une partie des objets.",
+              "conclusion": "Arrangements : choix ordonnés sans répétition.",
+              "formule": "$A_n^k = n \\times (n-1) \\times \\cdots \\times (n-k+1) = \\dfrac{n!}{(n-k)!}$.",
+              "pourquoi": "Chaque place a un rôle différent : $n$ choix pour la première, $n-1$ pour la deuxième, et ainsi de suite. Exemple : un président et un secrétaire parmi $6$ personnes, $A_6^2 = 6 \\times 5 = 30$.",
+              "pasLesAutres": "Les combinaisons donneraient $\\binom{6}{2} = 15$, en fusionnant les deux ordres de chaque paire, alors qu'ici échanger président et secrétaire change le résultat."
+            },
+            {
+              "reponse": "Non, l'ordre ne change rien : je forme un groupe, un binôme, un échantillon sans rôles.",
+              "conclusion": "Combinaisons : choix non ordonnés.",
+              "formule": "$\\binom{n}{k} = \\dfrac{n!}{k! \\times (n-k)!}$.",
+              "pourquoi": "Le groupe $\\{A, B\\}$ est le même que $\\{B, A\\}$ : on divise les choix ordonnés par le nombre d'ordres du même groupe, $k!$. Exemple : un binôme parmi $6$ personnes, $\\binom{6}{2} = 15$.",
+              "pasLesAutres": "Les arrangements compteraient chaque groupe $k!$ fois. Les permutations rangeraient tous les objets, alors qu'on n'en choisit qu'une partie."
+            },
+            {
+              "reponse": "Je range tous les objets distincts en ligne, dans un ordre.",
+              "conclusion": "Permutations : $n!$ rangements.",
+              "formule": "$n! = n \\times (n-1) \\times \\cdots \\times 1$, qui est aussi $A_n^n$.",
+              "pourquoi": "On utilise chaque objet exactement une fois : $n$ choix pour la première place, puis $n-1$, jusqu'à $1$.",
+              "pasLesAutres": "Les combinaisons $\\binom{n}{n} = 1$ diraient seulement qu'il y a un seul groupe (tout le monde), sans tenir compte des ordres possibles."
+            },
+            {
+              "reponse": "Les tirages se font avec remise, ou les répétitions sont permises (codes, tirages successifs avec remise).",
+              "conclusion": "Ni arrangements ni combinaisons : produit simple, $n^k$ si chaque tirage a $n$ possibilités.",
+              "formule": "$n^k$ pour $k$ tirages indépendants avec $n$ issues possibles à chaque fois.",
+              "pourquoi": "Avec remise, le nombre de choix ne diminue pas d'un tirage à l'autre : on multiplie $n$ par lui-même $k$ fois.",
+              "pasLesAutres": "Les arrangements supposent des objets distincts sans répétition ; ils sous-compteraient les cas avec répétition."
+            }
+          ]
+        },
+        {
+          "id": "moyenne-ou-variance",
+          "etape": 5,
+          "question": "La question demande-t-elle une valeur typique, centrale, ou bien l'ampleur de la dispersion autour de cette valeur ?",
+          "options": [
+            {
+              "reponse": "Une valeur typique : « en moyenne », « combien attend-on », « valeur attendue ».",
+              "conclusion": "Moyenne d'une série, ou espérance d'une variable aléatoire.",
+              "formule": "$\\bar{x} = \\dfrac{1}{n} \\sum_{i=1}^{n} x_i$ pour des mesures ; $E(X) = \\sum_i x_i P(X = x_i)$ pour une variable discrète.",
+              "pourquoi": "La moyenne équilibre les valeurs : c'est le centre de gravité des données ou de la loi. Pour une loi binomiale, $E(X) = n p$ ; pour Poisson, $E(X) = \\lambda$.",
+              "pasLesAutres": "La variance ne dit pas où sont les valeurs, seulement comment elles s'étalent : deux séries de moyennes très différentes peuvent avoir la même variance."
+            },
+            {
+              "reponse": "La dispersion : « de combien les valeurs s'écartent-elles », « variabilité », « précision », « écart type ».",
+              "conclusion": "Variance, puis écart type par la racine carrée.",
+              "formule": "$\\operatorname{Var}(X) = E(X^2) - (E(X))^2$, et $\\sigma = \\sqrt{\\operatorname{Var}(X)}$.",
+              "pourquoi": "La variance moyenne les carrés des écarts à la moyenne ; sa racine, l'écart type, revient dans l'unité des données et se lit comme un écart typique. Exemple binomial $n = 10$, $p = 0{,}8$ : $E(X) = 8$, $\\operatorname{Var}(X) = n p q = 1{,}6$, $\\sigma \\approx 1{,}26$.",
+              "pasLesAutres": "La moyenne seule ne dit rien de l'étalement : des graines germant presque toujours au même jour et d'autres très dispersées peuvent partager la même moyenne. Donner la variance sans racine quand on demande un écart type laisse le résultat en unités au carré."
+            },
+            {
+              "reponse": "On transforme la variable, par exemple $Y = aX + b$ (changement d'unité ou d'origine).",
+              "conclusion": "Appliquer les règles de transformation affine, différentes pour la moyenne et la variance.",
+              "formule": "$E(aX + b) = a E(X) + b$ et $\\operatorname{Var}(aX + b) = a^2 \\operatorname{Var}(X)$.",
+              "pourquoi": "Ajouter une constante $b$ déplace la moyenne mais ne change pas la dispersion ; multiplier par $a$ multiplie les écarts par $|a|$, donc la variance par $a^2$.",
+              "pasLesAutres": "Appliquer la même règle aux deux est l'erreur classique : $\\operatorname{Var}(X + b) = \\operatorname{Var}(X)$, le $b$ disparaît, et $\\operatorname{Var}(aX)$ vaut $a^2 \\operatorname{Var}(X)$, pas $a \\operatorname{Var}(X)$."
+            }
+          ]
+        },
+        {
+          "id": "choisir-une-loi-discrete",
+          "etape": 6,
+          "question": "La variable compte quelque chose. Décris l'expérience : combien d'épreuves, avec ou sans remise, attend-on un premier succès, ou compte-t-on des événements dans un temps donné ?",
+          "options": [
+            {
+              "reponse": "Une seule épreuve à deux issues, succès ou échec : une graine germe ou non, un patient guérit ou non.",
+              "conclusion": "Loi de Bernoulli de paramètre $p$.",
+              "formule": "$P(X = 1) = p$, $P(X = 0) = 1 - p$, $E(X) = p$, $\\operatorname{Var}(X) = p(1-p)$.",
+              "pourquoi": "Il n'y a qu'une épreuve et deux valeurs possibles, $1$ pour le succès et $0$ pour l'échec : c'est la brique de base des autres lois de comptage.",
+              "pasLesAutres": "La binomiale compte les succès sur plusieurs épreuves ; avec une seule épreuve elle se réduit à Bernoulli, donc autant nommer directement Bernoulli. Exemple : $p = 0{,}8$ donne $E(X) = 0{,}8$ et $\\operatorname{Var}(X) = 0{,}8 \\times 0{,}2 = 0{,}16$."
+            },
+            {
+              "reponse": "On répète $n$ fois la même épreuve, indépendamment, avec la même probabilité de succès $p$, et on compte le nombre total de succès. Tirages avec remise, ou population très grande.",
+              "conclusion": "Loi binomiale $\\mathcal{B}(n, p)$.",
+              "formule": "$P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}$, $E(X) = n p$, $\\operatorname{Var}(X) = n p (1-p)$.",
+              "pourquoi": "Il faut $k$ succès et $n-k$ échecs, dans n'importe quel ordre : $\\binom{n}{k}$ compte les ordres possibles, $p^k (1-p)^{n-k}$ est la probabilité d'un ordre précis, par indépendance. Exemple : $10$ graines, $p = 0{,}8$, $P(X = 10) = 0{,}8^{10} \\approx 0{,}107$.",
+              "pasLesAutres": "L'hypergéométrique concerne les tirages sans remise dans une petite population, où $p$ change à chaque tirage. La géométrique attend le premier succès au lieu de compter les succès en $n$ épreuves fixées. Poisson compte des événements dans un temps continu, sans nombre d'épreuves fixé."
+            },
+            {
+              "reponse": "On répète l'épreuve jusqu'au premier succès et on compte le rang de ce premier succès : attendre le premier pile, la première graine germée dans une suite d'essais.",
+              "conclusion": "Loi géométrique de paramètre $p$ (convention du cours : rang du premier succès, à partir de $1$).",
+              "formule": "$P(X = k) = (1-p)^{k-1} p$ pour $k \\ge 1$, $E(X) = \\dfrac{1}{p}$.",
+              "pourquoi": "Pour que le premier succès arrive au rang $k$, il faut $k-1$ échecs puis un succès, d'où le produit $(1-p)^{k-1} p$. Exemple : $p = 0{,}25$, $P(X = 3) = 0{,}75^2 \\times 0{,}25 = 0{,}140625$ et $E(X) = 4$ essais en moyenne.",
+              "pasLesAutres": "La binomiale suppose un nombre d'épreuves $n$ fixé à l'avance, alors qu'ici on s'arrête dès le premier succès, sans limite fixée. Vérifie la convention de ton cours : certains définissent la géométrique comme le nombre d'échecs avant le premier succès, à partir de $0$."
+            },
+            {
+              "reponse": "On tire sans remise un échantillon dans une population finie contenant deux catégories, par exemple des boules rouges et bleues, des graines saines et malades, et on compte les succès dans l'échantillon.",
+              "conclusion": "Loi hypergéométrique.",
+              "formule": "Si la population compte $N$ individus dont $K$ succès, et qu'on en tire $n$ sans remise, $P(X = k) = \\dfrac{\\binom{K}{k} \\binom{N-K}{n-k}}{\\binom{N}{n}}$.",
+              "pourquoi": "Sans remise, la composition change à chaque tirage : les épreuves ne sont pas indépendantes et $p$ n'est pas constant. On compte donc les groupes favorables parmi tous les groupes possibles. Exemple : $N = 10$ dont $K = 4$ rouges, $n = 2$ tirages, $P(X = 2) = \\dfrac{\\binom{4}{2}}{\\binom{10}{2}} = \\dfrac{6}{45} = \\dfrac{2}{15} \\approx 0{,}133$.",
+              "pasLesAutres": "La binomiale supposerait l'indépendance et un $p$ constant, comme avec remise. Elle ne devient une bonne approximation que si la population est très grande devant l'échantillon ; dans les TD, sans remise dans une petite population appelle l'hypergéométrique."
+            },
+            {
+              "reponse": "On compte des événements qui arrivent au hasard dans un temps ou un espace donné, sans nombre d'épreuves fixé : appels par heure, colonies sur une boîte, mutations sur un segment. On connaît le nombre moyen $\\lambda$ par unité.",
+              "conclusion": "Loi de Poisson de paramètre $\\lambda$.",
+              "formule": "$P(X = k) = e^{-\\lambda} \\dfrac{\\lambda^k}{k!}$, $E(X) = \\lambda$, $\\operatorname{Var}(X) = \\lambda$.",
+              "pourquoi": "Il n'y a pas d'épreuves successives mais un flux d'événements rares et indépendants : seul le taux moyen $\\lambda$ compte. Exemple : $\\lambda = 2$ appels par heure, $P(X = 0) = e^{-2} \\approx 0{,}135$ et $P(X = 2) = e^{-2} \\times \\dfrac{4}{2} \\approx 0{,}271$. Si la durée double, $\\lambda$ double aussi.",
+              "pasLesAutres": "La binomiale exige un nombre $n$ d'épreuves fixé et une probabilité $p$ par épreuve, absents ici. La géométrique attend un premier succès, elle ne compte pas les événements sur une durée."
+            }
+          ]
+        },
+        {
+          "id": "loi-uniforme-continue",
+          "etape": 7,
+          "question": "La variable est-elle continue, comme un temps d'attente ou une mesure, et toutes les valeurs d'un intervalle sont-elles également probables ?",
+          "options": [
+            {
+              "reponse": "Oui : par exemple un bus qui passe toutes les $10$ minutes, on arrive au hasard et le temps d'attente est entre $0$ et $10$ minutes, toutes les valeurs également possibles.",
+              "conclusion": "Loi uniforme continue sur $[a, b]$.",
+              "formule": "Densité $f(x) = \\dfrac{1}{b-a}$ sur $[a, b]$ ; $P(c \\le X \\le d) = \\dfrac{d-c}{b-a}$ ; $E(X) = \\dfrac{a+b}{2}$ ; $\\operatorname{Var}(X) = \\dfrac{(b-a)^2}{12}$.",
+              "pourquoi": "La probabilité est proportionnelle à la longueur de l'intervalle : c'est un rapport de longueurs. Exemple : attente uniforme entre $0$ et $10$, $P(2 \\le X \\le 5) = \\dfrac{5-2}{10-0} = \\dfrac{3}{10} = 0{,}3$, et $E(X) = 5$.",
+              "pasLesAutres": "Les lois discrètes (Bernoulli, binomiale, géométrique, hypergéométrique, Poisson) comptent des événements entiers ; ici $X$ prend des valeurs continues, et la probabilité d'une valeur exacte isolée vaut $0$ : seules les probabilités d'intervalles ont un sens. Ne pas confondre avec la loi uniforme discrète d'un dé, où chaque face a probabilité $\\dfrac{1}{6}$."
+            },
+            {
+              "reponse": "La variable est continue mais les valeurs ne sont pas également probables, ou l'énoncé ne parle pas d'un intervalle d'égale probabilité.",
+              "conclusion": "Ce n'est pas l'uniforme : relis l'énoncé, la loi est probablement donnée par une densité ou une fonction de répartition à utiliser telle quelle.",
+              "formule": "$P(c \\le X \\le d) = F(d) - F(c)$ si la fonction de répartition $F$ est donnée, ou aire sous la densité entre $c$ et $d$.",
+              "pourquoi": "Sans égalité des probabilités sur l'intervalle, le rapport de longueurs ne s'applique pas ; il faut la densité ou la répartition fournie par l'énoncé.",
+              "pasLesAutres": "Appliquer la formule uniforme par habitude donnerait un résultat faux dès que la densité n'est pas constante."
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

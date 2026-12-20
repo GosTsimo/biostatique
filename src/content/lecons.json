@@ -1,0 +1,1703 @@
+{
+  "chapitres": [
+    {
+      "id": "c1",
+      "titre": "Probabilités de base et combinatoire",
+      "description": "Nommer tous les résultats possibles, traduire « non / et / ou », et compter sans se tromper quand l'ordre compte ou non.",
+      "duree": "≈ 50 min",
+      "lecons": [
+        {
+          "id": "c1l1",
+          "titre": "Univers, événement, équiprobabilité",
+          "quoi": "L'univers $\\Omega$ est la liste de tous les résultats possibles d'une expérience. Un événement $A$ est une partie de cette liste : les résultats qui nous intéressent. Si toutes les issues ont la même chance (équiprobabilité), la probabilité est simplement : cas favorables divisés par cas possibles. L'événement certain $\\Omega$ a probabilité 1, l'impossible $\\emptyset$ a probabilité 0.",
+          "pourquoiBio": "En biologie, on commence toujours par lister ce qui peut arriver : une graine germe ou non, une colonie est présente ou absente. Sans cette liste, on ne sait pas sur quoi porte le calcul.",
+          "visuel": "urne",
+          "formule": "$$P(A)=\\dfrac{\\text{nombre d'issues favorables}}{\\text{nombre total d'issues}}\\ ;\\ P(\\Omega)=1\\ ;\\ P(\\emptyset)=0$$",
+          "symboles": [
+            [
+              "$\\Omega$",
+              "univers : tous les résultats possibles"
+            ],
+            [
+              "$A$",
+              "événement : résultats favorables"
+            ],
+            [
+              "$P(A)$",
+              "probabilité de $A$, entre 0 et 1"
+            ],
+            [
+              "$\\emptyset$",
+              "événement impossible"
+            ]
+          ],
+          "exempleSimple": "Dé équilibré : $\\Omega=\\{1, 2, 3, 4, 5, 6\\}$. $A$=« nombre pair »$=\\{2, 4, 6\\}$. Étape 1 : $\\text{favorables}=3$. Étape 2 : $\\text{total}=6$. Étape 3 : $P(A)=\\dfrac{3}{6}=\\dfrac{1}{2}=50\\,\\%$. Obtenir 7 est impossible : $P=0$.",
+          "exempleBio": "Analogie biologie (complément étiqueté) : pour une graine, $\\Omega=\\{\\text{germe}, \\text{ne germe pas}\\}$. Attention : ces deux issues n'ont pas forcément la même probabilité, donc on ne peut pas écrire $\\dfrac{1}{2}$ sans information.",
+          "miniExercice": {
+            "question": "Une boîte contient 4 boules identiques au toucher, 1 rouge. $P(\\text{rouge})=?$",
+            "reponse": "$\\dfrac{1}{4}$",
+            "explication": "1 cas favorable sur 4 cas possibles, si le tirage est équiprobable."
+          },
+          "aRetenir": "$\\dfrac{\\text{Favorables}}{\\text{possibles}}$ seulement si les issues sont équiprobables. D'abord lister $\\Omega$, ensuite compter.",
+          "plusSimple": "Imagine un sac de billes toutes pareilles au toucher : la probabilité, c'est la part des billes qui t'intéressent dans le sac.",
+          "source": "TD1 ex. 1"
+        },
+        {
+          "id": "c1l2",
+          "titre": "Contraire, « et », « ou »",
+          "quoi": "Le contraire $A^c$, c'est « $A$ n'arrive pas » : $P(A^c)=1-P(A)$. « $A$ et $B$ » s'écrit $A\\cap B$ (les deux à la fois). « $A$ ou $B$ » s'écrit $A\\cup B$ et, en probabilités, le « ou » est inclusif : $A$ seul, $B$ seul, ou les deux. Pour ne pas compter deux fois la partie commune : $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$. Si $A$ et $B$ ne peuvent pas arriver ensemble (incompatibles), l'intersection vaut 0 et on additionne directement.",
+          "pourquoiBio": "En biologie : « plante malade ou carencée » peut cumuler les deux. Oublier le recouvrement, c'est compter deux fois les plantes à la fois malades et carencées.",
+          "visuel": "venn",
+          "formule": "$$P(A^c)=1-P(A)\\ ;\\ P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$$",
+          "symboles": [
+            [
+              "$A^c$",
+              "contraire de $A$ : $A$ n'arrive pas"
+            ],
+            [
+              "$\\cap$",
+              "« et » : les deux ensemble"
+            ],
+            [
+              "$\\cup$",
+              "« ou » inclusif : au moins l'un des deux"
+            ]
+          ],
+          "exempleSimple": "Boîte de 10 boules dont 3 rouges : $P(\\text{rouge})=\\dfrac{3}{10}$, donc $P(\\text{non rouge})=1-\\dfrac{3}{10}=\\dfrac{7}{10}$. Dé : $A=\\{2, 4, 6\\}, B=\\{5, 6\\}$. $A\\cap B=\\{6\\}, A\\cup B=\\{2, 4, 5, 6\\}$. $P(A\\cup B)=\\dfrac{3}{6}+\\dfrac{2}{6}-\\dfrac{1}{6}=\\dfrac{4}{6}=\\dfrac{2}{3}$. Le 6, présent dans les deux, n'est compté qu'une fois.",
+          "exempleBio": "Analogie biologie (complément étiqueté) : sur 100 plantes, 30 ont un symptôme $A$, 20 un symptôme $B$, 10 les deux. Plantes avec au moins un symptôme : $30+20-10=40$, soit $40\\,\\%$.",
+          "miniExercice": {
+            "question": "Sur un dé, $P(\\text{obtenir 1 ou 2})=?$",
+            "reponse": "$\\dfrac{1}{3}$",
+            "explication": "$\\{1\\}$ et $\\{2\\}$ sont incompatibles : $\\dfrac{1}{6}+\\dfrac{1}{6}=\\dfrac{2}{6}=\\dfrac{1}{3}$."
+          },
+          "aRetenir": "« Non » → 1 moins. « Ou » → additionner puis retirer le double comptage.",
+          "plusSimple": "Dessine deux cercles qui se chevauchent : la zone du milieu appartient aux deux cercles, mais elle ne doit être comptée qu'une fois.",
+          "source": "TD1 ex. 2"
+        },
+        {
+          "id": "c1l3",
+          "titre": "Permutations, arrangements, combinaisons : l'ordre compte-t-il ?",
+          "quoi": "Trois questions à se poser avant de compter. Ranger tous les éléments dans un ordre : permutation, $n!$ façons. Choisir $k$ éléments parmi $n$ avec des rôles différents (l'ordre compte), sans répétition : arrangement $A(n, k)=\\dfrac{n!}{(n-k)!}$. Choisir $k$ éléments sans rôles (l'ordre ne compte pas) : combinaison $C(n, k)=\\dfrac{n!}{k!(n-k)!}$. On lit $C(n, k)$ « $k$ parmi $n$ ». Par convention $0!=1$. Le principe multiplicatif dit : si une étape a $a$ choix et la suivante $b$ choix, le total est $a\\times b$.",
+          "pourquoiBio": "Choisir 2 plantes témoins parmi 5 sans rôles n'est pas pareil qu'attribuer « traitement » à l'une et « témoin » à l'autre : dans le second cas, échanger les rôles change l'expérience.",
+          "visuel": "arbre",
+          "formule": "$$n!=n\\times (n-1)\\times \\ldots\\times 1\\ ;\\ A(n, k)=\\dfrac{n!}{(n-k)!}\\ ;\\ C(n, k)=\\dfrac{n!}{k!(n-k)!}$$",
+          "symboles": [
+            [
+              "$n!$",
+              "factorielle : produit de 1 à $n$"
+            ],
+            [
+              "$k$",
+              "nombre d'éléments choisis"
+            ],
+            [
+              "$C(n, k)$",
+              "combinaisons : ordre indifférent"
+            ],
+            [
+              "$A(n, k)$",
+              "arrangements : ordre important"
+            ]
+          ],
+          "exempleSimple": "3 étudiants $A, B, C$. Rangement en ligne : $3\\times 2\\times 1=3!=6$. Responsable + adjoint distincts : 3 choix puis 2, soit 6 couples ordonnés. Binôme sans rôles : $\\{A, B\\}, \\{A, C\\}, \\{B, C\\}$ soit $C(3, 2)=3$. Chaque binôme correspond à 2 couples ordonnés, d'où la division par 2.",
+          "exempleBio": "Analogie biologie (complément étiqueté) : choisir 2 graines parmi 5 pour un lot sans rôles : $C(5, 2)=\\dfrac{(5\\times 4)}{2}=10$ lots possibles.",
+          "miniExercice": {
+            "question": "Combien de binômes sans rôles parmi 4 étudiants ?",
+            "reponse": "$6$",
+            "explication": "$C(4, 2)=\\dfrac{(4\\times 3)}{2}=6$."
+          },
+          "aRetenir": "Avant toute formule : « si j'échange deux éléments, est-ce que ça change quelque chose ? » Oui → arrangement. Non → combinaison.",
+          "plusSimple": "Un podium (1er, 2e, 3e) a des rôles ; une poignée de graines n'en a pas.",
+          "source": "TD1 ex. 3"
+        },
+        {
+          "id": "c1l4",
+          "titre": "« Au moins une » : passer par le contraire",
+          "quoi": "« Au moins une » veut dire $1, 2, 3\\ldots$ occurrences : c'est souvent long à calculer directement. Son contraire est « aucune », un seul cas. Donc $P(\\text{au moins une})=1-P(\\text{aucune})$. Attention à ne pas confondre avec « exactement une », qui est plus restrictif.",
+          "pourquoiBio": "« Au moins une graine germée dans le lot », « au moins une colonie sur la boîte » : ce sont des questions fréquentes, et le contraire « aucune » est souvent le calcul le plus simple.",
+          "visuel": "arbre",
+          "formule": "$$P(\\text{au moins une})=1-P(\\text{aucune})$$",
+          "symboles": [
+            [
+              "au moins une",
+              "1 ou plus"
+            ],
+            [
+              "aucune",
+              "zéro occurrence, contraire du précédent"
+            ],
+            [
+              "exactement une",
+              "une seule, ni plus ni moins"
+            ]
+          ],
+          "exempleSimple": "Boîte : 2 rouges, 2 bleues, 2 tirages sans remise. $P(\\text{deux bleues})=\\left(\\frac{2}{4}\\right)\\times \\left(\\frac{1}{3}\\right)=\\dfrac{1}{6}$. Donc $P(\\text{au moins une rouge})=1-\\dfrac{1}{6}=\\dfrac{5}{6}\\approx83{,}3\\,\\%$. Vérification : $P(\\text{exactement une})=\\dfrac{2}{3}$ et $P(\\text{deux rouges})=\\dfrac{1}{6}$, total $\\dfrac{2}{3}+\\dfrac{1}{6}=\\dfrac{5}{6}$. ✔",
+          "exempleBio": "Analogie biologie (complément étiqueté) : si la probabilité qu'aucune des 5 graines ne germe vaut 0,01, alors $P(\\text{au moins une germée})=1-0{,}01=0{,}99$.",
+          "miniExercice": {
+            "question": "$P(\\text{aucune réussite})=0{,}2$. $P(\\text{au moins une réussite})=?$",
+            "reponse": "$0{,}8$",
+            "explication": "$1-0{,}2=0{,}8$."
+          },
+          "aRetenir": "Dès que tu lis « au moins un(e) », pense « 1 moins aucune ».",
+          "plusSimple": "C'est comme chercher ses clés : plutôt que lister tous les endroits où elles peuvent être, on calcule la chance qu'elles ne soient nulle part… quand c'est plus simple.",
+          "source": "TD1 ex. 6 ; TD2 ex. 3, 6, 16"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "titre": "Conditionnel, probabilités totales, Bayes, indépendance",
+      "description": "Le cœur du raisonnement biologique : changer de groupe de référence, remonter d'un résultat vers sa cause probable, et ne pas confondre indépendance et incompatibilité.",
+      "duree": "≈ 60 min",
+      "lecons": [
+        {
+          "id": "c2l1",
+          "titre": "Probabilité conditionnelle : changer de groupe de référence",
+          "quoi": "$P(L\\mid S)$ se lit « probabilité de $L$ sachant $S$ ». On ne regarde plus toute la population, seulement le sous-groupe $S$ : le dénominateur change. Définition : $P(L\\mid S)=\\dfrac{P(S\\cap L)}{P(S)}$, quand $P(S)>0$. Dans un tableau d'effectifs, c'est simplement : effectif de ($S$ et $L$) divisé par effectif de $S$. Les probabilités marginales $P(S), P(L)$ concernent toute la population ; la conjointe $P(S\\cap L)$ concerne les deux à la fois.",
+          "pourquoiBio": "En biologie, « parmi les plantes traitées, quelle proportion fleurit ? » et « parmi toutes les plantes, quelle proportion est traitée et fleurit ? » sont deux questions différentes, avec deux dénominateurs différents.",
+          "visuel": "venn",
+          "formule": "$$P(L\\mid S)=\\dfrac{P(S\\cap L)}{P(S)}$$",
+          "symboles": [
+            [
+              "$P(L\\mid S)$",
+              "probabilité de $L$ dans le groupe $S$"
+            ],
+            [
+              "$S\\cap L$",
+              "les deux conditions à la fois"
+            ],
+            [
+              "marginale",
+              "probabilité sur toute la population"
+            ]
+          ],
+          "exempleSimple": "Tableau de 20 personnes : 10 sportives dont 4 lisent ; 10 non-sportives dont 2 lisent ; 6 lecteurs au total. $P(S)=\\dfrac{10}{20}=\\dfrac{1}{2}, P(L)=\\dfrac{6}{20}=\\dfrac{3}{10}, P(S\\cap L)=\\dfrac{4}{20}=\\dfrac{1}{5}$. Parmi les sportifs : $P(L\\mid S)=\\dfrac{4}{10}=0{,}4$. Parmi les non-sportifs : $P(L\\mid S^c)=\\dfrac{2}{10}=0{,}2$. Le numérateur 4 est le même, mais le groupe de référence change tout.",
+          "exempleBio": "Analogie biologie (complément étiqueté) : 40 plantes traitées, 30 fleurissent : $P(\\text{fleurir}\\ \\mid\\ \\text{traitée})=\\dfrac{30}{40}=0{,}75$. Le dénominateur est 40, pas le total des plantes.",
+          "miniExercice": {
+            "question": "Dans le tableau ci-dessus, $P(S\\mid L)=?$ (parmi les lecteurs, proportion de sportifs)",
+            "reponse": "$\\dfrac{2}{3}\\approx66{,}7\\,\\%$",
+            "explication": "4 sportifs parmi 6 lecteurs : $\\dfrac{4}{6}=\\dfrac{2}{3}$. Ce n'est pas $P(L\\mid S)=0{,}4$ : inverser change le groupe."
+          },
+          "aRetenir": "Dans $P(L\\mid S)$, le groupe de référence est $S$ : c'est lui le dénominateur.",
+          "plusSimple": "Zoomer sur un sous-groupe : on recadre la photo, et les proportions changent.",
+          "source": "TD1 ex. 4"
+        },
+        {
+          "id": "c2l2",
+          "titre": "Probabilités totales et formule de Bayes",
+          "quoi": "Si une population se partage en deux groupes $S$ et $S^c$ (une partition), la probabilité totale de $L$ s'obtient en additionnant les contributions de chaque groupe : $P(L)=P(S)P(L\\mid S)+P(S^c)P(L\\mid S^c)$. La formule de Bayes permet ensuite d'inverser le conditionnement : $P(S\\mid L)=\\dfrac{P(S)P(L\\mid S)}{P(L)}$. Elle répond à : « sachant le résultat $L$, quelle est la probabilité que la cause soit $S$ ? »",
+          "pourquoiBio": "C'est le raisonnement du diagnostic : on connaît la fréquence d'un symptôme chez les malades, mais la question utile est inverse — sachant le symptôme, quelle est la probabilité d'être malade ?",
+          "visuel": "arbre",
+          "formule": "$$P(L)=P(S)P(L\\mid S)+P(S^c)P(L\\mid S^c)\\ ;\\ P(S\\mid L)=\\dfrac{P(S)P(L\\mid S)}{P(L)}$$",
+          "symboles": [
+            [
+              "partition",
+              "groupes qui couvrent tout, sans recouvrement"
+            ],
+            [
+              "$P(S)$",
+              "probabilité a priori de $S$"
+            ],
+            [
+              "$P(S\\mid L)$",
+              "probabilité a posteriori, après avoir vu $L$"
+            ]
+          ],
+          "exempleSimple": "Avec le tableau sport/lecture : $P(L)=\\left(\\frac{1}{2}\\right)\\times 0{,}4+\\left(\\frac{1}{2}\\right)\\times 0{,}2=0{,}2+0{,}1=0{,}3$. ✔ $\\left(\\frac{6}{20}\\right)$. Bayes : $P(S\\mid L)=\\dfrac{(0{,}5\\times 0{,}4)}{0{,}3}=\\dfrac{0{,}2}{0{,}3}=\\dfrac{2}{3}$, comme le calcul direct $\\dfrac{4}{6}$. ✔",
+          "exempleBio": "Exemple du TD : contrôle fictif de 20 objets, 4 abîmés. $P(\\text{alerte}\\mid \\text{abîmé})=\\dfrac{3}{4}=75\\,\\%, P(\\text{alerte}\\mid \\text{intact})=\\dfrac{3}{16}$. $P(\\text{alerte})=0{,}3$. Mais $P(\\text{abîmé}\\mid \\text{alerte})=\\dfrac{3}{6}=\\dfrac{1}{2}$ seulement : la moitié des alertes concerne des objets intacts (fausses alertes). Une alerte n'est pas un diagnostic.",
+          "miniExercice": {
+            "question": "$P(D)=0{,}2, P(T\\mid D)=0{,}75, P(T)=0{,}3$. $P(D\\mid T)=?$",
+            "reponse": "$0{,}5$",
+            "explication": "Bayes : $\\dfrac{(0{,}2\\times 0{,}75)}{0{,}3}=\\dfrac{0{,}15}{0{,}3}=0{,}5$."
+          },
+          "aRetenir": "Totales : additionner les chemins de l'arbre. Bayes : inverser, en divisant par la probabilité totale du résultat observé.",
+          "plusSimple": "L'arbre a deux étages : d'abord la cause ($S$ ou non), ensuite le résultat ($L$ ou non). Chaque chemin se multiplie, puis on additionne les chemins qui mènent au même résultat.",
+          "source": "TD1 ex. 4 et 8"
+        },
+        {
+          "id": "c2l3",
+          "titre": "Tirages sans remise : la boîte change",
+          "quoi": "Sans remise, chaque tirage modifie le contenu : les probabilités conditionnelles doivent être recalculées à chaque étape, puis multipliées le long de la séquence (règle du produit) : $P(R_1\\cap R_2)=P(R_1)\\times P(R_2\\mid R_1)$. On peut vérifier par les combinaisons : cas favorables sur cas possibles, les boules étant distinguées physiquement.",
+          "pourquoiBio": "Prélever des individus dans une petite population sans les remettre (échantillonnage destructif, par exemple) crée une dépendance entre tirages : la composition restante change.",
+          "visuel": "urne",
+          "formule": "$$P(R_1\\cap R_2)=P(R_1)\\times P(R_2\\mid R_1)\\ ;\\ \\text{par combinaisons}\\colon \\dfrac{C(\\text{favorables})}{C(\\text{total})}$$",
+          "symboles": [
+            [
+              "sans remise",
+              "l'élément tiré ne revient pas"
+            ],
+            [
+              "$R_1, R_2$",
+              "résultat au 1er, au 2e tirage"
+            ],
+            [
+              "règle du produit",
+              "multiplier le long d'une séquence"
+            ]
+          ],
+          "exempleSimple": "Boîte : 3 rouges, 1 bleue, tirages sans remise. $P(R_1)=\\dfrac{3}{4}$. Après une rouge, il reste 2 rouges et 1 bleue : $P(R_2\\mid R_1)=\\dfrac{2}{3}$. Donc $P(\\text{deux rouges})=\\left(\\frac{3}{4}\\right)\\times \\left(\\frac{2}{3}\\right)=\\dfrac{1}{2}$. Trois rouges : $\\left(\\frac{3}{4}\\right)\\times \\left(\\frac{2}{3}\\right)\\times \\left(\\frac{1}{2}\\right)=\\dfrac{1}{4}$. Vérification par combinaisons : $\\dfrac{C(3, 2)}{C(4, 2)}=\\dfrac{3}{6}=\\dfrac{1}{2}$ et $\\dfrac{C(3, 3)}{C(4, 3)}=\\dfrac{1}{4}$. ✔",
+          "exempleBio": "Analogie biologie (complément étiqueté) : dans un lot de 5 plantules dont 2 malades, prélever 2 plantules sans remise : la probabilité que la 2e soit malade dépend de la 1re prélevée.",
+          "miniExercice": {
+            "question": "Même boîte $(3R, 1B)$ : $P(\\text{première bleue puis rouge})=?$",
+            "reponse": "$\\dfrac{1}{4}$",
+            "explication": "$\\left(\\frac{1}{4}\\right)\\times \\left(\\frac{3}{3}\\right)=\\left(\\frac{1}{4}\\right)\\times 1=\\dfrac{1}{4}$ : après la bleue, il ne reste que des rouges."
+          },
+          "aRetenir": "Sans remise : recalculer la composition après chaque tirage, puis multiplier.",
+          "plusSimple": "C'est comme piocher des cartes sans les remettre dans le paquet : le paquet n'est plus le même à chaque pioche.",
+          "source": "TD1 ex. 5 ; TD2 ex. 9, 10"
+        },
+        {
+          "id": "c2l4",
+          "titre": "Indépendance ≠ incompatibilité",
+          "quoi": "Deux événements sont indépendants si savoir que l'un a eu lieu ne change pas la probabilité de l'autre : $P(A\\cap B)=P(A)\\times P(B)$, ce qui équivaut à $P(B\\mid A)=P(B)$ si $P(A)>0$. Deux événements sont incompatibles s'ils ne peuvent pas arriver ensemble : $A\\cap B=\\emptyset$, donc $P(A\\cap B)=0$. Si leurs probabilités sont strictement positives, des événements incompatibles ne sont jamais indépendants : $0\\neq$ produit de deux nombres positifs.",
+          "pourquoiBio": "Deux mesures indépendantes (deux graines qui germent sans s'influencer) se multiplient. Deux états incompatibles (une même plante ne peut pas être à la fois dans deux catégories exclusives) s'excluent : c'est presque le contraire de l'indépendance.",
+          "visuel": "venn",
+          "formule": "$$\\text{Indépendants}\\colon P(A\\cap B)=P(A)P(B)\\ ;\\ \\text{Incompatibles}\\colon A\\cap B=\\emptyset$$",
+          "symboles": [
+            [
+              "indépendants",
+              "l'un ne change pas la probabilité de l'autre"
+            ],
+            [
+              "incompatibles",
+              "impossibles ensemble"
+            ],
+            [
+              "$P(B\\mid A)=P(B)$",
+              "lecture conditionnelle de l'indépendance"
+            ]
+          ],
+          "exempleSimple": "Deux lancers de pièce indépendants : $A=\\text{pile au 1er}, B=\\text{pile au 2e}$. $P(A\\cap B)=\\left(\\frac{1}{2}\\right)\\times \\left(\\frac{1}{2}\\right)=\\dfrac{1}{4}$ et $P(B\\mid A)=\\dfrac{1}{2}=P(B)$. Sur un seul dé : $C=\\{1\\}, D=\\{2\\}$ sont incompatibles, $P(C\\cap D)=0$, mais $P(C)P(D)=\\dfrac{1}{36}\\neq0$ : ils sont dépendants (si $C$ arrive, $D$ devient impossible).",
+          "exempleBio": "Analogie biologie (complément étiqueté) : germination de deux graines dans des pots séparés : indépendance plausible. Une graine classée « germée » ou « non germée » : les deux catégories sont incompatibles pour la même graine.",
+          "miniExercice": {
+            "question": "$P(A)=0{,}5, P(B)=0{,}4, A$ et $B$ indépendants. $P(A\\cap B)=?$",
+            "reponse": "$0{,}2$",
+            "explication": "$0{,}5\\times 0{,}4=0{,}2$ par définition de l'indépendance."
+          },
+          "aRetenir": "Incompatible = impossible ensemble. Indépendant = sans influence. Ne jamais déduire l'un de l'autre.",
+          "plusSimple": "Deux pièces lancées séparément s'ignorent ; deux faces d'un même dé s'excluent.",
+          "source": "TD1 ex. 7 ; TD2 ex. 3, 10"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "titre": "Variables aléatoires : discrètes, continues, moments",
+      "description": "Passer des événements aux nombres : loi, répartition, espérance, variance, transformations, covariance, densité et score z.",
+      "duree": "≈ 70 min",
+      "lecons": [
+        {
+          "id": "c3l1",
+          "titre": "Variable aléatoire discrète et sa loi",
+          "quoi": "Une variable aléatoire $X$ associe un nombre à chaque issue (par exemple le nombre de piles). Sa loi, c'est le tableau des valeurs possibles et de leurs probabilités : chaque probabilité est $\\ge0$ et leur somme vaut 1. La fonction de répartition $F(t)=P(X\\le t)$ cumule ces probabilités : pour une variable discrète, c'est un escalier qui saute à chaque valeur possible.",
+          "pourquoiBio": "Compter des colonies, des graines germées, des individus : ce sont des variables discrètes. Leur loi dit quelles valeurs sont possibles et avec quelles chances.",
+          "visuel": "loi",
+          "formule": "$$P(X=x)\\ge0\\ \\text{et}\\ \\sum P(X=x)=1\\ ;\\ F(t)=P(X\\le t)$$",
+          "symboles": [
+            [
+              "$X$",
+              "variable aléatoire : un nombre associé à l'expérience"
+            ],
+            [
+              "$P(X=x)$",
+              "probabilité que $X$ vaille exactement $x$"
+            ],
+            [
+              "$F(t)$",
+              "probabilité que $X$ soit $\\le t$ (cumul)"
+            ]
+          ],
+          "exempleSimple": "Deux lancers de pièce, $X=\\text{nombre de piles}$. Issues $\\mathrm{FF}, \\mathrm{FP}, \\mathrm{PF}, \\mathrm{PP}$ (chacune $\\dfrac{1}{4}$). Loi : $P(X=0)=\\dfrac{1}{4}, P(X=1)=\\dfrac{1}{2}, P(X=2)=\\dfrac{1}{4}\\ ;\\ \\text{somme}=1$ ✔. Répartition : $F(t)=0$ si $t<0\\ ;\\ \\dfrac{1}{4}$ si $0\\le t<1\\ ;\\ \\dfrac{3}{4}$ si $1\\le t<2$ ; 1 si $t\\ge2$. Par exemple $F(1)=\\dfrac{3}{4}$.",
+          "exempleBio": "Analogie biologie (complément étiqueté) : $X=\\text{nombre de graines germées}$ parmi 2, chacune germant avec probabilité $\\dfrac{1}{2}$ indépendamment : même loi que ci-dessus.",
+          "miniExercice": {
+            "question": "$X$ vaut 0 avec probabilité 0,8 et 10 avec probabilité 0,2. La loi est-elle valide ?",
+            "reponse": "Oui",
+            "explication": "Probabilités $\\ge0$ et $0{,}8+0{,}2=1$."
+          },
+          "aRetenir": "Une loi discrète se vérifie en deux points : probabilités positives, somme égale à 1.",
+          "plusSimple": "$X$ est un compteur : la loi est son mode d'emploi, elle dit ce qu'il peut afficher et avec quelles chances.",
+          "source": "TD1 ex. 9 et 13"
+        },
+        {
+          "id": "c3l2",
+          "titre": "Espérance, variance, écart type",
+          "quoi": "L'espérance $E(X)=\\sum x\\cdot P(X=x)$ est la moyenne théorique : chaque valeur pondérée par sa probabilité. Ce n'est pas forcément une valeur possible. La variance mesure la dispersion : $\\operatorname{Var}(X)=E(X^2)-E(X)^2$, où $E(X^2)=\\sum x^2\\cdot P(X=x)$ (on élève les valeurs au carré, pas les probabilités). L'écart type $\\sigma=\\sqrt{\\operatorname{Var}(X)}$ revient dans l'unité de $X$, alors que la variance est en unité au carré.",
+          "pourquoiBio": "Espérance = rendement moyen attendu à long terme ; écart type = régularité. Deux traitements de même moyenne mais d'écarts types différents ne se valent pas en pratique.",
+          "visuel": "histogramme",
+          "formule": "$$E(X)=\\sum x\\cdot P(X=x)\\ ;\\ \\operatorname{Var}(X)=E(X^2)-E(X)^2\\ ;\\ \\sigma=\\sqrt{\\operatorname{Var}(X)}$$",
+          "symboles": [
+            [
+              "$E(X)$",
+              "espérance : moyenne théorique pondérée"
+            ],
+            [
+              "$E(X^2)$",
+              "moment d'ordre 2"
+            ],
+            [
+              "$\\operatorname{Var}(X)$",
+              "variance : dispersion, en $\\text{unité}^2$"
+            ],
+            [
+              "$\\sigma$",
+              "écart type : dispersion, dans l'unité de $X$"
+            ]
+          ],
+          "exempleSimple": "$X=\\text{nombre de piles}$ en 2 lancers (loi $\\dfrac{1}{4}, \\dfrac{1}{2}, \\dfrac{1}{4}$). $E(X)=0\\times \\dfrac{1}{4}+1\\times \\dfrac{1}{2}+2\\times \\dfrac{1}{4}=1$. $E(X^2)=0+1\\times \\dfrac{1}{2}+4\\times \\dfrac{1}{4}=\\dfrac{3}{2}$. $\\operatorname{Var}(X)=\\dfrac{3}{2}-1^2=\\dfrac{1}{2}$. $\\sigma=\\sqrt{\\frac{1}{2}}\\approx0{,}707$. Autre exemple du TD : $X$ vaut 0 ($p=0{,}8$) ou 10 ($p=0{,}2$) : $E(X)=2$ (valeur jamais prise !), $E(X^2)=20, \\operatorname{Var}=20-4=16, \\sigma=4$.",
+          "exempleBio": "Analogie biologie (complément étiqueté) : si une plante produit 0 graine avec probabilité 0,8 et 10 graines avec probabilité 0,2, la production moyenne théorique est 2 graines par plante, même si aucune plante n'en produit exactement 2.",
+          "miniExercice": {
+            "question": "$X$ vaut 0 ou 10 avec probabilités 0,8 et 0,2. $E(X)=?$",
+            "reponse": "$2$",
+            "explication": "$0\\times 0{,}8+10\\times 0{,}2=2$."
+          },
+          "aRetenir": "$E(X)$ pondère par les probabilités ; $\\operatorname{Var}(X)=E(X^2)-E(X)^2\\ ;\\ \\sigma$ remet dans la bonne unité.",
+          "plusSimple": "L'espérance, c'est le point d'équilibre d'une balance où chaque valeur pèse sa probabilité.",
+          "source": "TD1 ex. 9 et 13"
+        },
+        {
+          "id": "c3l3",
+          "titre": "Transformation affine, somme et covariance",
+          "quoi": "Si $Y=aX+b$ : $E(Y)=a\\cdot E(X)+b$ et $\\operatorname{Var}(Y)=a^2\\cdot \\operatorname{Var}(X)$. Ajouter $b$ déplace la moyenne sans changer la dispersion ; multiplier par $a$ étire les écarts, donc la variance est multipliée par $a^2$. Pour une somme : $E(U+V)=E(U)+E(V)$ toujours (si les espérances existent), mais $\\operatorname{Var}(U+V)=\\operatorname{Var}(U)+\\operatorname{Var}(V)+2\\cdot \\operatorname{Cov}(U, V)$. La covariance $\\operatorname{Cov}(U, V)=E(UV)-E(U)E(V)$ mesure le lien linéaire ; si $U$ et $V$ sont indépendantes, $\\operatorname{Cov}=0$ — mais la réciproque est fausse en général : $\\operatorname{Cov}=0$ n'implique pas l'indépendance.",
+          "pourquoiBio": "Convertir des unités ($\\mathrm{cm}$ $\\to\\mathrm{mm}, ^\\circ\\mathrm{C}$ décalés) est une transformation affine. Additionner deux mesures liées (taille et masse d'une même plante) demande la covariance.",
+          "visuel": "simulation",
+          "formule": "$$E(aX+b)=aE(X)+b\\ ;\\ \\operatorname{Var}(aX+b)=a^2\\operatorname{Var}(X)\\ ;\\ \\operatorname{Var}(U+V)=\\operatorname{Var}(U)+\\operatorname{Var}(V)+2\\operatorname{Cov}(U, V)$$",
+          "symboles": [
+            [
+              "$a$",
+              "facteur d'étirement (pente)"
+            ],
+            [
+              "$b$",
+              "décalage (translation)"
+            ],
+            [
+              "$\\operatorname{Cov}(U, V)$",
+              "covariance : lien entre $U$ et $V$"
+            ]
+          ],
+          "exempleSimple": "$E(X)=10, \\operatorname{Var}(X)=4, Y=2X+3$ : $E(Y)=2\\times 10+3=23\\ ;\\ \\operatorname{Var}(Y)=2^2\\times 4=16\\ ;\\ \\sigma_Y=4$. Si $V=U$ avec $\\operatorname{Var}(U)=2$ : $\\operatorname{Cov}(U, V)=\\operatorname{Var}(U)=2$ et $\\operatorname{Var}(U+V)=2+2+2\\times 2=8$ (cohérent : $U+V=2U, \\operatorname{Var}=4\\times 2=8$). Si $U$ et $V$ indépendantes, variances 2 et 2 : $\\operatorname{Var}(U+V)=2+2=4$.",
+          "exempleBio": "Analogie biologie (complément étiqueté) : $Y=X+5$ (ajouter $5\\ \\mathrm{cm}$ à chaque mesure) déplace la moyenne de 5 mais laisse variance et écart type inchangés, comme dans l'exemple $X\\to X+5$ du TD ($E$ passe de 2 à 7, $\\operatorname{Var}$ reste 16).",
+          "miniExercice": {
+            "question": "$E(X)=10, \\operatorname{Var}(X)=4, Y=X+5$. $E(Y)$ et $\\operatorname{Var}(Y)$ ?",
+            "reponse": "$E(Y)=15, \\operatorname{Var}(Y)=4$",
+            "explication": "Translation : moyenne +5, variance inchangée."
+          },
+          "aRetenir": "Le $+b$ ne touche pas la variance ; le $\\times a$ la multiplie par $a^2$. Pour une somme, n'oublier la covariance que si indépendance.",
+          "plusSimple": "Déplacer une règle ne change pas les écarts entre graduations ; l'étirer, si.",
+          "source": "TD1 ex. 10 et 13"
+        },
+        {
+          "id": "c3l4",
+          "titre": "Variable continue et densité : probabilité = aire",
+          "quoi": "Une variable continue peut prendre toutes les valeurs d'un intervalle (un temps, une longueur). On la décrit par une densité $f$ : $f\\ge0$ et l'aire totale sous la courbe vaut 1. La probabilité d'un intervalle est l'aire sous la densité sur cet intervalle : $P(a\\le X\\le b)=\\int_a^b f(x)$dx. Un point isolé a une probabilité nulle, sans être impossible. $f(x)$ n'est pas $P(X=x)$. La répartition $F(t)=P(X\\le t)$ est l'aire accumulée jusqu'à $t$. Moments : $E(X)=\\int x\\cdot f(x)$dx, $E(X^2)=\\int x^2\\cdot f(x)$dx.",
+          "pourquoiBio": "Temps d'attente, longueur d'une feuille, concentration : ce sont des grandeurs continues. On ne demande pas « exactement 3,000… minutes ? » mais « entre 2 et 5 minutes ? ».",
+          "visuel": "densite",
+          "formule": "$$P(a\\le X\\le b)=\\text{aire sous}\\ f\\ \\text{entre}\\ a\\ \\text{et}\\ b\\ ;\\ \\text{aire totale}=1\\ ;\\ P(X=x)=0$$",
+          "symboles": [
+            [
+              "$f(x)$",
+              "densité en $x$ (hauteur, pas une probabilité)"
+            ],
+            [
+              "$\\int$",
+              "intégrale : aire sous la courbe"
+            ],
+            [
+              "$F(t)$",
+              "aire accumulée jusqu'à $t$"
+            ]
+          ],
+          "exempleSimple": "Temps d'attente $X$ uniforme sur $[0, 10]$ minutes : $f(x)=\\dfrac{1}{10}$ sur l'intervalle, 0 sinon ; $\\text{aire totale}=10\\times \\dfrac{1}{10}=1$ ✔. $P(2\\le X\\le5)=\\dfrac{(5-2)}{10}=0{,}3$. $P(X=2)=0$ (intervalle de longueur nulle). $F(t)=\\dfrac{t}{10}$ pour $0\\le t\\le10$. $E(X)=5\\ \\mathrm{min}, E(X^2)=\\dfrac{100}{3}, \\operatorname{Var}=\\dfrac{100}{3}-25=\\dfrac{25}{3}\\ \\mathrm{min}^2, \\sigma\\approx2{,}89\\ \\mathrm{min}$.",
+          "exempleBio": "Analogie biologie (complément étiqueté) : position d'une mutation supposée uniformément répartie le long d'un fragment : la probabilité qu'elle tombe dans une région est proportionnelle à la longueur de la région.",
+          "miniExercice": {
+            "question": "$X$ uniforme sur $[0, 10]$. $P(X=3)=?$",
+            "reponse": "$0$",
+            "explication": "Un point a une longueur nulle, donc une aire nulle — mais la valeur 3 reste possible."
+          },
+          "aRetenir": "Continue = aires. $f(x)$ est une hauteur, jamais une probabilité.",
+          "plusSimple": "Imagine une pâte étalée sur l'intervalle : la probabilité d'une zone, c'est la part de pâte qu'elle contient.",
+          "source": "TD1 ex. 11 ; TD2 ex. 14, 15"
+        },
+        {
+          "id": "c3l5",
+          "titre": "Centrer, réduire, score z",
+          "quoi": "Centrer : retirer la moyenne, $X_c=X-\\mu$ (moyenne 0). Réduire : diviser par l'écart type, $X_r=\\dfrac{X}{\\sigma}$ (écart type 1). Centrer-réduire : $Z=\\dfrac{(X-\\mu)}{\\sigma}$, d'espérance 0 et de variance 1. Le score $z$ d'une mesure dit à combien d'écarts types elle se trouve de la moyenne, sans unité : il permet de comparer des grandeurs d'unités différentes. Attention : centrer-réduire ne rend pas la loi normale ; connaître $\\mu$ et $\\sigma$ ne suffit pas à affirmer une loi normale, et aucun pourcentage ne se déduit de $z$ sans hypothèse de loi supplémentaire.",
+          "pourquoiBio": "Comparer une taille en $\\mathrm{cm}$ et une masse en $\\mathrm{g}$ : impossible directement. En scores $z$, les deux deviennent des « nombres d'écarts types », comparables.",
+          "visuel": "descriptive",
+          "formule": "$$Z=\\dfrac{(X-\\mu)}{\\sigma}\\ ;\\ E(Z)=0\\ ;\\ \\operatorname{Var}(Z)=1$$",
+          "symboles": [
+            [
+              "$\\mu$",
+              "moyenne (espérance) de $X$"
+            ],
+            [
+              "$\\sigma$",
+              "écart type de $X$"
+            ],
+            [
+              "$z$",
+              "score : écart à la moyenne en écarts types, sans unité"
+            ]
+          ],
+          "exempleSimple": "Mesure biologique fictive : $\\mu=100, \\sigma=15$. Mesure 130 : $z=\\dfrac{(130-100)}{15}=\\dfrac{30}{15}=2$. Interprétation : 2 écarts types au-dessus de la moyenne. $E(Z)=\\dfrac{(100-100)}{15}=0\\ ;\\ \\operatorname{Var}(Z)=\\dfrac{225}{225}=1$. Ce n'est ni une probabilité ni une preuve de normalité.",
+          "exempleBio": "Exemple du TD : la mesure 130 est « à $+2\\sigma$ ». Une autre grandeur mesurée en grammes avec $z=1$ serait, relativement à sa propre dispersion, moins éloignée de sa moyenne.",
+          "miniExercice": {
+            "question": "$\\mu=100, \\sigma=15, \\text{mesure}=85$. $z=?$",
+            "reponse": "$-1$",
+            "explication": "$\\dfrac{(85-100)}{15}=\\dfrac{-15}{15}=-1$ : un écart type sous la moyenne."
+          },
+          "aRetenir": "$z=\\dfrac{\\text{mesure}-\\text{moyenne}}{\\text{écart type}}$. Sans unité, et sans magie : pas de loi normale automatique.",
+          "plusSimple": "C'est changer d'origine et d'unité : la moyenne devient le zéro, l'écart type devient le pas de la règle.",
+          "source": "TD1 ex. 12"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "titre": "Bernoulli, binomiale, géométrique, hypergéométrique",
+      "description": "Quatre modèles discrets construits sur « succès / échec » : un essai, compter les succès, attendre le premier, échantillonner sans remise.",
+      "duree": "≈ 65 min",
+      "lecons": [
+        {
+          "id": "c4l1",
+          "titre": "Loi de Bernoulli : coder un succès",
+          "quoi": "Un seul essai, deux issues : on code 1 pour le « succès » choisi, 0 pour l'échec. $X$ suit une loi de Bernoulli de paramètre $p$ si $P(X=1)=p$ et $P(X=0)=1-p$. Alors $E(X)=p, E(X^2)=p$ (car $0^2=0, 1^2=1$), $\\operatorname{Var}(X)=p(1-p), \\sigma=\\sqrt{p(1-p)}$. « Succès » est une convention de codage : ce peut être un événement indésirable. Cas dégénérés : $p=0\\to X=0$ toujours dans ce modèle, variance 0 ; $p=1\\to X=1$ toujours, variance 0.",
+          "pourquoiBio": "Graine qui germe ou non, plante infectée ou non, colonie présente ou absente : la brique de base de presque tous les comptages en biologie.",
+          "visuel": "loi",
+          "formule": "$$P(X=1)=p\\ ;\\ P(X=0)=1-p\\ ;\\ E(X)=p\\ ;\\ \\operatorname{Var}(X)=p(1-p)$$",
+          "symboles": [
+            [
+              "$p$",
+              "probabilité du succès (entre 0 et 1)"
+            ],
+            [
+              "$1-p$",
+              "probabilité de l'échec"
+            ],
+            [
+              "indicatrice",
+              "variable qui vaut 1 si l'événement a lieu, 0 sinon"
+            ]
+          ],
+          "exempleSimple": "Graine qui germe avec probabilité $p$ : $X=1$ si elle germe, 0 sinon. $E(X)=1\\times p+0\\times (1-p)=p$. $\\operatorname{Var}(X)=p-p^2=p(1-p)$. Pièce équilibrée $\\left(p=\\frac{1}{2}\\right)$ : $E=\\dfrac{1}{2}, \\operatorname{Var}=\\dfrac{1}{4}, \\sigma=\\dfrac{1}{2}$. Germination $p=0{,}8$ : $E=0{,}8, \\operatorname{Var}=0{,}8\\times 0{,}2=0{,}16, \\sigma=0{,}4$.",
+          "exempleBio": "Exemple du TD : la germination d'une graine. Si $p=0{,}8$, en moyenne 0,8 « germination » par graine — c'est une proportion moyenne, pas un nombre de graines.",
+          "miniExercice": {
+            "question": "Bernoulli de paramètre $p=0{,}3$ : $E(X)$ et $\\operatorname{Var}(X)$ ?",
+            "reponse": "$E=0{,}3\\ ;\\ \\operatorname{Var}=0{,}21$",
+            "explication": "$E=p=0{,}3\\ ;\\ \\operatorname{Var}=p(1-p)=0{,}3\\times 0{,}7=0{,}21$."
+          },
+          "aRetenir": "Un essai, deux issues codées $0/1$ : $\\operatorname{Bernoulli}(p), E=p, \\operatorname{Var}=p(1-p)$.",
+          "plusSimple": "Un interrupteur : 1 allumé avec probabilité $p$, 0 éteint sinon.",
+          "source": "TD1 ex. 14 ; TD2 ex. 1, 2"
+        },
+        {
+          "id": "c4l2",
+          "titre": "Loi binomiale : compter les succès",
+          "quoi": "On répète $n$ essais indépendants, chacun avec la même probabilité $p$ de succès, $n$ étant fixé à l'avance. $Y=\\text{nombre de succès}$ suit la loi binomiale $B(n, p)$ : $P(Y=k)=C(n, k)\\cdot p^k\\cdot (1-p)^{n-k}$ pour $k=0, \\ldots, n$. Le $C(n, k)$ compte les choix des positions des $k$ succès ; $p^k(1-p)^{n-k}$ est la probabilité d'une suite précise. $Y$ est la somme de $n$ indicatrices de Bernoulli indépendantes, donc $E(Y)=np$ et $\\operatorname{Var}(Y)=np(1-p)$. Conditions à vérifier avant tout calcul : $n$ fixé, deux issues par essai, indépendance, même $p$.",
+          "pourquoiBio": "Nombre de graines germées parmi $n$, de plantes infectées parmi $n$ : le modèle binomial est partout en biologie, à condition que les individus ne s'influencent pas et aient la même probabilité.",
+          "visuel": "histogramme",
+          "formule": "$$P(Y=k)=C(n, k)\\cdot p^k\\cdot (1-p)^{n-k}\\ ;\\ E(Y)=np\\ ;\\ \\operatorname{Var}(Y)=np(1-p)$$",
+          "symboles": [
+            [
+              "$n$",
+              "nombre d'essais, fixé à l'avance"
+            ],
+            [
+              "$p$",
+              "probabilité de succès à chaque essai"
+            ],
+            [
+              "$k$",
+              "nombre de succès comptés"
+            ],
+            [
+              "$C(n, k)$",
+              "choix des positions des $k$ succès"
+            ]
+          ],
+          "exempleSimple": "3 lancers de pièce équilibrée : $P(Y=k)=\\dfrac{C(3, k)}{8}$, soit $\\dfrac{1}{8}, \\dfrac{3}{8}, \\dfrac{3}{8}, \\dfrac{1}{8}\\ ;\\ P(Y=2)=\\dfrac{3}{8}$. Pour $n=10, p=\\dfrac{1}{2}$ : $E=5, \\operatorname{Var}=2{,}5, P(Y=5)=\\dfrac{C(10, 5)}{1024}=\\dfrac{252}{1024}\\approx0{,}246$. Graines : 5 graines, $p=0{,}6$ indépendantes : $E=3, \\operatorname{Var}=1{,}2, P(\\text{aucune})=0{,}4^5=0{,}01024, P(\\text{au moins une})=0{,}98976\\approx98{,}98\\,\\%$.",
+          "exempleBio": "Exemple du TD : 5 graines de probabilité de germination 0,6. En moyenne 3 germinations par lot de 5 ; un lot sans aucune germination est rare $(\\approx1\\,\\%)$.",
+          "miniExercice": {
+            "question": "$Y$ suit $B(4\\ ;\\ 0{,}5)$. $P(Y=0)=?$",
+            "reponse": "$\\dfrac{1}{16}=0{,}0625$",
+            "explication": "$(1-0{,}5)^4=0{,}5^4=\\dfrac{1}{16}$."
+          },
+          "aRetenir": "Binomiale $=n$ fixé + indépendance + même $p$. Alors $E=np, \\operatorname{Var}=np(1-p)$.",
+          "plusSimple": "Compter les « 1 » dans une rangée de $n$ interrupteurs indépendants identiques.",
+          "source": "TD1 ex. 15 ; TD2 ex. 3, 4, 5, 6, 16"
+        },
+        {
+          "id": "c4l3",
+          "titre": "Loi géométrique : attendre le premier succès",
+          "quoi": "On répète des essais indépendants de même probabilité $p>0$ jusqu'au premier succès. $X=\\text{rang du premier succès}$ (succès inclus) suit la loi géométrique $G(p)$, de support $\\{1, 2, 3, \\ldots\\}$ sans borne finie : $P(X=k)=(1-p)^{k-1}\\cdot p$ ($k-1$ échecs puis un succès). Queue : $P(X>m)=(1-p)^m$, donc $P(X\\le m)=1-(1-p)^m$. $E(X)=\\dfrac{1}{p}$ et $\\operatorname{Var}(X)=\\dfrac{(1-p)}{p^2}$. Si $p=1, X=1$ toujours ; si $p=0$, il n'y a pas de loi géométrique (attente infinie).",
+          "pourquoiBio": "Nombre d'essais avant la première germination, nombre de prélèvements avant le premier individu positif : la géométrique modélise l'attente du premier événement.",
+          "visuel": "loi",
+          "formule": "$$P(X=k)=(1-p)^{k-1}\\cdot p\\ ;\\ E(X)=\\dfrac{1}{p}\\ ;\\ \\operatorname{Var}(X)=\\dfrac{(1-p)}{p^2}$$",
+          "symboles": [
+            [
+              "$k$",
+              "rang du premier succès, $\\ge1$"
+            ],
+            [
+              "$q=1-p$",
+              "probabilité d'échec à chaque essai"
+            ],
+            [
+              "support",
+              "valeurs possibles : $1, 2, 3$, … sans maximum"
+            ]
+          ],
+          "exempleSimple": "Pièce équilibrée, $p=\\dfrac{1}{2}$ : $P(X=k)=\\dfrac{1}{2^k}$. $P(X>3)=\\left(\\frac{1}{2}\\right)^3=\\dfrac{1}{8}\\ ;\\ P(X\\le3)=\\dfrac{7}{8}$. $E(X)=2$ essais en moyenne ; $\\operatorname{Var}(X)=2$. Avec $p=0{,}25$ : $P(X=3)=0{,}75^2\\times 0{,}25=0{,}140625\\ ;\\ P(X\\le3)=1-0{,}75^3=0{,}578125\\ ;\\ E(X)=4\\ ;\\ \\operatorname{Var}(X)=\\dfrac{0{,}75}{0{,}0625}=12$.",
+          "exempleBio": "Analogie biologie (complément étiqueté) : si chaque graine testée germe avec probabilité 0,25 indépendamment, il faut en moyenne 4 graines pour obtenir la première germination.",
+          "miniExercice": {
+            "question": "Géométrique $p=0{,}2$ : $E(X)=?$",
+            "reponse": "$5$",
+            "explication": "$\\dfrac{1}{p}=\\dfrac{1}{0{,}2}=5$ essais en moyenne."
+          },
+          "aRetenir": "Premier succès inclus dans le comptage : $P(X=k)$=échecs d'abord, puis un succès. $E=\\dfrac{1}{p}$.",
+          "plusSimple": "C'est attendre le premier bus qui s'arrête : chaque essai raté ne rapproche pas forcément du succès, mais la moyenne d'attente vaut $\\dfrac{1}{p}$.",
+          "source": "TD2 ex. 7, 8"
+        },
+        {
+          "id": "c4l4",
+          "titre": "Loi hypergéométrique : échantillon sans remise",
+          "quoi": "Population finie de $N$ individus dont $K$ « succès ». On tire un échantillon de taille $n$ sans remise, tous les échantillons équiprobables. $X=\\text{nombre de succès dans l'échantillon}$ suit la loi hypergéométrique : $P(X=k)=C(K, k)\\cdot \\dfrac{C(N-K, n-k)}{C(N, n)}$. $E(X)=n\\cdot \\dfrac{K}{N}$. $\\operatorname{Var}(X)=n\\cdot \\left(\\frac{K}{N}\\right)\\cdot \\left(1-\\frac{K}{N}\\right)\\cdot \\dfrac{(N-n)}{N-1}$ : c'est la variance binomiale multipliée par le facteur de correction $\\dfrac{(N-n)}{N-1}$, inférieur à 1 — sans remise, la dispersion est plus faible. Même espérance qu'avec remise, variance différente.",
+          "pourquoiBio": "Prélever $n$ individus dans une population finie connue (un lot de graines, un troupeau) sans les remettre : c'est le modèle exact, là où la binomiale suppose des tirages indépendants.",
+          "visuel": "urne",
+          "formule": "$$P(X=k)=C(K, k)\\cdot \\dfrac{C(N-K, n-k)}{C(N, n)}\\ ;\\ E(X)=\\dfrac{nK}{N}$$",
+          "symboles": [
+            [
+              "$N$",
+              "taille de la population"
+            ],
+            [
+              "$K$",
+              "nombre de succès dans la population"
+            ],
+            [
+              "$n$",
+              "taille de l'échantillon sans remise"
+            ],
+            [
+              "$\\dfrac{(N-n)}{N-1}$",
+              "facteur de correction pour population finie"
+            ]
+          ],
+          "exempleSimple": "Sac : $N=5$ boules dont $K=2$ rouges, $n=2$ tirages sans remise. $P(X=0)=\\dfrac{3}{10}, P(X=1)=\\dfrac{C(2, 1)C(3, 1)}{C(5, 2)}=\\dfrac{6}{10}=\\dfrac{3}{5}, P(X=2)=\\dfrac{1}{10}$. $E(X)=2\\times \\dfrac{2}{5}=\\dfrac{4}{5}$. $\\operatorname{Var}(X)=\\dfrac{9}{25}=0{,}36$, contre $\\dfrac{12}{25}=0{,}48$ en binomiale $B(2\\ ;\\ \\frac{2}{5})$ : facteur $\\dfrac{3}{4}$. Les conditionnelles changent : $P(\\text{2e rouge}\\mid \\text{1re rouge})=\\dfrac{1}{4}$, contre $\\dfrac{2}{5}$ avec remise.",
+          "exempleBio": "Analogie biologie (complément étiqueté) : lot de 5 plantules dont 2 malades, on en prélève 2 pour analyse : même calcul, $P(\\text{exactement 1 malade})=\\dfrac{3}{5}$.",
+          "miniExercice": {
+            "question": "$N=10, K=4, n=2$ sans remise. $P(X=2)=?$",
+            "reponse": "$\\dfrac{2}{15}\\approx0{,}133$",
+            "explication": "$\\dfrac{C(4, 2)}{C(10, 2)}=\\dfrac{6}{45}=\\dfrac{2}{15}$."
+          },
+          "aRetenir": "Sans remise dans une population finie connue : hypergéométrique. Avec remise / indépendance : binomiale.",
+          "plusSimple": "On puise dans un petit sac sans remettre : ce qu'on a pris ne peut plus ressortir, et ça change les chances.",
+          "source": "TD2 ex. 9, 10"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "titre": "Poisson, uniforme et statistique descriptive",
+      "description": "Compter des événements rares dans le temps ou l'espace, modéliser une grandeur uniformément répartie, et décrire des données observées sans confondre moyenne et modèle.",
+      "duree": "≈ 55 min",
+      "lecons": [
+        {
+          "id": "c5l1",
+          "titre": "Statistique descriptive : décrire avant de modéliser",
+          "quoi": "Pour une série observée $x_1, \\ldots, x_n$, la moyenne empirique est $\\bar{x}=\\dfrac{(x_1+\\ldots+x_n)}{n}$. Elle résume les données, mais ne dit pas tout : des séries très différentes peuvent avoir la même moyenne, et une moyenne observée ne prouve pas qu'un modèle théorique (par exemple Poisson) s'applique. Il faut distinguer $\\bar{x}$, calculée sur les données, d'un paramètre théorique comme $\\lambda$. Avant de modéliser, on décrit : effectif, valeurs, moyenne, dispersion, graphique.",
+          "pourquoiBio": "En biologie, on observe d'abord (comptages par boîte, par parcelle), on décrit, puis seulement on choisit un modèle — jamais l'inverse.",
+          "visuel": "descriptive",
+          "formule": "$$\\bar{x}=\\dfrac{(x_1+\\ldots+x_n)}{n}$$",
+          "symboles": [
+            [
+              "$n$",
+              "effectif : nombre d'observations"
+            ],
+            [
+              "$\\bar{x}$",
+              "moyenne empirique (observée)"
+            ],
+            [
+              "$\\lambda$",
+              "paramètre théorique d'un modèle, à ne pas confondre avec $\\bar{x}$"
+            ]
+          ],
+          "exempleSimple": "Appels par heure observés : $0, 1, 2, 3, 4$. $n=5, \\text{somme}=10, \\bar{x}=\\dfrac{10}{5}=2\\ \\text{appels/heure}$. Cela ne veut pas dire 2 appels chaque heure, ni que le modèle de Poisson est automatiquement valable : il faudrait un taux stable, des périodes indépendantes, des arrivées multiples négligeables en très courte durée.",
+          "exempleBio": "Analogie biologie (complément étiqueté) : colonies par boîte : $0, 1, 2, 3, 4$ → moyenne 2. Une autre série $2, 2, 2, 2, 2$ a la même moyenne mais une dispersion nulle : la moyenne seule ne suffit pas.",
+          "miniExercice": {
+            "question": "Série $1, 3, 5$ : moyenne ?",
+            "reponse": "$3$",
+            "explication": "$\\dfrac{(1+3+5)}{3}=\\dfrac{9}{3}=3$."
+          },
+          "aRetenir": "$\\bar{x}$ décrit les données ; elle ne choisit pas le modèle à ta place.",
+          "plusSimple": "La moyenne, c'est la photo de groupe : utile, mais elle ne montre pas qui est grand et qui est petit.",
+          "source": "TD2 ex. 11"
+        },
+        {
+          "id": "c5l2",
+          "titre": "Loi de Poisson : compter des événements",
+          "quoi": "$X=\\text{nombre d'événements sur une durée}$, une surface ou un volume donnés, de support $\\{0, 1, 2, \\ldots\\}$ sans maximum. Si les événements arrivent à taux constant et indépendamment, $X$ suit la loi de Poisson $P(\\lambda)$ : $P(X=k)=e^{-\\lambda}\\cdot \\dfrac{\\lambda^k}{k!}$. Particularité : $E(X)=\\operatorname{Var}(X)=\\lambda, \\sigma=\\sqrt{\\lambda}$. $P(X=0)=e^{-\\lambda}$ et $P(X\\ge1)=1-e^{-\\lambda}$. $\\lambda$ s'adapte à l'exposition : $\\lambda=\\text{taux}\\times \\text{durée}$ (unités cohérentes !).",
+          "pourquoiBio": "Colonies sur une boîte de Pétri, mutations sur un fragment, individus dans un quadrat : Poisson compte les événements dispersés dans l'espace ou le temps.",
+          "visuel": "loi",
+          "formule": "$$P(X=k)=e^{-\\lambda}\\cdot \\dfrac{\\lambda^k}{k!}\\ ;\\ E(X)=\\operatorname{Var}(X)=\\lambda\\ ;\\ P(X=0)=e^{-\\lambda}$$",
+          "symboles": [
+            [
+              "$\\lambda$ (lambda)",
+              "nombre moyen d'événements sur l'exposition étudiée"
+            ],
+            [
+              "$k!$",
+              "factorielle de $k$"
+            ],
+            [
+              "$e$",
+              "constante $\\approx2{,}718\\ ;\\ e^{-\\lambda}$ se lit à la calculatrice"
+            ]
+          ],
+          "exempleSimple": "Taux $2\\ \\text{appels/heure}, \\lambda=2$ pour 1 heure : $P(X=0)=e^{-2}\\approx0{,}1353\\ ;\\ P(X=1)=P(X=2)=\\text{2e}^{-2}\\approx0{,}2707\\ ;\\ P(X\\ge1)\\approx0{,}8647\\ ;\\ E=\\operatorname{Var}=2, \\sigma\\approx1{,}41$. Adapter la durée : $30\\ \\mathrm{min}\\to\\lambda=1, P(0)=e^{-1}\\approx0{,}3679\\ ;\\ 3\\ \\mathrm{h}\\to\\lambda=6, P(0)=e^{-6}\\approx0{,}0025$. Piège : $30\\ \\text{minutes}=0{,}5\\ \\text{heure}$, pas 30 heures.",
+          "exempleBio": "Analogie biologie (complément étiqueté) : si une boîte reçoit en moyenne $\\lambda=2$ colonies, $P(\\text{aucune colonie})=e^{-2}\\approx13{,}5\\,\\%$. Pour une surface double, $\\lambda$ double aussi.",
+          "miniExercice": {
+            "question": "Poisson $\\lambda=3$ : $P(X=0)\\approx?$",
+            "reponse": "$\\approx0{,}0498$",
+            "explication": "$e^{-3}\\approx0{,}0498$, soit environ $5\\,\\%$."
+          },
+          "aRetenir": "Poisson : $E=\\operatorname{Var}=\\lambda$, et $\\lambda$ grandit proportionnellement à la durée, la surface ou le volume.",
+          "plusSimple": "C'est la pluie de gouttes sur un trottoir : on compte les gouttes par dalle, en moyenne $\\lambda$ par dalle.",
+          "source": "TD2 ex. 12, 13"
+        },
+        {
+          "id": "c5l3",
+          "titre": "Loi uniforme continue : seule la longueur compte",
+          "quoi": "$T$ uniforme sur $[a, b]$ : densité constante $f(t)=\\dfrac{1}{b-a}$ sur l'intervalle, 0 sinon. La probabilité d'un intervalle est sa longueur (partie dans $[a, b]$) divisée par $(b-a)$ : deux intervalles de même longueur ont la même probabilité, où qu'ils soient. Si l'intervalle dépasse le support, on ne garde que l'intersection. $E(T)=\\dfrac{(a+b)}{2}$ (le milieu), $\\operatorname{Var}(T)=\\dfrac{(b-a)^2}{12}$. Un point seul a probabilité 0 sans être impossible.",
+          "pourquoiBio": "Instant d'un événement uniformément réparti, position le long d'un fragment, temps d'attente régulier : l'uniforme est le modèle « aucune zone favorisée ».",
+          "visuel": "densite",
+          "formule": "$$f(t)=\\dfrac{1}{b-a}\\ \\text{sur}\\ [a, b]\\ ;\\ P(\\text{intervalle})=\\dfrac{\\text{longueur}}{b-a}\\ ;\\ E=\\dfrac{(a+b)}{2}\\ ;\\ \\operatorname{Var}=\\dfrac{(b-a)^2}{12}$$",
+          "symboles": [
+            [
+              "$[a, b]$",
+              "support : intervalle des valeurs possibles"
+            ],
+            [
+              "$\\dfrac{1}{b-a}$",
+              "hauteur de la densité"
+            ],
+            [
+              "longueur",
+              "longueur de l'intervalle, dans le support"
+            ]
+          ],
+          "exempleSimple": "Bus toutes les 10 minutes, attente $T$ uniforme sur $[0, 10]$ : $f=\\dfrac{1}{10}$. $P(2\\le T\\le5)=\\dfrac{3}{10}=0{,}30\\ ;\\ P(T\\le3)=0{,}30\\ ;\\ P(T>7)=0{,}30\\ ;\\ P(T=3)=0\\ ;\\ P(2{,}9\\le T\\le3{,}1)=\\dfrac{0{,}2}{10}=0{,}02$. $E(T)=5\\ \\mathrm{min}, \\operatorname{Var}=\\dfrac{100}{12}=\\dfrac{25}{3}\\ \\mathrm{min}^2, \\sigma\\approx2{,}89\\ \\mathrm{min}$. $P(1\\le T\\le3)=P(6\\le T\\le8)=0{,}20$ (même longueur) ; $P(8\\le T\\le12)=P(8\\le T\\le10)=0{,}20$ (intersection avec le support). $S$ uniforme sur $[2, 6]$ : $f=\\dfrac{1}{4}, P(3\\le S\\le4)=\\dfrac{1}{4}, E=4, \\operatorname{Var}=\\dfrac{16}{12}=\\dfrac{4}{3}$.",
+          "exempleBio": "Analogie biologie (complément étiqueté) : position d'une mutation uniforme sur un fragment de longueur 10 : $P(\\text{dans une région de longueur 3})=\\dfrac{3}{10}$, où que soit la région.",
+          "miniExercice": {
+            "question": "$T$ uniforme sur $[0, 10]$. $P(8\\le T\\le12)=?$",
+            "reponse": "$0{,}20$",
+            "explication": "Seule la partie $[8, 10]$ est possible : longueur 2, donc $\\dfrac{2}{10}=0{,}20$."
+          },
+          "aRetenir": "Uniforme : $\\text{probabilité}=\\dfrac{\\text{longueur favorable}}{\\text{longueur totale}}$, en restant dans le support.",
+          "plusSimple": "Un ruban où chaque centimètre a la même chance d'être choisi : seule la longueur du morceau compte.",
+          "source": "TD1 ex. 11 ; TD2 ex. 14, 15"
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "titre": "Choisir le bon modèle et réussir l'examen",
+      "description": "Reconnaître la situation avant de calculer : la question posée et le protocole décident du modèle, pas l'habitude.",
+      "duree": "≈ 40 min",
+      "lecons": [
+        {
+          "id": "c6l1",
+          "titre": "Reconnaître le modèle : les bonnes questions",
+          "quoi": "Avant toute formule, répondre à quatre questions. 1) Que compte-t-on ? Un seul essai $0/1$ → Bernoulli. Un nombre de succès parmi $n$ essais → binomiale ou hypergéométrique. Un rang d'attente du premier succès → géométrique. Un nombre d'événements sur une durée/surface → Poisson. Une grandeur continue uniformément répartie → uniforme. 2) $n$ est-il fixé ? 3) Les essais sont-ils indépendants, avec le même $p$ ? 4) $Y$ a-t-il remise, ou population finie sans remise ? Le modèle suit le protocole, jamais l'inverse.",
+          "pourquoiBio": "Le même contexte biologique peut relever de modèles différents selon la question : « la graine germe-t-elle ? » (Bernoulli), « combien germent parmi 20 ? » (binomiale), « à la combientième graine la première germination ? » (géométrique).",
+          "visuel": "simulation",
+          "formule": "$$\\text{Bernoulli}\\colon 1\\ \\text{essai}\\cdot \\text{Binomiale}\\colon n\\ \\text{fixé}, \\text{indépendant}, \\text{même}\\ p\\cdot \\text{Géométrique}\\colon \\text{1er succès}\\cdot \\text{Hypergéométrique}\\colon \\text{sans remise}, \\text{population finie}\\cdot \\text{Poisson}\\colon \\text{comptage/exposition}\\cdot \\text{Uniforme}\\colon \\text{continu}, \\text{longueurs}$$",
+          "symboles": [
+            [
+              "protocole",
+              "comment les données sont produites : fixé ou non, avec ou sans remise"
+            ],
+            [
+              "support",
+              "valeurs possibles de la variable : aide à reconnaître le modèle"
+            ]
+          ],
+          "exempleSimple": "Même sac $N=5, K=2$ rouges, $n=2$ : avec remise, les tirages sont indépendants de $p=\\dfrac{2}{5}$ → binomiale $B(2\\ ;\\ \\frac{2}{5})$, loi $\\left(\\frac{9}{25}, \\frac{12}{25}, \\frac{4}{25}\\right), E=\\dfrac{4}{5}, \\operatorname{Var}=\\dfrac{12}{25}$. Sans remise → hypergéométrique, loi $\\left(\\frac{3}{10}, \\frac{3}{5}, \\frac{1}{10}\\right)$, même $E=\\dfrac{4}{5}$ mais $\\operatorname{Var}=\\dfrac{9}{25}$. Le protocole change la variance, pas l'espérance.",
+          "exempleBio": "Graines : 1 graine $\\to\\operatorname{Bernoulli}(p)$ ; 5 graines indépendantes, nombre germées $\\to B(5, p)$ ; graines testées une à une jusqu'à la première germination → géométrique ; 2 graines prélevées sans remise dans un lot fini connu → hypergéométrique ; colonies par boîte → Poisson ; position uniforme le long d'un fragment → uniforme.",
+          "miniExercice": {
+            "question": "On teste des graines une à une jusqu'à la première qui germe. Quel modèle pour le rang ?",
+            "reponse": "Loi géométrique",
+            "explication": "On attend le premier succès : rang $\\ge1$, essais indépendants de même $p$."
+          },
+          "aRetenir": "Question + protocole d'abord, formule ensuite. Vérifier $n$ fixé, indépendance, même $p$, remise ou non.",
+          "plusSimple": "C'est choisir le bon outil : on regarde d'abord la vis, ensuite le tournevis.",
+          "source": "TD2 ex. 10 et 16 ; synthèse des TD1 et TD2 (complément étiqueté)"
+        },
+        {
+          "id": "c6l2",
+          "titre": "Méthode d'examen : univers, règle, vérification",
+          "quoi": "La méthode des TD, à appliquer à chaque exercice : 1) préciser l'univers ou le groupe étudié ; 2) nommer la variable et ses valeurs possibles ; 3) vérifier les conditions du modèle ; 4) écrire la règle utilisée avant le calcul ; 5) calculer pas à pas ; 6) vérifier : probabilité entre 0 et 1, somme d'une loi égale à 1, unités cohérentes, interprétation en phrase. Les données des TD sont pédagogiques et fictives : les conclusions portent sur le modèle, pas sur un appareil ou une population réels.",
+          "pourquoiBio": "En biologie comme à l'examen, une réponse sans interprétation ne vaut pas grand-chose : « $P=0{,}5$ » doit devenir « parmi les alertes, la moitié concerne des objets abîmés, dans ce lot fictif ».",
+          "visuel": "aucun",
+          "formule": "$$\\text{Univers/groupe}\\to\\text{variable}\\to\\text{conditions}\\to\\text{règle}\\to\\text{calcul}\\to\\text{vérification}\\to\\text{interprétation}$$",
+          "symboles": [
+            [
+              "groupe de référence",
+              "population ou sous-groupe sur lequel porte la probabilité"
+            ],
+            [
+              "vérification",
+              "$\\text{somme}=1$, bornes 0–1, unités, ordre de grandeur"
+            ]
+          ],
+          "exempleSimple": "Exemple complet : 5 graines, $p=0{,}6$, indépendantes. Univers : suites de 5 résultats. Variable : $X=\\text{nombre germées}$, valeurs 0 à 5. Conditions binomiales remplies $\\to X$ suit $B(5\\ ;\\ 0{,}6)$. $E(X)=3, \\operatorname{Var}=1{,}2$. $P(X=0)=0{,}4^5=0{,}01024\\ ;\\ P(X\\ge1)=1-0{,}01024=0{,}98976$. Interprétation : dans ce modèle, un lot de 5 sans aucune germination arrive environ 1 fois sur 100.",
+          "exempleBio": "Analogie biologie (complément étiqueté) : avant de conclure sur un traitement, vérifier que les plantes sont bien indépendantes (pas le même pot partagé) et que $p$ est le même pour toutes.",
+          "miniExercice": {
+            "question": "Une loi donne les probabilités $0{,}2\\ ;\\ 0{,}5\\ ;\\ 0{,}4$. Que conclure ?",
+            "reponse": "Ce n'est pas une loi valide",
+            "explication": "La somme vaut $1{,}1>1$ : impossible pour une loi de probabilité."
+          },
+          "aRetenir": "Préciser l'univers ou le groupe, puis la règle utilisée — et vérifier avant d'interpréter.",
+          "plusSimple": "Comme un protocole de labo : on note les conditions avant les résultats, sinon les résultats ne veulent rien dire.",
+          "source": "Présentation des TD1 et TD2 ; synthèse (complément étiqueté)"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "chapitre": "c1",
+      "type": "qcm",
+      "question": "Dé équilibré : $P(\\text{obtenir un nombre pair})=?$",
+      "choix": [
+        "$\\dfrac{1}{3}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{2}{3}$",
+        "$\\dfrac{1}{6}$"
+      ],
+      "bonne": 1,
+      "explication": "Pairs $\\{2, 4, 6\\}$ : 3 cas favorables sur 6, soit $\\dfrac{1}{2}$."
+    },
+    {
+      "id": "q2",
+      "chapitre": "c1",
+      "type": "vf",
+      "question": "Vrai ou faux : $P(A^c)=1-P(A)$.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 0,
+      "explication": "Le contraire complète $A$ jusqu'à la probabilité totale 1."
+    },
+    {
+      "id": "q3",
+      "chapitre": "c1",
+      "type": "calcul",
+      "question": "Boîte de 10 boules dont 3 rouges, un tirage équiprobable. $P(\\text{non rouge})=?$",
+      "choix": [
+        "$\\dfrac{3}{10}$",
+        "$\\dfrac{7}{10}$",
+        "$\\dfrac{1}{10}$",
+        "$\\dfrac{7}{3}$"
+      ],
+      "bonne": 1,
+      "explication": "$1-\\dfrac{3}{10}=\\dfrac{7}{10}$."
+    },
+    {
+      "id": "q4",
+      "chapitre": "c1",
+      "type": "formule",
+      "question": "Quelle formule donne le nombre de binômes sans rôles parmi $n$ personnes ?",
+      "choix": [
+        "$n!$",
+        "$C(n, 2)=\\dfrac{n!}{2!(n-2)!}$",
+        "$n^2$",
+        "2n"
+      ],
+      "bonne": 1,
+      "explication": "Sans rôles, l'ordre ne compte pas : combinaison."
+    },
+    {
+      "id": "q5",
+      "chapitre": "c1",
+      "type": "calcul",
+      "question": "Combien de façons de ranger 4 étudiants distincts en ligne ?",
+      "choix": [
+        "$12$",
+        "$16$",
+        "$24$",
+        "$4$"
+      ],
+      "bonne": 2,
+      "explication": "$4!=4\\times 3\\times 2\\times 1=24$."
+    },
+    {
+      "id": "q6",
+      "chapitre": "c1",
+      "type": "methode",
+      "question": "« Au moins une réussite » : quelle stratégie est en général la plus simple ?",
+      "choix": [
+        "Additionner tous les cas $1, 2, 3\\ldots$",
+        "Calculer $1-P(\\text{aucune réussite})$",
+        "Multiplier par le nombre d'essais",
+        "Prendre la moitié de la probabilité"
+      ],
+      "bonne": 1,
+      "explication": "Le contraire « aucune » est un seul cas."
+    },
+    {
+      "id": "q7",
+      "chapitre": "c2",
+      "type": "qcm",
+      "question": "$P(L\\mid S)$ se lit…",
+      "choix": [
+        "probabilité de $S$ sachant $L$",
+        "probabilité de $L$ dans le groupe $S$",
+        "probabilité de $L$ et $S$",
+        "probabilité de $L$ ou $S$"
+      ],
+      "bonne": 1,
+      "explication": "Le groupe de référence est $S$, après la barre."
+    },
+    {
+      "id": "q8",
+      "chapitre": "c2",
+      "type": "calcul",
+      "question": "Tableau sport/lecture (20 personnes, 10 sportifs dont 4 lisent). $P(L\\mid S)=?$",
+      "choix": [
+        "$\\dfrac{4}{20}$",
+        "$\\dfrac{4}{10}$",
+        "$\\dfrac{4}{6}$",
+        "$\\dfrac{6}{20}$"
+      ],
+      "bonne": 1,
+      "explication": "Parmi les 10 sportifs, 4 lisent : $\\dfrac{4}{10}=0{,}4$."
+    },
+    {
+      "id": "q9",
+      "chapitre": "c2",
+      "type": "formule",
+      "question": "Formule de Bayes pour $P(S\\mid L)$ :",
+      "choix": [
+        "$P(L\\mid S)\\times P(S)$",
+        "$\\dfrac{P(S)P(L\\mid S)}{P(L)}$",
+        "$\\dfrac{P(L)}{P(S)}$",
+        "$1-P(L\\mid S)$"
+      ],
+      "bonne": 1,
+      "explication": "On inverse le conditionnement en divisant par $P(L)$."
+    },
+    {
+      "id": "q10",
+      "chapitre": "c2",
+      "type": "vf",
+      "question": "Vrai ou faux : deux événements incompatibles de probabilités strictement positives peuvent être indépendants.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 1,
+      "explication": "Incompatibles : $P(A\\cap B)=0$ ; indépendants : produit $>0$. Impossible ensemble."
+    },
+    {
+      "id": "q11",
+      "chapitre": "c2",
+      "type": "calcul",
+      "question": "Boîte 3 rouges, 1 bleue, sans remise. $P(\\text{les deux premières rouges})=?$",
+      "choix": [
+        "$\\dfrac{9}{16}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{1}{4}$",
+        "$\\dfrac{2}{3}$"
+      ],
+      "bonne": 1,
+      "explication": "$\\left(\\frac{3}{4}\\right)\\times \\left(\\frac{2}{3}\\right)=\\dfrac{1}{2}$, la boîte change après le premier tirage."
+    },
+    {
+      "id": "q12",
+      "chapitre": "c2",
+      "type": "methode",
+      "question": "Contrôle fictif : $P(\\text{alerte}\\mid \\text{abîmé})=75\\,\\%$ et $P(\\text{abîmé}\\mid \\text{alerte})=50\\,\\%$. Que conclure ?",
+      "choix": [
+        "Les deux doivent être égales",
+        "Ce sont deux questions différentes : groupes de référence différents",
+        "L'alerte garantit un objet abîmé",
+        "Il y a une erreur de calcul"
+      ],
+      "bonne": 1,
+      "explication": "Parmi les abîmés vs parmi les alertes : dénominateurs différents."
+    },
+    {
+      "id": "q13",
+      "chapitre": "c3",
+      "type": "qcm",
+      "question": "Une loi discrète est valide si…",
+      "choix": [
+        "les probabilités sont $\\ge0$ et leur somme vaut 1",
+        "les valeurs sont positives",
+        "l'espérance vaut 1",
+        "il y a au moins 3 valeurs"
+      ],
+      "bonne": 0,
+      "explication": "Deux conditions : positivité et somme égale à 1."
+    },
+    {
+      "id": "q14",
+      "chapitre": "c3",
+      "type": "calcul",
+      "question": "$X$ vaut 0 ($p=0{,}8$) ou 10 ($p=0{,}2$). $E(X)=?$",
+      "choix": [
+        "$5$",
+        "$10$",
+        "$2$",
+        "$8$"
+      ],
+      "bonne": 2,
+      "explication": "$0\\times 0{,}8+10\\times 0{,}2=2$, valeur pourtant jamais prise."
+    },
+    {
+      "id": "q15",
+      "chapitre": "c3",
+      "type": "formule",
+      "question": "$\\operatorname{Var}(X)=?$",
+      "choix": [
+        "$E(X)-E(X^2)$",
+        "$E(X^2)-E(X)^2$",
+        "$\\sigma^2+E(X)$",
+        "$E(X)^2$"
+      ],
+      "bonne": 1,
+      "explication": "Moment d'ordre 2 moins carré de l'espérance."
+    },
+    {
+      "id": "q16",
+      "chapitre": "c3",
+      "type": "calcul",
+      "question": "$E(X)=10, \\operatorname{Var}(X)=4, Y=2X+3$. $\\operatorname{Var}(Y)=?$",
+      "choix": [
+        "$11$",
+        "$8$",
+        "$16$",
+        "$4$"
+      ],
+      "bonne": 2,
+      "explication": "$\\operatorname{Var}(aX+b)=a^2\\operatorname{Var}(X)=4\\times 4=16$ ; le $+3$ ne change rien."
+    },
+    {
+      "id": "q17",
+      "chapitre": "c3",
+      "type": "vf",
+      "question": "Vrai ou faux : $\\operatorname{Cov}(U, V)=0$ implique toujours que $U$ et $V$ sont indépendantes.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 1,
+      "explication": "L'indépendance implique $\\operatorname{Cov}=0$, mais la réciproque est fausse en général."
+    },
+    {
+      "id": "q18",
+      "chapitre": "c3",
+      "type": "calcul",
+      "question": "Mesure $\\mu=100, \\sigma=15$, valeur 130. Score $z=?$",
+      "choix": [
+        "$30$",
+        "$2$",
+        "$0{,}5$",
+        "$\\dfrac{130}{15}$"
+      ],
+      "bonne": 1,
+      "explication": "$\\dfrac{(130-100)}{15}=2$ écarts types au-dessus de la moyenne."
+    },
+    {
+      "id": "q19",
+      "chapitre": "c4",
+      "type": "qcm",
+      "question": "$\\operatorname{Bernoulli}(p)$ modélise…",
+      "choix": [
+        "un nombre de succès parmi $n$",
+        "un seul essai codé $0/1$",
+        "une attente",
+        "un échantillon sans remise"
+      ],
+      "bonne": 1,
+      "explication": "Un essai, deux issues codées 1 (succès) et 0 (échec)."
+    },
+    {
+      "id": "q20",
+      "chapitre": "c4",
+      "type": "calcul",
+      "question": "$Y$ suit $B(6\\ ;\\ 0{,}5)$. $P(Y=2)=?$",
+      "choix": [
+        "$\\dfrac{15}{64}\\approx0{,}234$",
+        "$\\dfrac{1}{6}$",
+        "$0{,}5$",
+        "$\\dfrac{6}{64}$"
+      ],
+      "bonne": 0,
+      "explication": "$\\dfrac{C(6, 2)}{2^6}=\\dfrac{15}{64}\\approx0{,}234$."
+    },
+    {
+      "id": "q21",
+      "chapitre": "c4",
+      "type": "formule",
+      "question": "Pour $Y$ suivant $B(n, p), E(Y)$ et $\\operatorname{Var}(Y)$ valent…",
+      "choix": [
+        "$p$ et $p(1-p)$",
+        "$np$ et $np(1-p)$",
+        "$\\dfrac{n}{p}$ et $\\dfrac{n}{p^2}$",
+        "$np$ et $np$"
+      ],
+      "bonne": 1,
+      "explication": "Somme de $n$ Bernoulli indépendantes."
+    },
+    {
+      "id": "q22",
+      "chapitre": "c4",
+      "type": "calcul",
+      "question": "Géométrique $p=0{,}2$ : $P(X=3)=?$",
+      "choix": [
+        "$0{,}008$",
+        "$0{,}128$",
+        "$0{,}2$",
+        "$0{,}512$"
+      ],
+      "bonne": 1,
+      "explication": "Deux échecs puis un succès : $0{,}8^2\\times 0{,}2=0{,}128$."
+    },
+    {
+      "id": "q23",
+      "chapitre": "c4",
+      "type": "vf",
+      "question": "Vrai ou faux : la loi géométrique compte le rang du premier succès, succès inclus, donc $X\\ge1$.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 0,
+      "explication": "Support $\\{1, 2, 3, \\ldots\\}$ dans la convention des TD."
+    },
+    {
+      "id": "q24",
+      "chapitre": "c4",
+      "type": "methode",
+      "question": "Échantillon de taille $n$ sans remise dans une population finie connue $(N, K)$. Quel modèle ?",
+      "choix": [
+        "Binomiale",
+        "Hypergéométrique",
+        "Poisson",
+        "Uniforme"
+      ],
+      "bonne": 1,
+      "explication": "Sans remise et population finie : hypergéométrique."
+    },
+    {
+      "id": "q25",
+      "chapitre": "c5",
+      "type": "qcm",
+      "question": "Moyenne empirique de $0, 1, 2, 3, 4$ :",
+      "choix": [
+        "$2$",
+        "$2{,}5$",
+        "$10$",
+        "$0$"
+      ],
+      "bonne": 0,
+      "explication": "Somme 10 divisée par effectif 5 : $\\bar{x}=2$."
+    },
+    {
+      "id": "q26",
+      "chapitre": "c5",
+      "type": "vf",
+      "question": "Vrai ou faux : une moyenne observée de 2 prouve que le modèle de Poisson s'applique.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 1,
+      "explication": "Il faut aussi taux stable, indépendance des périodes, etc. La moyenne ne suffit pas."
+    },
+    {
+      "id": "q27",
+      "chapitre": "c5",
+      "type": "calcul",
+      "question": "Poisson $\\lambda=2$ : $P(X=0)\\approx?$",
+      "choix": [
+        "$0{,}5$",
+        "$0{,}135$",
+        "$0{,}27$",
+        "$0{,}865$"
+      ],
+      "bonne": 1,
+      "explication": "$e^{-2}\\approx0{,}1353$."
+    },
+    {
+      "id": "q28",
+      "chapitre": "c5",
+      "type": "formule",
+      "question": "Pour $\\operatorname{Poisson}(\\lambda), E(X)$ et $\\operatorname{Var}(X)$ valent…",
+      "choix": [
+        "$\\lambda$ et $\\lambda^2$",
+        "$\\lambda$ et $\\lambda$",
+        "$\\dfrac{1}{\\lambda}$ et $\\lambda$",
+        "$\\lambda$ et $\\sqrt{\\lambda}$"
+      ],
+      "bonne": 1,
+      "explication": "Particularité de Poisson : espérance = variance $=\\lambda$."
+    },
+    {
+      "id": "q29",
+      "chapitre": "c5",
+      "type": "calcul",
+      "question": "Taux $\\dfrac{2}{\\text{heure}}$. Pour 30 minutes, $\\lambda$ vaut…",
+      "choix": [
+        "$60$",
+        "$2$",
+        "$1$",
+        "$0{,}5$"
+      ],
+      "bonne": 2,
+      "explication": "$30\\ \\mathrm{min}=0{,}5\\ \\mathrm{h}, \\lambda=2\\times 0{,}5=1$. Attention aux unités."
+    },
+    {
+      "id": "q30",
+      "chapitre": "c5",
+      "type": "calcul",
+      "question": "$T$ uniforme sur $[0, 10]$. $P(2\\le T\\le5)=?$",
+      "choix": [
+        "$0{,}5$",
+        "$0{,}3$",
+        "$0{,}2$",
+        "$3$"
+      ],
+      "bonne": 1,
+      "explication": "Longueur 3 sur longueur totale 10 : 0,3."
+    },
+    {
+      "id": "q31",
+      "chapitre": "c6",
+      "type": "methode",
+      "question": "5 graines indépendantes, même $p$, nombre germées : modèle ?",
+      "choix": [
+        "Bernoulli",
+        "Binomiale $B(5, p)$",
+        "Géométrique",
+        "Poisson"
+      ],
+      "bonne": 1,
+      "explication": "$n=5$ fixé, indépendance, même $p$ : binomiale."
+    },
+    {
+      "id": "q32",
+      "chapitre": "c6",
+      "type": "methode",
+      "question": "Rang de la première graine germée, graines testées une à une : modèle ?",
+      "choix": [
+        "Binomiale",
+        "Hypergéométrique",
+        "Géométrique",
+        "Uniforme"
+      ],
+      "bonne": 2,
+      "explication": "Attente du premier succès : géométrique."
+    },
+    {
+      "id": "q33",
+      "chapitre": "c6",
+      "type": "qcm",
+      "question": "Quelle condition n'est PAS requise pour la binomiale ?",
+      "choix": [
+        "$n$ fixé à l'avance",
+        "essais indépendants",
+        "même $p$ à chaque essai",
+        "population infinie"
+      ],
+      "bonne": 3,
+      "explication": "Il faut $n$ fixé, indépendance, même $p$, deux issues. Pas de population infinie requise."
+    },
+    {
+      "id": "q34",
+      "chapitre": "c6",
+      "type": "vf",
+      "question": "Vrai ou faux : avec et sans remise (même sac), l'espérance du nombre de rouges peut être la même alors que les variances diffèrent.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 0,
+      "explication": "Exemple du TD : $E=\\dfrac{4}{5}$ dans les deux cas, $\\operatorname{Var}$ $\\dfrac{12}{25}$ avec remise contre $\\dfrac{9}{25}$ sans."
+    },
+    {
+      "id": "q35",
+      "chapitre": "c6",
+      "type": "calcul",
+      "question": "Colonies par boîte, modèle Poisson $\\lambda=2$. $P(\\text{au moins une colonie})\\approx?$",
+      "choix": [
+        "$0{,}135$",
+        "$0{,}865$",
+        "$0{,}5$",
+        "$0{,}27$"
+      ],
+      "bonne": 1,
+      "explication": "$1-e^{-2}\\approx1-0{,}135=0{,}865$."
+    },
+    {
+      "id": "q36",
+      "chapitre": "c6",
+      "type": "methode",
+      "question": "Première étape d'un exercice de probabilités, selon la méthode des TD :",
+      "choix": [
+        "Choisir une formule au hasard",
+        "Préciser l'univers ou le groupe étudié, puis la règle utilisée",
+        "Calculer une moyenne",
+        "Dessiner une courbe normale"
+      ],
+      "bonne": 1,
+      "explication": "Univers/groupe d'abord, règle ensuite, calcul après."
+    }
+  ],
+  "flashcards": [
+    {
+      "recto": "$P(A)$ en équiprobabilité ?",
+      "verso": "$\\dfrac{\\text{Cas favorables}}{\\text{cas possibles}}$. Seulement si les issues sont équiprobables."
+    },
+    {
+      "recto": "$P(A^c)$ ?",
+      "verso": "$1-P(A)$. Le contraire complète jusqu'à 1."
+    },
+    {
+      "recto": "$P(A\\cup B)$ ?",
+      "verso": "$P(A)+P(B)-P(A\\cap B)$ : retirer le double comptage."
+    },
+    {
+      "recto": "« Au moins une » ?",
+      "verso": "$1-P(\\text{aucune})$."
+    },
+    {
+      "recto": "$C(n, k)$ ?",
+      "verso": "$\\dfrac{n!}{k!(n-k)!}$ : choisir $k$ parmi $n$, ordre indifférent."
+    },
+    {
+      "recto": "Arrangement ou combinaison ?",
+      "verso": "Rôles différents → arrangement. Sans rôles → combinaison."
+    },
+    {
+      "recto": "$P(L\\mid S)$ ?",
+      "verso": "$\\dfrac{P(S\\cap L)}{P(S)}$ : proportion de $L$ dans le groupe $S$."
+    },
+    {
+      "recto": "Probabilités totales ?",
+      "verso": "$P(L)=P(S)P(L\\mid S)+P(S^c)P(L\\mid S^c)$."
+    },
+    {
+      "recto": "Bayes ?",
+      "verso": "$P(S\\mid L)=\\dfrac{P(S)P(L\\mid S)}{P(L)}$ : inverser le conditionnement."
+    },
+    {
+      "recto": "Indépendants ?",
+      "verso": "$P(A\\cap B)=P(A)P(B)$, soit $P(B\\mid A)=P(B)$."
+    },
+    {
+      "recto": "Incompatibles ?",
+      "verso": "$A\\cap B=\\emptyset$ : impossibles ensemble. $\\neq$ indépendants."
+    },
+    {
+      "recto": "Sans remise ?",
+      "verso": "Recalculer la composition à chaque tirage, multiplier les conditionnelles."
+    },
+    {
+      "recto": "Loi discrète valide ?",
+      "verso": "Probabilités $\\ge0$ et $\\text{somme}=1$."
+    },
+    {
+      "recto": "$E(X)$ discrète ?",
+      "verso": "$\\sum x\\cdot P(X=x)$ : moyenne pondérée, pas forcément une valeur possible."
+    },
+    {
+      "recto": "$\\operatorname{Var}(X)$ ?",
+      "verso": "$E(X^2)-E(X)^2\\ ;\\ \\sigma=\\sqrt{\\operatorname{Var}(X)}$, dans l'unité de $X$."
+    },
+    {
+      "recto": "$E(aX+b), \\operatorname{Var}(aX+b)$ ?",
+      "verso": "$aE(X)+b$ et $a^2\\operatorname{Var}(X)$. Le $+b$ ne change pas la variance."
+    },
+    {
+      "recto": "$\\operatorname{Var}(U+V)$ ?",
+      "verso": "$\\operatorname{Var}(U)+\\operatorname{Var}(V)+2\\operatorname{Cov}(U, V)\\ ;\\ \\operatorname{Cov}=0$ si indépendantes."
+    },
+    {
+      "recto": "Score $z$ ?",
+      "verso": "$\\dfrac{(x-\\mu)}{\\sigma}$ : écart à la moyenne en écarts types, sans unité. Pas de normalité automatique."
+    },
+    {
+      "recto": "$\\operatorname{Bernoulli}(p)$ ?",
+      "verso": "$P(X=1)=p, E=p, \\operatorname{Var}=p(1-p)$. Un seul essai $0/1$."
+    },
+    {
+      "recto": "Binomiale $B(n, p)$ ?",
+      "verso": "$P(Y=k)=C(n, k)p^k(1-p)^{n-k}\\ ;\\ E=np, \\operatorname{Var}=np(1-p)$. $n$ fixé, indépendance, même $p$."
+    },
+    {
+      "recto": "Géométrique $G(p)$ ?",
+      "verso": "$P(X=k)=(1-p)^{k-1}p, X\\ge1\\ ;\\ E=\\dfrac{1}{p}, \\operatorname{Var}=\\dfrac{(1-p)}{p^2}$."
+    },
+    {
+      "recto": "Hypergéométrique ?",
+      "verso": "Sans remise, population $N$ dont $K$ succès, échantillon $n$ : $P(X=k)=\\dfrac{C(K, k)C(N-K, n-k)}{C(N, n)}\\ ;\\ E=\\dfrac{nK}{N}$."
+    },
+    {
+      "recto": "$\\operatorname{Poisson}(\\lambda)$ ?",
+      "verso": "$P(X=k)=\\dfrac{e^{-\\lambda}\\lambda^k}{k!}\\ ;\\ E=\\operatorname{Var}=\\lambda\\ ;\\ P(0)=e^{-\\lambda}\\ ;\\ \\lambda=\\text{taux}\\times \\text{exposition}$."
+    },
+    {
+      "recto": "Uniforme $[a, b]$ ?",
+      "verso": "Densité $\\dfrac{1}{b-a}\\ ;\\ \\text{probabilité}=\\dfrac{\\text{longueur}}{b-a}\\ ;\\ E=\\dfrac{(a+b)}{2}\\ ;\\ \\operatorname{Var}=\\dfrac{(b-a)^2}{12}\\ ;\\ P(\\text{point})=0$."
+    }
+  ],
+  "rappels": [
+    {
+      "titre": "Fractions : simplifier",
+      "contenu": "Diviser numérateur et dénominateur par le même nombre ne change pas la fraction.",
+      "exemple": "$\\dfrac{6}{20}=\\dfrac{3}{10}=0{,}3\\ ;\\ \\dfrac{4}{6}=\\dfrac{2}{3}\\approx0{,}667$."
+    },
+    {
+      "titre": "Pourcentages",
+      "contenu": "Un pourcentage est une fraction sur 100 : $x\\,\\%=\\dfrac{x}{100}$. Pour passer d'une probabilité à un pourcentage, multiplier par 100.",
+      "exemple": "$0{,}98976\\approx98{,}98\\,\\%\\ ;\\ 75\\,\\%=0{,}75$."
+    },
+    {
+      "titre": "Puissances",
+      "contenu": "$a^n=a$ multiplié $n$ fois par lui-même. $a^0=1$ ($a\\neq0$). Multiplier des puissances de même base additionne les exposants.",
+      "exemple": "$0{,}4^5=0{,}01024\\ ;\\ \\left(\\frac{1}{2}\\right)^3=\\dfrac{1}{8}$."
+    },
+    {
+      "titre": "Factorielle",
+      "contenu": "$n!=n\\times (n-1)\\times \\ldots\\times 1$, avec $0!=1$ par convention. Elle grandit très vite.",
+      "exemple": "$4!=24\\ ;\\ 5!=120$."
+    },
+    {
+      "titre": "Racine carrée",
+      "contenu": "$\\sqrt{a}$ est le nombre positif dont le carré vaut $a$. Elle sert à passer de la variance à l'écart type.",
+      "exemple": "$\\sqrt{\\frac{1}{4}}=\\dfrac{1}{2}\\ ;\\ \\sqrt{2}\\approx1{,}41$."
+    },
+    {
+      "titre": "Moyenne",
+      "contenu": "Additionner toutes les valeurs puis diviser par leur nombre. Une moyenne peut ne correspondre à aucune valeur observée.",
+      "exemple": "$\\dfrac{(0+1+2+3+4)}{5}=2$."
+    },
+    {
+      "titre": "Équations simples",
+      "contenu": "Pour isoler une inconnue, faire l'opération inverse des deux côtés : soustraire ce qui est ajouté, diviser par ce qui multiplie.",
+      "exemple": "$z=\\dfrac{(130-100)}{15}=2$."
+    },
+    {
+      "titre": "Ordre des opérations",
+      "contenu": "Parenthèses d'abord, puis puissances, puis multiplications/divisions, puis additions/soustractions.",
+      "exemple": "$2+3\\times 4=14$, pas 20."
+    },
+    {
+      "titre": "Arrondis",
+      "contenu": "Garder les valeurs exactes (fractions) jusqu'à la fin, arrondir seulement le résultat final, et signaler $\\approx$.",
+      "exemple": "$\\dfrac{2}{3}\\approx0{,}667\\approx66{,}7\\,\\%$."
+    },
+    {
+      "titre": "Unités",
+      "contenu": "Variance en $\\text{unité}^2$, écart type dans l'unité de la variable. Convertir les durées avant de multiplier un taux.",
+      "exemple": "$30\\ \\mathrm{min}=0{,}5\\ \\mathrm{h}\\ ;\\ \\operatorname{Var}$ en $\\mathrm{min}^2, \\sigma$ en $\\mathrm{min}$."
+    }
+  ],
+  "formules": [
+    {
+      "nom": "Équiprobabilité",
+      "formule": "$$P(A)=\\dfrac{\\text{favorables}}{\\text{possibles}}$$",
+      "quand": "Issues finies toutes de même probabilité."
+    },
+    {
+      "nom": "Contraire",
+      "formule": "$$P(A^c)=1-P(A)$$",
+      "quand": "« Non $A$ », « aucune », « au moins une » par complément."
+    },
+    {
+      "nom": "Réunion",
+      "formule": "$$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$$",
+      "quand": "« $A$ ou $B$ » inclusif, avec recouvrement éventuel."
+    },
+    {
+      "nom": "Permutations",
+      "formule": "$$n!$$",
+      "quand": "Ranger $n$ éléments distincts dans un ordre."
+    },
+    {
+      "nom": "Arrangements",
+      "formule": "$$A(n, k)=\\dfrac{n!}{(n-k)!}$$",
+      "quand": "Choisir $k$ parmi $n$ avec rôles, sans répétition."
+    },
+    {
+      "nom": "Combinaisons",
+      "formule": "$$C(n, k)=\\dfrac{n!}{k!(n-k)!}$$",
+      "quand": "Choisir $k$ parmi $n$ sans rôles."
+    },
+    {
+      "nom": "Conditionnelle",
+      "formule": "$$P(L\\mid S)=\\dfrac{P(S\\cap L)}{P(S)}$$",
+      "quand": "Proportion de $L$ dans le groupe $S$."
+    },
+    {
+      "nom": "Probabilités totales",
+      "formule": "$$P(L)=P(S)P(L\\mid S)+P(S^c)P(L\\mid S^c)$$",
+      "quand": "Population partagée en groupes (partition)."
+    },
+    {
+      "nom": "Bayes",
+      "formule": "$$P(S\\mid L)=\\dfrac{P(S)P(L\\mid S)}{P(L)}$$",
+      "quand": "Inverser le conditionnement : du résultat vers la cause."
+    },
+    {
+      "nom": "Produit conditionnel",
+      "formule": "$$P(R_1\\cap R_2)=P(R_1)P(R_2\\mid R_1)$$",
+      "quand": "Séquences, notamment tirages sans remise."
+    },
+    {
+      "nom": "Indépendance",
+      "formule": "$$P(A\\cap B)=P(A)P(B)$$",
+      "quand": "Savoir $A$ ne change pas la probabilité de $B$."
+    },
+    {
+      "nom": "Espérance discrète",
+      "formule": "$$E(X)=\\sum x\\cdot P(X=x)$$",
+      "quand": "Moyenne théorique d'une variable discrète."
+    },
+    {
+      "nom": "Variance",
+      "formule": "$$\\operatorname{Var}(X)=E(X^2)-E(X)^2\\ ;\\ \\sigma=\\sqrt{\\operatorname{Var}(X)}$$",
+      "quand": "Dispersion ; $\\sigma$ dans l'unité de $X$."
+    },
+    {
+      "nom": "Affine",
+      "formule": "$$E(aX+b)=aE(X)+b\\ ;\\ \\operatorname{Var}(aX+b)=a^2\\operatorname{Var}(X)$$",
+      "quand": "Changement d'unité ou d'origine."
+    },
+    {
+      "nom": "Somme et covariance",
+      "formule": "$$\\operatorname{Var}(U+V)=\\operatorname{Var}(U)+\\operatorname{Var}(V)+2\\operatorname{Cov}(U, V)$$",
+      "quand": "Additionner deux variables, liées ou non."
+    },
+    {
+      "nom": "Densité",
+      "formule": "$$P(a\\le X\\le b)=\\text{aire sous}\\ f\\ \\text{entre}\\ a\\ \\text{et}\\ b\\ ;\\ \\text{aire totale}=1$$",
+      "quand": "Variable continue."
+    },
+    {
+      "nom": "Score $z$",
+      "formule": "$$z=\\dfrac{(x-\\mu)}{\\sigma}\\ ;\\ E(Z)=0, \\operatorname{Var}(Z)=1$$",
+      "quand": "Situer une mesure en écarts types, comparer des unités."
+    },
+    {
+      "nom": "Bernoulli",
+      "formule": "$$P(X=1)=p\\ ;\\ E=p\\ ;\\ \\operatorname{Var}=p(1-p)$$",
+      "quand": "Un essai codé $0/1$."
+    },
+    {
+      "nom": "Binomiale",
+      "formule": "$$P(Y=k)=C(n, k)p^k(1-p)^{n-k}\\ ;\\ E=np\\ ;\\ \\operatorname{Var}=np(1-p)$$",
+      "quand": "Nombre de succès, $n$ fixé, indépendance, même $p$."
+    },
+    {
+      "nom": "Géométrique",
+      "formule": "$$P(X=k)=(1-p)^{k-1}p\\ ;\\ E=\\dfrac{1}{p}\\ ;\\ \\operatorname{Var}=\\dfrac{(1-p)}{p^2}$$",
+      "quand": "Rang du premier succès, succès inclus."
+    },
+    {
+      "nom": "Hypergéométrique",
+      "formule": "$$P(X=k)=\\dfrac{C(K, k)C(N-K, n-k)}{C(N, n)}\\ ;\\ E=\\dfrac{nK}{N}$$",
+      "quand": "Échantillon sans remise, population finie."
+    },
+    {
+      "nom": "Poisson",
+      "formule": "$$P(X=k)=\\dfrac{e^{-\\lambda}\\lambda^k}{k!}\\ ;\\ E=\\operatorname{Var}=\\lambda$$",
+      "quand": "Comptage d'événements sur une exposition ; $\\lambda=\\text{taux}\\times \\text{exposition}$."
+    },
+    {
+      "nom": "Uniforme continue",
+      "formule": "$$f=\\dfrac{1}{b-a}\\ ;\\ P=\\dfrac{\\text{longueur}}{b-a}\\ ;\\ E=\\dfrac{(a+b)}{2}\\ ;\\ \\operatorname{Var}=\\dfrac{(b-a)^2}{12}$$",
+      "quand": "Grandeur continue sans zone favorisée sur $[a, b]$."
+    },
+    {
+      "nom": "Moyenne empirique",
+      "formule": "$$\\bar{x}=\\dfrac{(x_1+\\ldots+x_n)}{n}$$",
+      "quand": "Décrire une série observée ($\\neq$ paramètre théorique)."
+    }
+  ],
+  "erreursFrequentes": [
+    "Utiliser $\\dfrac{\\text{favorables}}{\\text{possibles}}$ sans équiprobabilité (ex. supposer $\\dfrac{1}{2}$ pour une germination).",
+    "Confondre « au moins une » et « exactement une ».",
+    "Oublier de retirer $P(A\\cap B)$ dans $P(A\\cup B)$ : double comptage du recouvrement.",
+    "Choisir arrangement/combinaison sans se demander si l'ordre compte.",
+    "Inverser $P(L\\mid S)$ et $P(S\\mid L)$ : le groupe de référence n'est pas le même.",
+    "Croire qu'une alerte garantit le défaut : oublier les fausses alertes et la fréquence de base.",
+    "Sans remise, garder les mêmes probabilités à chaque tirage alors que la boîte change.",
+    "Confondre indépendants et incompatibles.",
+    "Élever les probabilités au carré au lieu des valeurs dans $E(X^2)$.",
+    "Croire que $E(X)$ doit être une valeur possible de $X$.",
+    "Appliquer $\\operatorname{Var}(aX+b)=a\\cdot \\operatorname{Var}(X)$ au lieu de $a^2\\cdot \\operatorname{Var}(X)$, ou faire dépendre la variance de $b$.",
+    "Oublier la covariance dans $\\operatorname{Var}(U+V)$, ou déduire l'indépendance de $\\operatorname{Cov}=0$.",
+    "Prendre $f(x)$ pour $P(X=x)$ en continu, ou croire $P(X=x)=0$ signifie impossible.",
+    "Déduire une loi normale (et des pourcentages) du seul score $z$, sans hypothèse de loi.",
+    "Appliquer la binomiale sans vérifier $n$ fixé, indépendance et même $p$.",
+    "Oublier le $C(n, k)$ dans la binomiale : $p^k(1-p)^{n-k}$ n'est qu'une suite précise.",
+    "Compter la géométrique à partir de 0 alors que la convention des TD inclut le premier succès $(X\\ge1)$.",
+    "Utiliser la binomiale pour un échantillon sans remise dans une petite population finie.",
+    "Oublier d'adapter $\\lambda$ à la durée/surface, ou mélanger minutes et heures.",
+    "Confondre moyenne empirique $\\bar{x}$ et paramètre théorique $\\lambda$ ; croire qu'une moyenne choisit le modèle.",
+    "Pour l'uniforme, ne pas intersecter l'intervalle avec le support $[a, b]$."
+  ],
+  "examenBlanc": [
+    {
+      "question": "Entraînement (non officiel) — Dé équilibré : $P(\\text{obtenir 5 ou 6})=?$",
+      "choix": [
+        "$\\dfrac{1}{6}$",
+        "$\\dfrac{1}{3}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{2}{3}$"
+      ],
+      "bonne": 1,
+      "explication": "$\\{5\\}$ et $\\{6\\}$ incompatibles : $\\dfrac{1}{6}+\\dfrac{1}{6}=\\dfrac{1}{3}$.",
+      "points": 2
+    },
+    {
+      "question": "Entraînement (non officiel) — Choisir 2 plantes témoins sans rôles parmi 5 : combien de choix ?",
+      "choix": [
+        "$20$",
+        "$10$",
+        "$25$",
+        "$5$"
+      ],
+      "bonne": 1,
+      "explication": "$C(5, 2)=\\dfrac{(5\\times 4)}{2}=10$. Avec rôles, ce serait 20.",
+      "points": 2
+    },
+    {
+      "question": "Entraînement (non officiel) — Tableau : 20 objets, 6 alertes dont 3 abîmés. $P(\\text{abîmé}\\mid \\text{alerte})=?$",
+      "choix": [
+        "$\\dfrac{3}{20}$",
+        "$\\dfrac{3}{4}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{6}{20}$"
+      ],
+      "bonne": 2,
+      "explication": "Parmi les 6 alertes, 3 abîmés : $\\dfrac{3}{6}=\\dfrac{1}{2}$.",
+      "points": 2
+    },
+    {
+      "question": "Entraînement (non officiel) — $P(A)=0{,}4, P(B)=0{,}5, A$ et $B$ indépendants. $P(A\\cap B)=?$",
+      "choix": [
+        "$0{,}9$",
+        "$0{,}2$",
+        "$0{,}1$",
+        "$0$"
+      ],
+      "bonne": 1,
+      "explication": "Indépendance : $0{,}4\\times 0{,}5=0{,}2$.",
+      "points": 1
+    },
+    {
+      "question": "Entraînement (non officiel) — $X$ vaut 0 ($p=0{,}8$) ou 10 ($p=0{,}2$). $\\operatorname{Var}(X)=?$",
+      "choix": [
+        "$4$",
+        "$16$",
+        "$20$",
+        "$2$"
+      ],
+      "bonne": 1,
+      "explication": "$E(X)=2, E(X^2)=20, \\operatorname{Var}=20-4=16$.",
+      "points": 2
+    },
+    {
+      "question": "Entraînement (non officiel) — $E(X)=10, \\operatorname{Var}(X)=4, Y=2X+3$. $E(Y)=?$",
+      "choix": [
+        "$23$",
+        "$26$",
+        "$20$",
+        "$13$"
+      ],
+      "bonne": 0,
+      "explication": "$2\\times 10+3=23$.",
+      "points": 1
+    },
+    {
+      "question": "Entraînement (non officiel) — $\\mu=100, \\sigma=15$, mesure 70. $z=?$",
+      "choix": [
+        "$-30$",
+        "$-2$",
+        "$2$",
+        "$0{,}5$"
+      ],
+      "bonne": 1,
+      "explication": "$\\dfrac{(70-100)}{15}=-2$ : deux écarts types sous la moyenne.",
+      "points": 1
+    },
+    {
+      "question": "Entraînement (non officiel) — Bernoulli $p=0{,}8$ : $\\operatorname{Var}(X)=?$",
+      "choix": [
+        "$0{,}8$",
+        "$0{,}64$",
+        "$0{,}16$",
+        "$0{,}4$"
+      ],
+      "bonne": 2,
+      "explication": "$p(1-p)=0{,}8\\times 0{,}2=0{,}16$ ($\\sigma=0{,}4$).",
+      "points": 1
+    },
+    {
+      "question": "Entraînement (non officiel) — $Y$ suit $B(4\\ ;\\ 0{,}6)$. $P(Y=3)\\approx?$",
+      "choix": [
+        "$0{,}216$",
+        "$0{,}346$",
+        "$0{,}6$",
+        "$0{,}1296$"
+      ],
+      "bonne": 1,
+      "explication": "$C(4, 3)\\times 0{,}6^3\\times 0{,}4=4\\times 0{,}216\\times 0{,}4=0{,}3456\\approx0{,}346$.",
+      "points": 2
+    },
+    {
+      "question": "Entraînement (non officiel) — Géométrique $p=0{,}3$ : $P(X>3)=?$",
+      "choix": [
+        "$0{,}027$",
+        "$0{,}343$",
+        "$0{,}7$",
+        "$0{,}657$"
+      ],
+      "bonne": 1,
+      "explication": "$P(X>3)=(1-p)^3=0{,}7^3=0{,}343$.",
+      "points": 2
+    },
+    {
+      "question": "Entraînement (non officiel) — Poisson $\\lambda=2$ par heure. Pour 3 heures, $\\lambda$ et $P(\\text{aucun événement})\\approx?$",
+      "choix": [
+        "$\\lambda=6\\ ;\\ \\approx0{,}0025$",
+        "$\\lambda=2\\ ;\\ \\approx0{,}135$",
+        "$\\lambda=6\\ ;\\ \\approx0{,}135$",
+        "$\\lambda=5\\ ;\\ \\approx0{,}0067$"
+      ],
+      "bonne": 0,
+      "explication": "$\\lambda=2\\times 3=6\\ ;\\ P(0)=e^{-6}\\approx0{,}0025$.",
+      "points": 2
+    },
+    {
+      "question": "Entraînement (non officiel) — $T$ uniforme sur $[2, 6]$. $P(3\\le T\\le4)$ et $E(T)$ ?",
+      "choix": [
+        "$0{,}25$ et $4$",
+        "$0{,}5$ et $4$",
+        "$0{,}25$ et $3$",
+        "$\\dfrac{1}{6}$ et $4$"
+      ],
+      "bonne": 0,
+      "explication": "Longueur 1 sur 4 : 0,25. Milieu $\\dfrac{(2+6)}{2}=4$.",
+      "points": 2
+    }
+  ]
+}

@@ -265,8 +265,7 @@ export default function App() {
           <p className="sub">Les probabilités, une notion à la fois.</p>
           <p className="welcome">Bienvenue Fati ❤️<br />Un petit espace créé pour toi, pour apprendre, comprendre et réussir à ton rythme.</p>
           <button className="heartbtn" aria-label="Un petit mot pour toi" onClick={() => setHeart(true)}>❤️</button>
-          <p>Plateforme construite à partir de tes TD et des cours magistraux fournis (BCG S3, Université Sultan Moulay Slimane, Béni Mellal).
-            Chaque notion cite sa source (TD ou page du CM) ; les compléments et corrections sont étiquetés, y compris les erreurs relevées dans les supports.</p>
+          
           <button className="big" onClick={() => st.last ? openLesson(st.last) : go('cours')}>Continuer mon apprentissage →</button>
           <div className="progress"><div style={{ width: progress + '%' }} /></div>
           <p>Progression globale : <b>{progress} %</b> · {st.doneLessons.length}/{allLessons.length} leçons · {st.doneEx.length}/{EX.length} exercices TD</p></div>
